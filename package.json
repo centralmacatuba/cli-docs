@@ -13,7 +13,7 @@
     "docs:preview": "vitepress preview docs",
     "docs:validate": "node scripts/generate-command-reference.mjs --check && node scripts/validate-docs.mjs",
     "docs:links": "node scripts/check-links.mjs",
-    "check": "pnpm docs:validate && pnpm docs:build",
+    "check": "pnpm docs:validate && pnpm docs:typecheck && pnpm docs:build",
     "docs:typecheck": "tsc --noEmit"
   },
   "devDependencies": {
