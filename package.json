@@ -1,0 +1,21 @@
+{
+  "name": "@centralmacatuba/cli-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.12.1",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:validate": "node scripts/validate-docs.mjs",
+    "check": "pnpm docs:validate && pnpm docs:build"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "typescript": "^5.9.2"
+  }
+}
