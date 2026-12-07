@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sync-generated-\${{ github.ref }}
+  group: sync-generated-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -18,12 +18,12 @@ jobs:
     permissions:
       contents: read
     outputs:
-      changed: \${{ steps.detect.outputs.changed }}
+      changed: ${{ steps.detect.outputs.changed }}
     steps:
       - name: Checkout selected branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: \${{ github.ref }}
+          ref: ${{ github.ref }}
           fetch-depth: 0
           persist-credentials: false
       - name: Setup pnpm
@@ -80,7 +80,7 @@ jobs:
       - name: Checkout clean target branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: \${{ github.ref }}
+          ref: ${{ github.ref }}
           fetch-depth: 0
           persist-credentials: false
       - name: Download generated lockfile
@@ -90,8 +90,8 @@ jobs:
           path: generated-lockfile
       - name: Commit and push from isolated job
         env:
-          GH_TOKEN: \${{ github.token }}
-          TARGET_BRANCH: \${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          TARGET_BRANCH: ${{ github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
@@ -142,7 +142,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- pnpm-lock.yaml
             git -c core.hooksPath=/dev/null commit -m "chore: sync pnpm lockfile"
-            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\\n')"
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
             if git -c core.hooksPath=/dev/null -c http.extraheader="$AUTH_HEADER" push origin "HEAD:refs/heads/$TARGET_BRANCH"; then
               echo "Lockfile update pushed successfully."
               exit 0
