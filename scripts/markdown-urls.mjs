@@ -18,7 +18,7 @@ function stripFencedCode(markdown) {
     }
 
     // Indented code blocks are not active links, including inside blockquotes.
-    if (/^(?: {4,}|\t)/.test(content)) {
+    if (/^(?: {4,}|\t)/.test(content) && !/^ {4,}(?:[-+*]|\\d+[.)])\\s+/.test(content)) {
       output.push('')
       continue
     }
@@ -36,14 +36,12 @@ function stripFencedCode(markdown) {
 }
 
 function stripInlineCode(markdown) {
-  const tick = String.fromCharCode(96)
-  const pattern = new RegExp('(^|[^' + tick + '])(' + tick + '+)(?!' + tick + ')[\\s\\S]*?\\2(?!' + tick + ')', 'g')
-  return markdown.replace(pattern, '$1')
+  return markdown.replace(/(^|[^`])(`+)(?!`)[\\s\\S]*?\\2(?!`)/g, '$1')
 }
 
 function trimUrlPunctuation(value) {
   let url = value
-  while (/[.,;!?]$/.test(url)) url = url.slice(0, -1)
+  while (/[.,;!?:]$/.test(url)) url = url.slice(0, -1)
   const pairs = [['(', ')'], ['[', ']'], ['{', '}']]
   for (const [open, close] of pairs) {
     while (url.endsWith(close)) {
