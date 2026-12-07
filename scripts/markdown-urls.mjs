@@ -22,15 +22,18 @@ export function extractUrls(markdown) {
   const source = fenced.replace(inlineCode, '$1')
   const urls = new Set()
 
-  for (const match of source.matchAll(/<(https?:\\/\\/[^>\\s]+)>/g)) urls.add(match[1])
+  // Angle-bracket autolinks preserve every character inside the brackets.
+  for (const match of source.matchAll(/<(https?:\/\/[^>\s]+)>/g)) urls.add(match[1])
 
-  const markdownLink = /!?\\[[^\\]]*\\]\\(\\s*(?:<((?:https?):\\/\\/[^>\\s]+)>|((?:https?):\\/\\/(?:[^()\\s]|\\([^()\\s]*\\))+))/g
+  // Markdown destinations balance parentheses without consuming the outer link delimiter.
+  const markdownLink = /!?\[[^\]]*\]\(\s*(?:<((?:https?):\/\/[^>\s]+)>|((?:https?):\/\/(?:[^()\s]|\([^()\s]*\))+))/g
   for (const match of source.matchAll(markdownLink)) {
     const destination = match[1] ?? match[2]
     if (destination) urls.add(destination)
   }
 
-  for (const match of source.matchAll(/https?:\\/\\/[^\\s<>"']+/g)) {
+  // Bare URLs may be followed by Markdown delimiters or sentence punctuation.
+  for (const match of source.matchAll(/https?:\/\/[^\s<>"']+/g)) {
     const url = trimUrlPunctuation(match[0])
     if (url) urls.add(url)
   }
