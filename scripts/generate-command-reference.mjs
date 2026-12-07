@@ -23,7 +23,8 @@ function render(language) {
     ''
   ]
   for (const group of manifest.groups) {
-    lines.push('### ' + group.name, '', group.description, '', group.commands.map((command) => '- `' + group.name + ' ' + command + '`').join('\n'), '')
+    const commands = group.commands.length ? group.commands : ['']
+    lines.push('### ' + group.name, '', group.description, '', commands.map((command) => '- `cm ' + group.name + (command ? ' ' + command : '') + '`').join('\n'), '')
   }
   lines.push('## ' + (english ? 'Global options' : 'Opções globais'), '', manifest.globalOptions.map((option) => '- `' + option + '`').join('\n'), '')
   lines.push(english ? 'For exact flags and argument details, run `cm <group> --help` in the installed version.' : 'Para conferir flags e argumentos exatos, execute `cm <grupo> --help` na versão instalada.')
