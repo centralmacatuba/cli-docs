@@ -91,6 +91,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: write
     steps:
       - name: Checkout clean target branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -170,6 +171,8 @@ jobs:
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
             if git -c core.hooksPath=/dev/null -c http.extraheader="$AUTH_HEADER" push origin "HEAD:refs/heads/$TARGET_BRANCH"; then
               echo "Lockfile update pushed successfully."
+              gh workflow run docs.yml --ref "$TARGET_BRANCH"
+              echo "Triggered documentation validation for the updated branch."
               exit 0
             fi
             echo "Push raced with a branch update (attempt $attempt/5); retrying."
