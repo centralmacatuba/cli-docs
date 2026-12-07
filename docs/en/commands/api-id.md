@@ -12,6 +12,7 @@ The CLI registers API commands from the operations exposed by its API adapter. C
 cm api health
 cm api health verify
 cm api status
+cm api endpoints
 cm api services
 cm api services list
 cm api services search <term>
