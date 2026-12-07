@@ -9,7 +9,7 @@ cm host doctor
 cm host api health
 ```
 
-Os comandos HOST consultam informações operacionais expostas pela integração. Não equivalem a acesso administrativo ao servidor de hospedagem.
+Os comandos HOST consultam status público e a integridade da API. Não equivalem a acesso administrativo ao servidor de hospedagem.
 
 ## Monitor
 
@@ -19,20 +19,20 @@ cm monitor status
 cm monitor services
 cm monitor incidents
 cm monitor history
-cm monitor verify
 ```
 
-O grupo monitor consulta informações de disponibilidade, serviços e incidentes quando a integração correspondente está acessível.
+O grupo monitor consulta o WebSocket Monitor. A versão atual não possui `cm monitor verify`.
 
 ## Status agregado
 
 ```sh
 cm status --help
 cm status
-cm status core
-cm status host
-cm status mcraft
-cm status all
+cm status --group core
+cm status --group host
+cm status --group mcraft
+cm status --group all
+cm status --filter <termo>
 ```
 
-A disponibilidade dos subcomandos depende da versão e das integrações configuradas.
+O grupo é informado pela opção `--group`, não como argumento posicional. Os valores aceitos são `all`, `core`, `host` e `mcraft`.
