@@ -39,11 +39,36 @@ function isPermanentError(error) {
     code === 'SELF_SIGNED_CERT_IN_CHAIN'
 }
 function isRejectedTargetError(message) {
-  return /private or reserved|embedded URL credentials|unsupported URL|too many redirects|redirect response missing Location|resolves to a private/.test(message)
+  return /private or reserved|embedded URL credentials|unsupported URL|unsupported URL port|too many redirects|redirect response missing Location|resolves to a private/.test(message)
+}
+
+function displayUrl(value) {
+  try {
+    const safe = new URL(value)
+    safe.username = ''
+    safe.password = ''
+    if (safe.search) safe.search = '?[redacted]'
+    if (safe.hash) safe.hash = '#[redacted]'
+    return safe.toString()
+  } catch {
+    return '<invalid URL>'
+  }
+}
+
+function withTimeout(promise, milliseconds, message) {
+  let timer
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Object.assign(new Error(message), { code: 'ETIMEDOUT' })), milliseconds)
+    })
+  ]).finally(() => clearTimeout(timer))
 }
 
 async function resolvePublicTarget(url) {
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('unsupported URL protocol')
+  const allowedPort = url.protocol === 'https:' ? 443 : 80
+  if (url.port && Number(url.port) !== allowedPort) throw new Error('unsupported URL port')
   if (url.username || url.password) throw new Error('embedded URL credentials are not allowed')
   const hostname = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
   if (!hostname || hostname.includes('%') || hostname === 'localhost' || PRIVATE_SUFFIXES.some((suffix) => hostname.endsWith(suffix))) {
@@ -53,10 +78,7 @@ async function resolvePublicTarget(url) {
     if (isNonPublicAddress(hostname)) throw new Error('private or reserved IP address is not allowed')
     return { address: hostname, family: isIP(hostname) }
   }
-  const records = await Promise.race([
-    lookup(hostname, { all: true, verbatim: true }),
-    new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('DNS lookup timeout'), { code: 'ETIMEDOUT' })), 8000))
-  ])
+  const records = await withTimeout(lookup(hostname, { all: true, verbatim: true }), 8000, 'DNS lookup timeout')
   if (!records.length) throw Object.assign(new Error('hostname has no DNS records'), { code: 'ENODATA' })
   if (records.some((record) => isNonPublicAddress(record.address))) {
     throw new Error('hostname resolves to a private or reserved address')
@@ -124,7 +146,7 @@ async function check(url, sourceFiles) {
       response.destroy()
       if (status === 403 || status === 405 || status === 501) {
         warnings++
-        console.warn('WARN ' + url + ' — HTTP ' + status + ' (HEAD unavailable or access restricted)')
+        console.warn('WARN ' + displayUrl(url) + ' — HTTP ' + status + ' (HEAD unavailable or access restricted)')
         return
       }
       if (transientStatuses.has(status)) {
@@ -134,11 +156,11 @@ async function check(url, sourceFiles) {
           continue
         }
         warnings++
-        console.warn('WARN ' + url + ' — ' + lastError + ' after 3 attempts (transient server response)')
+        console.warn('WARN ' + displayUrl(url) + ' — ' + lastError + ' after 3 attempts (transient server response)')
         return
       }
       if (status >= 400) throw Object.assign(new Error('HTTP ' + status), { code: 'HTTP_' + status })
-      console.log('OK   ' + url + ' — HTTP ' + status)
+      console.log('OK   ' + displayUrl(url) + ' — HTTP ' + status)
       return
     } catch (error) {
       lastError = error instanceof Error ? error.message : String(error)
@@ -149,10 +171,10 @@ async function check(url, sourceFiles) {
   }
   if (isPermanentError({ code: lastErrorCode }) || isRejectedTargetError(lastError) || /^HTTP_4\d\d$/.test(lastErrorCode)) {
     failures++
-    console.error('FAIL ' + url + ' — ' + lastError + ' — referenced in ' + [...sourceFiles].join(', '))
+    console.error('FAIL ' + displayUrl(url) + ' — ' + lastError + ' — referenced in ' + [...sourceFiles].join(', '))
   } else {
     warnings++
-    console.warn('WARN ' + url + ' — ' + lastError + ' after 3 attempts (transient network/server error)')
+    console.warn('WARN ' + displayUrl(url) + ' — ' + lastError + ' after 3 attempts (transient network/server error)')
   }
 }
 async function worker() {
