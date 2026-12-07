@@ -28,3 +28,21 @@ test('ignores fenced and inline code examples', () => {
 test('deduplicates repeated destinations', () => {
   assert.deepEqual(extractUrls('[a](https://example.org/x) <https://example.org/x>'), ['https://example.org/x'])
 })
+
+
+test('ignores tilde-fenced code blocks', () => {
+  const markdown = '~~~~text\nhttps://ignored.example\n~~~~\n\n<https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
+
+test('ignores inline code spans with variable-length backtick delimiters', () => {
+  const ticks = String.fromCharCode(96).repeat(2)
+  const markdown = 'Example ' + ticks + 'https://ignored.example' + ticks + ' <https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
+
+test('ignores backtick fences longer than three characters', () => {
+  const ticks = String.fromCharCode(96).repeat(4)
+  const markdown = ticks + 'text\nhttps://ignored.example\n' + ticks + '\n<https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
