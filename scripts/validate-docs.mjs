@@ -7,11 +7,11 @@ const required = [
   'docs/commands/generated.md', 'docs/en/commands/generated.md',
   'docs/releases.md', 'docs/en/releases.md', 'docs/404.md',
   'scripts/generate-command-reference.mjs', 'scripts/check-links.mjs',
+  'scripts/markdown-urls.mjs', 'scripts/markdown-urls.test.mjs',
   '.github/workflows/link-check.yml', 'docs/en/index.md',
   'docs/public/CNAME', 'docs/.vitepress/config.ts',
   'docs/integrations/host.md', 'docs/integrations/monitor.md',
   'docs/en/integrations/host.md', 'docs/en/integrations/monitor.md',
-  'scripts/markdown-urls.mjs', 'scripts/markdown-urls.test.mjs',
 ]
 const missing = required.filter((file) => !existsSync(file))
 if (missing.length) {
@@ -40,14 +40,18 @@ for (const file of markdownFiles) {
   }
 }
 const manifest = JSON.parse(readFileSync('docs/commands/manifest.json', 'utf8'))
+const releasePt = readFileSync('docs/releases.md', 'utf8')
+const releaseEn = readFileSync('docs/en/releases.md', 'utf8')
 const validSource = manifest.source?.repository?.startsWith('https://github.com/') &&
-  /^[0-9a-f]{40}$/.test(manifest.source?.commit ?? '')
+  /^[0-9a-f]{40}$/.test(manifest.source?.commit ?? '') &&
+  releasePt.includes(manifest.source.commit) && releaseEn.includes(manifest.source.commit)
 const validGroups = Array.isArray(manifest.groups) && manifest.groups.every((group) =>
   typeof group.path === 'string' && group.path.trim() &&
-  typeof group.name === 'string' && Array.isArray(group.commands) &&
+  typeof group.name === 'string' && typeof group.description === 'string' &&
+  typeof group.descriptionEn === 'string' && Array.isArray(group.commands) &&
   group.commands.every((command) => typeof command === 'string'))
-if (manifest.product !== 'Central Macatuba - CLI' || !validSource || !validGroups) {
-  console.error('CLI command manifest metadata or command paths are invalid.')
+if (manifest.product !== 'Central Macatuba - CLI' || !validSource || !validGroups || !manifest.source.noteEn) {
+  console.error('CLI command manifest metadata, localized descriptions, or release snapshot references are invalid.')
   process.exitCode = 1
 }
-if (!process.exitCode) console.log('Validated ' + markdownFiles.length + ' Markdown pages, command manifest, and custom-domain configuration.')
+if (!process.exitCode) console.log('Validated ' + markdownFiles.length + ' Markdown pages, command manifest, release snapshot, and custom-domain configuration.')

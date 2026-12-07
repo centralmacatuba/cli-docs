@@ -12,7 +12,7 @@ The `centralmacatuba` executable and its `cm` alias expose the same commands.
 
 ### API
 
-Recursos públicos e operações da API
+Public API endpoints and service resources
 
 - `cm api health`
 - `cm api health verify`
@@ -52,7 +52,7 @@ Recursos públicos e operações da API
 
 ### API Services (alias)
 
-Alias em inglês para o catálogo de serviços
+English alias for the public service catalog
 
 - `cm api services`
 - `cm api services list`
@@ -61,7 +61,7 @@ Alias em inglês para o catálogo de serviços
 
 ### CM ID
 
-Identidade e sessão local
+CLI identity and sign-in session
 
 - `cm id login`
 - `cm id whoami`
@@ -71,14 +71,14 @@ Identidade e sessão local
 
 ### Language
 
-Idioma da interface
+Set the CLI interface language
 
 - `cm language`
 - `cm language set <pt-BR|en>`
 
 ### Config
 
-Configuração local e perfis
+Local configuration and named profiles
 
 - `cm config path`
 - `cm config get <key>`
@@ -89,14 +89,14 @@ Configuração local e perfis
 
 ### Doctor
 
-Diagnóstico local
+Local runtime and configuration diagnostics
 
 - `cm doctor`
 - `cm doctor --fix`
 
 ### Integrations
 
-Inventário local de integrações
+Inventory of known CLI integrations
 
 - `cm integrations`
 - `cm integrations --filter <term>`
@@ -105,14 +105,14 @@ Inventário local de integrações
 
 ### Status
 
-Estado agregado dos serviços
+Aggregated ecosystem service status
 
 - `cm status`
 - `cm status [--group <all|core|host|mcraft>] [--filter <term>]`
 
 ### HOST
 
-Estado público do HOST e saúde da API
+Public HOST status and API health checks
 
 - `cm host status`
 - `cm host doctor`
@@ -120,7 +120,7 @@ Estado público do HOST e saúde da API
 
 ### Monitor
 
-Dados e validação do WebSocket Monitor
+WebSocket Monitor status, history, and incidents
 
 - `cm monitor status`
 - `cm monitor services`
@@ -130,7 +130,7 @@ Dados e validação do WebSocket Monitor
 
 ### Mcraft Network
 
-Diretório público de proxies
+Public Minecraft proxy directory
 
 - `cm mcraft network status`
 - `cm mcraft network list [--limit <number>] [--q <term>] [--software <name>] [--available-only] [--cursor <cursor>]`
@@ -140,7 +140,7 @@ Diretório público de proxies
 
 ### Mcraft Maps
 
-Catálogo público de mapas
+Public Minecraft map catalog
 
 - `cm mcraft maps list [--limit <number>] [--category <category>] [--tag <tag>]`
 - `cm mcraft maps search <term> [--limit <number>]`
@@ -149,7 +149,7 @@ Catálogo público de mapas
 
 ### Mcraft Mods
 
-Catálogo público de mods
+Public Minecraft mod catalog
 
 - `cm mcraft mods list [--limit <number>] [--category <category>] [--tag <tag>]`
 - `cm mcraft mods search <term> [--limit <number>]`
@@ -158,21 +158,21 @@ Catálogo público de mods
 
 ### Mcraft Signal
 
-Estado do serviço público Signal
+Public Signal service status
 
 - `cm mcraft signal status`
 - `cm mcraft signal verify`
 
 ### Mcraft P2P
 
-Estado dos serviços públicos P2P
+Public peer-to-peer service status
 
 - `cm mcraft p2p status`
 - `cm mcraft p2p verify`
 
 ### Wiki
 
-Wiki pública somente leitura
+Public, read-only Wiki queries
 
 - `cm wiki status`
 - `cm wiki search <term>`
@@ -183,7 +183,7 @@ Wiki pública somente leitura
 
 ### Forum
 
-Fórum Discourse público somente leitura
+Public, read-only Discourse queries
 
 - `cm forum status`
 - `cm forum categories`
@@ -194,7 +194,7 @@ Fórum Discourse público somente leitura
 
 ### Completion
 
-Geração de autocompletar para shells
+Generate shell completion scripts
 
 - `cm completion bash`
 - `cm completion zsh`
@@ -203,20 +203,20 @@ Geração de autocompletar para shells
 
 ### Update
 
-Gerenciamento de atualizações da CLI
+CLI update management
 
 - `cm update check`
 - `cm update install [--manager npm|pnpm]`
 
 ### Self-update
 
-Atalho para instalar a versão mais recente
+Install the latest CLI version
 
 - `cm self-update [--manager npm|pnpm]`
 
 ### Version
 
-Versão instalada da CLI
+Print the installed CLI version
 
 - `cm version`
 
@@ -234,4 +234,4 @@ Versão instalada da CLI
 
 For exact flags and argument details, run `cm <group> --help` in the installed version.
 
-Manifest refresh note: Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar.
+Manifest refresh note: Refresh this manifest whenever the documented CLI branch or source commit changes.

@@ -34,7 +34,7 @@ permissions:
 
 concurrency:
   group: docs-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -83,6 +83,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: docs-pages-production
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
@@ -92,7 +95,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check that this build is still the latest principal commit
+      - name: Check whether relevant documentation changed after this build
         id: freshness
         env:
           GH_TOKEN: ${{ github.token }}
@@ -102,9 +105,15 @@ jobs:
           latest="$(gh api "repos/${GITHUB_REPOSITORY}/commits/principal" --jq .sha)"
           if [ "$latest" = "$GITHUB_SHA" ]; then
             echo "is_current=true" >> "$GITHUB_OUTPUT"
-          else
+            exit 0
+          fi
+          changed_files="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...${latest}" --jq '.files[].filename')"
+          if printf '%s\n' "$changed_files" | grep -Eq '^(docs/|scripts/|README\.md$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|\.npmrc$|tsconfig\.json$|\.github/workflows/(docs|sync-pnpm-lockfile)\.yml$)'; then
             echo "is_current=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping stale Pages artifact from $GITHUB_SHA; principal is now $latest."
+            echo "Skipping stale Pages artifact; documentation inputs changed after $GITHUB_SHA."
+          else
+            echo "is_current=true" >> "$GITHUB_OUTPUT"
+            echo "Only unrelated files changed after $GITHUB_SHA; this artifact remains current."
           fi
       - name: Deploy validated Pages artifact
         id: deployment

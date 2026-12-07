@@ -7,7 +7,8 @@
     "repository": "https://github.com/centralmacatuba/cli",
     "branch": "feat/monitor-verify-network-search",
     "commit": "cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8",
-    "note": "Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar."
+    "note": "Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar.",
+    "noteEn": "Refresh this manifest whenever the documented CLI branch or source commit changes."
   },
   "globalOptions": [
     "--help",
@@ -61,7 +62,8 @@
         "servicos streaming live verify",
         "sos list-alerts",
         "tempo verify"
-      ]
+      ],
+      "descriptionEn": "Public API endpoints and service resources"
     },
     {
       "path": "api services",
@@ -72,7 +74,8 @@
         "list",
         "search <term>",
         "export --output <file>"
-      ]
+      ],
+      "descriptionEn": "English alias for the public service catalog"
     },
     {
       "path": "id",
@@ -84,7 +87,8 @@
         "logout",
         "status",
         "verify"
-      ]
+      ],
+      "descriptionEn": "CLI identity and sign-in session"
     },
     {
       "path": "language",
@@ -93,7 +97,8 @@
       "commands": [
         "",
         "set <pt-BR|en>"
-      ]
+      ],
+      "descriptionEn": "Set the CLI interface language"
     },
     {
       "path": "config",
@@ -106,7 +111,8 @@
         "list --all-profiles",
         "validate",
         "set <key> <value>"
-      ]
+      ],
+      "descriptionEn": "Local configuration and named profiles"
     },
     {
       "path": "doctor",
@@ -115,7 +121,8 @@
       "commands": [
         "",
         "--fix"
-      ]
+      ],
+      "descriptionEn": "Local runtime and configuration diagnostics"
     },
     {
       "path": "integrations",
@@ -126,7 +133,8 @@
         "--filter <term>",
         "list",
         "list --filter <term>"
-      ]
+      ],
+      "descriptionEn": "Inventory of known CLI integrations"
     },
     {
       "path": "status",
@@ -135,7 +143,8 @@
       "commands": [
         "",
         "[--group <all|core|host|mcraft>] [--filter <term>]"
-      ]
+      ],
+      "descriptionEn": "Aggregated ecosystem service status"
     },
     {
       "path": "host",
@@ -145,7 +154,8 @@
         "status",
         "doctor",
         "api health"
-      ]
+      ],
+      "descriptionEn": "Public HOST status and API health checks"
     },
     {
       "path": "monitor",
@@ -157,7 +167,8 @@
         "incidents",
         "history",
         "verify"
-      ]
+      ],
+      "descriptionEn": "WebSocket Monitor status, history, and incidents"
     },
     {
       "path": "mcraft network",
@@ -169,7 +180,8 @@
         "search <term> [--limit <number>] [--software <name>] [--available-only] [--cursor <cursor>]",
         "get <id>",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public Minecraft proxy directory"
     },
     {
       "path": "mcraft maps",
@@ -180,7 +192,8 @@
         "search <term> [--limit <number>]",
         "get <id>",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public Minecraft map catalog"
     },
     {
       "path": "mcraft mods",
@@ -191,7 +204,8 @@
         "search <term> [--limit <number>]",
         "get <id>",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public Minecraft mod catalog"
     },
     {
       "path": "mcraft signal",
@@ -200,7 +214,8 @@
       "commands": [
         "status",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public Signal service status"
     },
     {
       "path": "mcraft p2p",
@@ -209,7 +224,8 @@
       "commands": [
         "status",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public peer-to-peer service status"
     },
     {
       "path": "wiki",
@@ -222,7 +238,8 @@
         "pages",
         "categories",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public, read-only Wiki queries"
     },
     {
       "path": "forum",
@@ -235,7 +252,8 @@
         "search <term>",
         "topic <id|slug/id>",
         "verify"
-      ]
+      ],
+      "descriptionEn": "Public, read-only Discourse queries"
     },
     {
       "path": "completion",
@@ -246,7 +264,8 @@
         "zsh",
         "fish",
         "powershell"
-      ]
+      ],
+      "descriptionEn": "Generate shell completion scripts"
     },
     {
       "path": "update",
@@ -255,7 +274,8 @@
       "commands": [
         "check",
         "install [--manager npm|pnpm]"
-      ]
+      ],
+      "descriptionEn": "CLI update management"
     },
     {
       "path": "self-update",
@@ -263,7 +283,8 @@
       "description": "Atalho para instalar a versão mais recente",
       "commands": [
         "[--manager npm|pnpm]"
-      ]
+      ],
+      "descriptionEn": "Install the latest CLI version"
     },
     {
       "path": "version",
@@ -271,7 +292,8 @@
       "description": "Versão instalada da CLI",
       "commands": [
         ""
-      ]
+      ],
+      "descriptionEn": "Print the installed CLI version"
     }
   ]
 }

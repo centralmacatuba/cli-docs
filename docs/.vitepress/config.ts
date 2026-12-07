@@ -9,6 +9,7 @@ const ptNav = [
   { text: 'Monitor', link: '/integrations/monitor' },
   { text: 'Segurança', link: '/security/' },
   { text: 'Versões', link: '/releases' },
+  { text: 'Suporte', link: '/troubleshooting/' },
 ]
 
 const enNav = [
@@ -20,6 +21,7 @@ const enNav = [
   { text: 'Monitor', link: '/en/integrations/monitor' },
   { text: 'Security', link: '/en/security/' },
   { text: 'Versions', link: '/en/releases' },
+  { text: 'Support', link: '/en/troubleshooting/' },
 ]
 
 export default defineConfig({
@@ -157,6 +159,13 @@ export default defineConfig({
         },
         outline: { level: [2, 3], label: 'On this page' },
         docFooter: { prev: 'Previous page', next: 'Next page' },
+        lastUpdatedText: 'Last updated',
+        returnToTopLabel: 'Return to top',
+        sidebarMenuLabel: 'Menu',
+        darkModeSwitchLabel: 'Appearance',
+        lightModeSwitchTitle: 'Switch to light theme',
+        darkModeSwitchTitle: 'Switch to dark theme',
+        skipToContentLabel: 'Skip to content',
       },
     },
   },
