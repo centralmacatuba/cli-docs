@@ -4,8 +4,12 @@ function stripFencedCode(markdown) {
   let activeFence = null
 
   for (const line of lines) {
+    // Remove blockquote container markers for syntax detection, while keeping
+    // ordinary quoted prose intact in the output.
+    const content = line.replace(/^(?: {0,3}> ?)+/, '')
+
     if (activeFence) {
-      const closing = line.match(/^ {0,3}(`+|~+)\s*$/)
+      const closing = content.match(/^ {0,3}(\x60+|~+)\s*$/)
       if (closing && closing[1][0] === activeFence.character && closing[1].length >= activeFence.length) {
         activeFence = null
       }
@@ -13,8 +17,14 @@ function stripFencedCode(markdown) {
       continue
     }
 
-    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
-    if (opening && (opening[1][0] === '~' || !opening[2].includes('`'))) {
+    // Indented code blocks are not active links, including inside blockquotes.
+    if (/^(?: {4,}|\t)/.test(content)) {
+      output.push('')
+      continue
+    }
+
+    const opening = content.match(/^ {0,3}(\x60{3,}|~{3,})(.*)$/)
+    if (opening && (opening[1][0] === '~' || !opening[2].includes(String.fromCharCode(96)))) {
       activeFence = { character: opening[1][0], length: opening[1].length }
       output.push('')
       continue
