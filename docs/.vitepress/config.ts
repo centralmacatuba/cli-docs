@@ -73,6 +73,45 @@ export default defineConfig({
           { text: 'FAQ', link: '/troubleshooting/faq' },
         ] },
       ],
+      '/en/guide/': [
+        { text: 'Getting started', items: [
+          { text: 'Installation', link: '/en/guide/installation' },
+          { text: 'Quick start', link: '/en/guide/quick-start' },
+          { text: 'Configuration', link: '/en/guide/configuration' },
+          { text: 'Automation', link: '/en/guide/automation' },
+        ] },
+      ],
+      '/en/commands/': [
+        { text: 'Command reference', items: [
+          { text: 'Overview', link: '/en/commands/' },
+          { text: 'Core and configuration', link: '/en/commands/core' },
+          { text: 'API and identity', link: '/en/commands/api-id' },
+          { text: 'HOST and monitoring', link: '/en/commands/operations' },
+          { text: 'Mcraft', link: '/en/commands/mcraft' },
+          { text: 'Wiki and Forum', link: '/en/commands/community' },
+        ] },
+      ],
+      '/en/integrations/': [
+        { text: 'Integrations', items: [
+          { text: 'Overview', link: '/en/integrations/' },
+          { text: 'API and SDK', link: '/en/integrations/api' },
+          { text: 'CM ID', link: '/en/integrations/cm-id' },
+          { text: 'Mcraft', link: '/en/integrations/mcraft' },
+          { text: 'Wiki and Forum', link: '/en/integrations/community' },
+        ] },
+      ],
+      '/en/security/': [
+        { text: 'Security', items: [
+          { text: 'Principles', link: '/en/security/' },
+          { text: 'Credentials and sessions', link: '/en/security/credentials' },
+        ] },
+      ],
+      '/en/troubleshooting/': [
+        { text: 'Support', items: [
+          { text: 'Troubleshooting', link: '/en/troubleshooting/' },
+          { text: 'FAQ', link: '/en/troubleshooting/faq' },
+        ] },
+      ],
     },
     editLink: {
       pattern: 'https://github.com/centralmacatuba/cli-docs/edit/principal/docs/:path',
