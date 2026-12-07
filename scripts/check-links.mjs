@@ -42,7 +42,7 @@ function isRejectedTargetError(message) {
   return /private or reserved|embedded URL credentials|unsupported URL|unsupported URL port|too many redirects|redirect response missing Location|resolves to a private/.test(message)
 }
 
-function displayUrl(value) {
+function displayError(error, url) {\n  const message = error instanceof Error ? error.message : String(error)\n  return message.replaceAll(url, displayUrl(url))\n}\n\nfunction displayUrl(value) {
   try {
     const safe = new URL(value)
     safe.username = ''
@@ -163,7 +163,7 @@ async function check(url, sourceFiles) {
       console.log('OK   ' + displayUrl(url) + ' — HTTP ' + status)
       return
     } catch (error) {
-      lastError = error instanceof Error ? error.message : String(error)
+      lastError = displayError(error, url)
       lastErrorCode = error?.code ?? ''
       if (isPermanentError(error) || isRejectedTargetError(lastError)) break
       if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** attempt)))
