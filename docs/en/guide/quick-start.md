@@ -8,27 +8,35 @@ cm --help
 cm doctor
 ```
 
-Explore command groups:
+Explore the available command groups:
 
 ```sh
-cm integrations
 cm api --help
-cm mcraft --help
+cm id --help
+cm host --help
 cm monitor --help
+cm mcraft --help
+cm wiki --help
+cm forum --help
+cm completion --help
+cm update --help
 ```
+
+There is no `integrations` command in the current implementation. The installed binary's help output is authoritative.
 
 Use `--json` for machine-readable output where supported:
 
 ```sh
 cm --json doctor
-cm --json integrations
+cm --json status
+cm --json monitor status
 ```
 
-Public commands may work without authentication. Private operations require a CM ID session:
+Public commands may work without authentication. For operations that require identity, use CM ID:
 
 ```sh
 cm id login
 cm id whoami
+cm id status
+cm id logout
 ```
-
-The installed binary's help output is authoritative for supported commands and options.
