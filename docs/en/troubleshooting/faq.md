@@ -4,7 +4,7 @@
 `centralmacatuba` is the full executable name; `cm` is its short alias.
 
 ## Do I need to log in?
-Not for public queries. Private operations require CM ID and appropriate authorization.
+No. CM ID provides identity and a CLI session, but it does not authorize access to the private API. In this documented snapshot, the CLI exposes no private API operations that signing in would enable.
 
 ## Does the CLI modify remote data?
 The documented integrations are predominantly read-only. Any remote write operation must be clearly identified in the command help.
