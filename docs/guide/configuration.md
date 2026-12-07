@@ -1,21 +1,21 @@
 # Configuração
 
-A CLI oferece configuração local e perfis para separar ambientes, como desenvolvimento e produção.
+A CLI oferece configuração local e perfis.
 
-Consulte a ajuda da versão instalada:
+## Comandos disponíveis
 
 ```sh
 cm config --help
-cm config list
 cm config path
-cm config validate
+cm config get <chave>
+cm config set <chave> <valor>
 ```
 
-A interface de configuração pode evoluir entre versões. Use `cm config get <chave>` e `cm config set <chave> <valor>` apenas para opções listadas pela própria CLI.
+A versão atual não oferece `config list` nem `config validate`. Use apenas as chaves documentadas pela CLI e evite armazenar tokens, senhas ou chaves de API em configurações comuns.
 
 ## Idioma
 
-A CLI usa português do Brasil como idioma padrão e oferece inglês:
+Português do Brasil é o idioma padrão. O inglês também está disponível:
 
 ```sh
 cm language
@@ -25,13 +25,10 @@ cm language set en
 
 ## Perfis
 
-Use `--profile <nome>` quando o comando oferecer suporte a perfis. Evite armazenar tokens, senhas ou chaves de API em arquivos de configuração comuns.
-
-## Validar
+A opção global `--profile <nome>` seleciona o perfil usado pelos comandos que leem a configuração:
 
 ```sh
-cm config validate
-cm doctor
+cm --profile production config path
 ```
 
-A validação deve ser executada após alterações de configuração ou migrações de versão.
+O comando `config set profile <nome>` altera o perfil ativo conforme a implementação da CLI. Consulte `cm config --help` e a ajuda da versão instalada antes de automatizar alterações.
