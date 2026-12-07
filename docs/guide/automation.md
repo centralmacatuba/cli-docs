@@ -1,6 +1,6 @@
 # Uso em automações
 
-A CLI foi projetada para ser utilizável em scripts, jobs e pipelines.
+A CLI pode ser usada em scripts, jobs e pipelines.
 
 ## Boas práticas
 
@@ -8,15 +8,15 @@ A CLI foi projetada para ser utilizável em scripts, jobs e pipelines.
 - Trate códigos de saída diferentes de zero como falha.
 - Defina explicitamente o perfil/ambiente quando aplicável.
 - Não imprima tokens nem armazene segredos no repositório.
-- Use timeouts e retries no orquestrador quando a integração remota permitir.
 - Evite depender de mensagens humanas, cores ou formatação de terminal.
 
 ## Exemplos
 
 ```sh
 cm --json doctor
+cm --json status
 cm --json monitor status
-cm --json mcraft network list
+cm --json mcraft network list --limit 10
 ```
 
-Confirme os comandos e opções disponíveis com `cm <grupo> --help`. Nem todos os grupos aceitam as mesmas opções globais.
+A opção global `--json` é implementada por vários comandos, mas a forma da resposta varia conforme o grupo. Consulte `cm <grupo> <comando> --help` antes de integrar a saída em automações.
