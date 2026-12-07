@@ -6,6 +6,15 @@ const required = [
   'docs/guide/installation.md',
   'docs/guide/quick-start.md',
   'docs/commands/index.md',
+  'docs/commands/manifest.json',
+  'docs/commands/generated.md',
+  'docs/en/commands/generated.md',
+  'docs/releases.md',
+  'docs/en/releases.md',
+  'docs/404.md',
+  'scripts/generate-command-reference.mjs',
+  'scripts/check-links.mjs',
+  '.github/workflows/link-check.yml',
   'docs/en/index.md',
   'docs/public/CNAME',
   'docs/.vitepress/config.ts',
@@ -42,4 +51,10 @@ for (const file of markdownFiles) {
   }
 }
 
-if (!process.exitCode) console.log(`Validated ${markdownFiles.length} Markdown pages and custom-domain configuration.`)
+const manifest = JSON.parse(readFileSync('docs/commands/manifest.json', 'utf8'))
+if (manifest.product !== 'Central Macatuba - CLI' || !/^[0-9a-f]{40}$/.test(manifest.source?.commit ?? '') || !Array.isArray(manifest.groups)) {
+  console.error('CLI command manifest metadata is invalid.')
+  process.exitCode = 1
+}
+
+if (!process.exitCode) console.log(`Validated ${markdownFiles.length} Markdown pages, command manifest, and custom-domain configuration.`)
