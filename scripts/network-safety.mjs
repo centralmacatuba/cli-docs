@@ -45,6 +45,7 @@ function isNonPublicIPv6(address) {
   // IETF protocol assignments (2001::/23), 6to4 (2002::/16), and
   // documentation space (3fff::/20) are not valid public link targets.
   if ((words[0] === 0x2001 && (words[1] <= 0x01ff || words[1] === 0x0db8)) ||
+      (words[0] === 0x3ffe) || // Deprecated 6bone allocation.
       words[0] === 0x2002 ||
       (words[0] === 0x3fff && (words[1] & 0xf000) === 0)) return true
 
