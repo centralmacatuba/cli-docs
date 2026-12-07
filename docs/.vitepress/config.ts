@@ -6,7 +6,6 @@ const ptNav = [
   { text: 'Comandos', link: '/commands/' },
   { text: 'Integrações', link: '/integrations/' },
   { text: 'Segurança', link: '/security/' },
-  { text: 'Suporte', link: '/troubleshooting/' },
   { text: 'Versões', link: '/releases' },
 ]
 
@@ -16,8 +15,7 @@ const enNav = [
   { text: 'Commands', link: '/en/commands/' },
   { text: 'Integrations', link: '/en/integrations/' },
   { text: 'Security', link: '/en/security/' },
-  { text: 'Support', link: '/en/troubleshooting/' },
-  { text: 'Releases', link: '/en/releases' },
+  { text: 'Versions', link: '/en/releases' },
 ]
 
 export default defineConfig({
@@ -139,16 +137,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      themeConfig: {
-        nav: enNav,
-        editLink: { text: 'Edit this page on GitHub' },
-        footer: {
-          message: 'Independent project developed by Desenvolvedor EE (DevEE).',
-          copyright: '© Central Macatuba — community and technical documentation.',
-        },
-        outline: { level: [2, 3], label: 'On this page' },
-        docFooter: { prev: 'Previous page', next: 'Next page' },
-      },
+      themeConfig: { nav: enNav },
     },
   },
 })

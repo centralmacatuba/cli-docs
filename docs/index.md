@@ -62,4 +62,3 @@ A CLI e suas integrações evoluem por branches e pull requests. Esta documenta�
 - [Histórico de versões](/releases)
 - [Integrações](/integrations/)
 - [Segurança](/security/)
-- [Suporte e solução de problemas](/troubleshooting/)

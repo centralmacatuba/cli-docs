@@ -63,6 +63,8 @@ jobs:
         run: pnpm audit --audit-level=low
       - name: Validate documentation
         run: pnpm docs:validate
+      - name: Type-check VitePress configuration
+        run: pnpm docs:typecheck
       - name: Check external links
         run: pnpm docs:links
       - name: Build VitePress
@@ -81,12 +83,28 @@ jobs:
     timeout-minutes: 10
     permissions:
       actions: read
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check that this build is still the latest principal commit
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/${GITHUB_REPOSITORY}/commits/principal" --jq .sha)"
+          if [ "$latest" = "$GITHUB_SHA" ]; then
+            echo "is_current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_current=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping stale Pages artifact from $GITHUB_SHA; principal is now $latest."
+          fi
       - name: Deploy validated Pages artifact
         id: deployment
+        if: steps.freshness.outputs.is_current == 'true'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
