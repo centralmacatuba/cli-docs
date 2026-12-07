@@ -15,7 +15,7 @@ test('accepts globally routable IPv4 addresses', () => {
 })
 
 test('rejects non-global IPv6, including NAT64 and IPv4-mapped addresses', () => {
-  for (const address of ['::', '::1', 'fc00::1', 'fe80::1', 'ff02::1', '::ffff:127.0.0.1', '64:ff9b::a00:1', '2001:20::1', '2001:db8::1', '2002:0808:0808::1', '3fff::1']) {
+  for (const address of ['::', '::1', 'fc00::1', 'fe80::1', 'ff02::1', '::ffff:127.0.0.1', '64:ff9b::a00:1', '2001:20::1', '2001:db8::1', '2001:db8:1::1', '2002:0808:0808::1', '3fff::1']) {
     assert.equal(isNonPublicAddress(address), true, address)
   }
 })
