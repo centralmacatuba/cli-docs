@@ -36,6 +36,7 @@ Recursos públicos e operações da API
 - `cm api paginas verify`
 - `cm api redicionador verify`
 - `cm api servicos`
+- `cm api servicos search`
 - `cm api servicos verify`
 - `cm api servicos cursos search`
 - `cm api servicos cursos verify`
@@ -98,6 +99,7 @@ Diagnóstico local
 Inventário local de integrações
 
 - `cm integrations`
+- `cm integrations --filter <term>`
 - `cm integrations list`
 - `cm integrations list --filter <term>`
 

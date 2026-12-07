@@ -48,6 +48,7 @@
         "paginas verify",
         "redicionador verify",
         "servicos",
+        "servicos search",
         "servicos verify",
         "servicos cursos search",
         "servicos cursos verify",
@@ -122,6 +123,7 @@
       "description": "Inventário local de integrações",
       "commands": [
         "",
+        "--filter <term>",
         "list",
         "list --filter <term>"
       ]
