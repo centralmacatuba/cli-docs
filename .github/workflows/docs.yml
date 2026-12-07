@@ -63,6 +63,8 @@ jobs:
         run: pnpm audit --audit-level=low
       - name: Validate documentation
         run: pnpm docs:validate
+      - name: Type-check VitePress configuration
+        run: pnpm docs:typecheck
       - name: Check external links
         run: pnpm docs:links
       - name: Build VitePress
