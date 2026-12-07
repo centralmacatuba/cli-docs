@@ -46,19 +46,23 @@ function trimUrlPunctuation(value) {
   return url
 }
 
+export function extractAngleAutolinks(source) {
+  return [...source.matchAll(/<(https?:\/\/[^>\s]+)>/g)].map((match) => match[1])
+}
+
+export function extractMarkdownLinkDestinations(source) {
+  const markdownLink = /!?\[[^\]]*\]\(\s*(?:<((?:https?):\/\/[^>\s]+)>|((?:https?):\/\/(?:[^()\s]|\([^()\s]*\))+))/g
+  return [...source.matchAll(markdownLink)]
+    .map((match) => match[1] ?? match[2])
+    .filter(Boolean)
+}
+
 export function extractUrls(markdown) {
   const source = stripInlineCode(stripFencedCode(markdown))
-  const urls = new Set()
-
-  // Angle-bracket autolinks preserve every character inside the brackets.
-  for (const match of source.matchAll(/<(https?:\/\/[^>\s]+)>/g)) urls.add(match[1])
-
-  // Markdown destinations balance parentheses without consuming the outer link delimiter.
-  const markdownLink = /!?\[[^\]]*\]\(\s*(?:<((?:https?):\/\/[^>\s]+)>|((?:https?):\/\/(?:[^()\s]|\([^()\s]*\))+))/g
-  for (const match of source.matchAll(markdownLink)) {
-    const destination = match[1] ?? match[2]
-    if (destination) urls.add(destination)
-  }
+  const urls = new Set([
+    ...extractAngleAutolinks(source),
+    ...extractMarkdownLinkDestinations(source)
+  ])
 
   // Bare URLs may be followed by Markdown delimiters or sentence punctuation.
   for (const match of source.matchAll(/https?:\/\/[^\s<>"']+/g)) {
