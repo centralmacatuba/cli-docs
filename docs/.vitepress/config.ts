@@ -140,6 +140,13 @@ export default defineConfig({
     },
     outline: { level: [2, 3], label: 'Nesta página' },
     docFooter: { prev: 'Página anterior', next: 'Próxima página' },
+    lastUpdatedText: 'Última atualização',
+    returnToTopLabel: 'Voltar ao topo',
+    sidebarMenuLabel: 'Menu',
+    darkModeSwitchLabel: 'Aparência',
+    lightModeSwitchTitle: 'Mudar para o tema claro',
+    darkModeSwitchTitle: 'Mudar para o tema escuro',
+    skipToContentLabel: 'Pular para o conteúdo',
   },
   locales: {
     root: { label: 'Português', lang: 'pt-BR', link: '/', themeConfig: { nav: ptNav } },
