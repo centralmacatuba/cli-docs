@@ -52,7 +52,7 @@ export function extractAngleAutolinks(source) {
 
 export function extractMarkdownLinkDestinations(source) {
   const destinations = []
-  const linkStart = /!?\\[[^\\]]*\\]\\(\\s*/g
+  const linkStart = /!?\[[^\]]*\]\(\s*/g
   let match
 
   while ((match = linkStart.exec(source)) !== null) {
@@ -63,16 +63,18 @@ export function extractMarkdownLinkDestinations(source) {
       const close = source.indexOf('>', index + 1)
       if (close < 0) continue
       destination = source.slice(index + 1, close)
-      if (!/^https?:\\/\\//i.test(destination)) continue
+      if (!destination.startsWith('http://') && !destination.startsWith('https://')) continue
       destinations.push(destination)
       continue
     }
 
-    if (!/^https?:\\/\\//i.test(source.slice(index, index + 8))) continue
+    const candidate = source.slice(index, index + 8).toLowerCase()
+    if (!candidate.startsWith('http://') && !candidate.startsWith('https://')) continue
+
     let depth = 0
     while (index < source.length) {
       const char = source[index]
-      if (/\\s/.test(char)) break
+      if (/\s/.test(char)) break
       if (char === '(') {
         depth++
         destination += char
@@ -80,7 +82,7 @@ export function extractMarkdownLinkDestinations(source) {
         if (depth === 0) break
         depth--
         destination += char
-      } else if (char === '\\\\' && index + 1 < source.length) {
+      } else if (char === '\\' && index + 1 < source.length) {
         destination += source[index + 1]
         index++
       } else {
