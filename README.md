@@ -101,13 +101,19 @@ cli-docs/
 │   ├── index.md
 │   ├── guide/
 │   ├── commands/
+│   │   ├── manifest.json
+│   │   └── generated.md (gerado)
+│   ├── releases.md
+│   ├── 404.md
 │   ├── integrations/
 │   ├── security/
 │   ├── troubleshooting/
 │   ├── reference/
 │   └── en/
 └── scripts/
-    └── validate-docs.mjs
+    ├── validate-docs.mjs
+    ├── generate-command-reference.mjs
+    └── check-links.mjs
 ```
 
 A estrutura final poderá evoluir durante a implementação, sem perder a separação entre guia, referência de comandos, integrações e suporte.
@@ -129,20 +135,26 @@ A configuração DNS e a ativação de Pages dependem de acesso ao painel do pro
 - Build reproduzível com versão de Node.js e pnpm fixadas.
 - Workflow manual `sync-pnpm-lockfile.yml` para gerar/atualizar o lockfile em branches de trabalho, validar instalação congelada, auditoria e build, e fazer commit apenas do `pnpm-lock.yaml`.
 - O workflow de sincronização não deve gravar diretamente na branch `principal`.
-- CI em pull requests: instalação congelada, validação de links internos, checagem de estrutura e build.
+- CI em pull requests: instalação congelada, validação de estrutura, manifesto e build.
+- Verificação de links externos em workflow separado, manual e semanal, com avisos para bloqueios/rate limits.
 - Deploy automatizado na branch principal.
 - Sem segredos no repositório.
 - Dependabot para dependências e GitHub Actions.
 - Actions fixadas por SHA sempre que possível.
 - Evitar workflows agendados ou execuções desnecessárias para reduzir consumo de minutos.
 - Links externos identificados e revisados; links temporários/privados não devem ser publicados.
+- Referência completa de comandos gerada a partir de manifesto estruturado com commit de origem registrado.
+- Histórico de versões e página 404 publicados; cópias imutáveis por versão começam após o primeiro release real da CLI.
 
 ## 7. Critérios de conclusão
 
 - [ ] VitePress configurado com pt-BR padrão e en-US alternativo.
 - [ ] Navegação e páginas iniciais implementadas.
 - [ ] Guia de instalação, configuração e primeiros passos.
-- [ ] Referência baseada nos comandos reais da CLI.
+- [ ] Referência baseada nos comandos reais da CLI e manifesto atualizado no mesmo ciclo das PRs.
+- [ ] Mapa completo de comandos gerado e validado.
+- [ ] Histórico de versões e página 404 implementados.
+- [ ] Verificação externa de links configurada.
 - [ ] Integrações e segurança documentadas sem expor segredos.
 - [ ] Layout responsivo e acessível.
 - [ ] Lockfile pnpm gerado e versionado.
