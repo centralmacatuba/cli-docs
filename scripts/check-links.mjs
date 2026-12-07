@@ -39,7 +39,7 @@ function isPermanentError(error) {
     code === 'SELF_SIGNED_CERT_IN_CHAIN'
 }
 function isRejectedTargetError(message) {
-  return /private or reserved|embedded URL credentials|unsupported URL|too many redirects|resolves to a private/.test(message)
+  return /private or reserved|embedded URL credentials|unsupported URL|too many redirects|redirect response missing Location|resolves to a private/.test(message)
 }
 
 async function resolvePublicTarget(url) {
@@ -94,7 +94,7 @@ async function request(url) {
     if ([301, 302, 303, 307, 308].includes(response.statusCode)) {
       const location = response.headers.location
       response.destroy()
-      if (!location) return { statusCode: response.statusCode, headers: response.headers }
+      if (!location) throw new Error('redirect response missing Location header')
       if (redirects === 5) throw new Error('too many redirects')
       current = new URL(location, current)
       continue
@@ -114,7 +114,7 @@ async function check(url, sourceFiles) {
       const response = await request(url)
       const status = response.statusCode ?? 0
       response.destroy()
-      if (status === 403 || status === 429 || status === 405 || status === 501) {
+      if (status === 403 || status === 405 || status === 501) {
         warnings++
         console.warn('WARN ' + url + ' — HTTP ' + status + ' (HEAD unavailable or access restricted)')
         return
