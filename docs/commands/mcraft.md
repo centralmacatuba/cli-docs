@@ -7,7 +7,6 @@ O grupo `mcraft` reúne comandos de consulta dos serviços públicos da platafor
 ```sh
 cm mcraft network status
 cm mcraft network list
-cm mcraft mnetwork-placeholder
 ```
 
 Para pesquisar proxies, use o filtro `--q` no comando `list`; não existe um subcomando `network search`:
