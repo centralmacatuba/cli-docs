@@ -24,19 +24,49 @@ for (const file of files) {
   }
 }
 const PRIVATE_SUFFIXES = ['.localhost', '.local', '.internal', '.test', '.invalid', '.example', '.home.arpa']
+function parseIPv6Words(address) {
+  let value = address.toLowerCase().split('%')[0]
+  const ipv4Tail = value.match(/(\d+\.\d+\.\d+\.\d+)$/)
+  if (ipv4Tail) {
+    const octets = ipv4Tail[1].split('.').map(Number)
+    if (octets.length !== 4 || octets.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return null
+    const high = ((octets[0] << 8) | octets[1]).toString(16)
+    const low = ((octets[2] << 8) | octets[3]).toString(16)
+    value = value.slice(0, -ipv4Tail[1].length) + high + ':' + low
+  }
+  const halves = value.split('::')
+  if (halves.length > 2) return null
+  const left = halves[0] ? halves[0].split(':') : []
+  const right = halves.length === 2 && halves[1] ? halves[1].split(':') : []
+  const missing = halves.length === 2 ? 8 - left.length - right.length : 0
+  if ((halves.length === 2 && missing < 1) || (halves.length === 1 && left.length !== 8)) return null
+  const parts = halves.length === 2 ? [...left, ...Array(missing).fill('0'), ...right] : left
+  if (parts.length !== 8) return null
+  const words = parts.map((part) => Number.parseInt(part || '0', 16))
+  return words.every((word) => Number.isInteger(word) && word >= 0 && word <= 0xffff) ? words : null
+}
 function isPrivateAddress(address) {
   if (address.includes(':')) {
     const value = address.toLowerCase().split('%')[0]
-    if (value === '::' || value === '::1' || value.startsWith('fc') || value.startsWith('fd') || /^fe[89ab]/.test(value) || value.startsWith('ff') || value.startsWith('2001:db8:')) return true
-    const mapped = value.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/)
-    return mapped ? isPrivateAddress(mapped[1]) : false
+    if (value === '::' || value === '::1' || value.startsWith('fc') || value.startsWith('fd') ||
+        /^fe[89ab]/.test(value) || value.startsWith('ff') || value.startsWith('2001:db8:')) return true
+    const words = parseIPv6Words(value)
+    if (!words) return true
+    // Reject IPv4-mapped/compatible IPv6 addresses when their embedded IPv4 is private.
+    if (words.slice(0, 5).every((word) => word === 0) && (words[5] === 0xffff || words[5] === 0)) {
+      const embedded = [words[6] >> 8, words[6] & 255, words[7] >> 8, words[7] & 255].join('.')
+      if (isPrivateAddress(embedded)) return true
+    }
+    // 6to4 and Teredo can tunnel to IPv4 destinations; reject these transition ranges.
+    if (words[0] === 0x2002 || (words[0] === 0x2001 && words[1] === 0)) return true
+    return false
   }
   const parts = address.split('.').map(Number)
   if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return true
   const [a, b, c] = parts
   return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) ||
     (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && (b === 168 || (b === 0 && (c === 0 || c === 2)))) ||
+    (a === 192 && (b === 168 || (b === 0 && (c === 0 || c === 2)) || (b === 88 && c === 99))) ||
     (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
     (a === 203 && b === 0 && c === 113) || a >= 224
 }
