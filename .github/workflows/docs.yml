@@ -47,7 +47,14 @@ jobs:
         with:
           node-version: 22.22.2
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        shell: bash
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            echo "::warning::pnpm-lock.yaml is not committed yet; run the manual Sync pnpm lockfile workflow."
+            pnpm install --no-frozen-lockfile
+          fi
       - name: Audit dependencies
         run: pnpm audit --audit-level=low
       - name: Validate documentation
@@ -82,7 +89,14 @@ jobs:
         with:
           node-version: 22.22.2
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        shell: bash
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            echo "::warning::pnpm-lock.yaml is not committed yet; run the manual Sync pnpm lockfile workflow."
+            pnpm install --no-frozen-lockfile
+          fi
       - name: Build VitePress
         run: pnpm docs:build
       - name: Upload Pages artifact
