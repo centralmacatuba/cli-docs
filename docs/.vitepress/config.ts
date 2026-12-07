@@ -17,7 +17,7 @@ const enNav = [
 ]
 
 export default defineConfig({
-  title: 'Central Macatuba CLI',
+  title: 'Central Macatuba - CLI',
   description: 'Documentação oficial da CLI da Central Macatuba.',
   lang: 'pt-BR',
   cleanUrls: true,
@@ -25,11 +25,11 @@ export default defineConfig({
   sitemap: { hostname: 'https://cli.centralmacatuba.qzz.io' },
   head: [
     ['meta', { name: 'theme-color', content: '#ff0000' }],
-    ['meta', { property: 'og:site_name', content: 'Central Macatuba CLI' }],
+    ['meta', { property: 'og:site_name', content: 'Central Macatuba - CLI' }],
   ],
   themeConfig: {
     logo: { light: '/logo.svg', dark: '/logo.svg' },
-    siteTitle: 'Central Macatuba CLI',
+    siteTitle: 'Central Macatuba - CLI',
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/centralmacatuba/cli' }],
     nav: ptNav,
