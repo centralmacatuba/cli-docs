@@ -10,7 +10,6 @@ cm mcraft network list
 cm mcraft network list --q <termo>
 cm mcraft network search <termo>
 cm mcraft network search paper-survival --limit 10
-cm mcraft network search paper-survival --limit 10
 cm mcraft network search paper-survival --software paper --available-only --limit 20 --cursor <cursor>
 cm mcraft network get <id>
 cm mcraft network verify
