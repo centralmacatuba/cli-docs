@@ -51,10 +51,48 @@ export function extractAngleAutolinks(source) {
 }
 
 export function extractMarkdownLinkDestinations(source) {
-  const markdownLink = /!?\[[^\]]*\]\(\s*(?:<((?:https?):\/\/[^>\s]+)>|((?:https?):\/\/(?:[^()\s]|\([^()\s]*\))+))/g
-  return [...source.matchAll(markdownLink)]
-    .map((match) => match[1] ?? match[2])
-    .filter(Boolean)
+  const destinations = []
+  const linkStart = /!?\\[[^\\]]*\\]\\(\\s*/g
+  let match
+
+  while ((match = linkStart.exec(source)) !== null) {
+    let index = linkStart.lastIndex
+    let destination = ''
+
+    if (source[index] === '<') {
+      const close = source.indexOf('>', index + 1)
+      if (close < 0) continue
+      destination = source.slice(index + 1, close)
+      if (!/^https?:\\/\\//i.test(destination)) continue
+      destinations.push(destination)
+      continue
+    }
+
+    if (!/^https?:\\/\\//i.test(source.slice(index, index + 8))) continue
+    let depth = 0
+    while (index < source.length) {
+      const char = source[index]
+      if (/\\s/.test(char)) break
+      if (char === '(') {
+        depth++
+        destination += char
+      } else if (char === ')') {
+        if (depth === 0) break
+        depth--
+        destination += char
+      } else if (char === '\\\\' && index + 1 < source.length) {
+        destination += source[index + 1]
+        index++
+      } else {
+        destination += char
+      }
+      index++
+    }
+
+    if (destination && depth === 0) destinations.push(destination)
+  }
+
+  return [...new Set(destinations)]
 }
 
 export function extractUrls(markdown) {
