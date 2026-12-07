@@ -19,9 +19,10 @@ cm monitor status
 cm monitor services
 cm monitor incidents
 cm monitor history
+cm monitor verify
 ```
 
-O grupo monitor consulta o WebSocket Monitor. A versão atual não possui `cm monitor verify`.
+`monitor verify` consulta os documentos públicos `status`, `history` e `incidents` em paralelo. Valida a estrutura e o campo `generatedAt`; documentos ausentes, inválidos, futuros ou com mais de 45 minutos fazem a verificação falhar com código de saída diferente de zero.
 
 ## Status agregado
 
