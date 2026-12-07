@@ -6,27 +6,42 @@
 cm --help
 cm --version
 cm -v
+cm version
 ```
 
-There is no `cm version` subcommand. Use `--version` or `-v`.
+The global `--version` option (or `-v`) remains available. The `version` subcommand also prints the installed version.
 
 ## Diagnostics
 
 ```sh
 cm doctor
+cm doctor --fix
 ```
 
-The diagnostic checks the Node.js runtime, platform, and local configuration. The current implementation does not provide `doctor --fix`.
+Diagnostics check the Node.js runtime, platform, and local configuration. `doctor --fix` creates the default configuration file only when it is missing; it does not overwrite or attempt to repair existing files.
+
+## Integration inventory
+
+```sh
+cm integrations
+cm integrations list
+cm integrations list --filter <term>
+```
+
+The inventory is local: it lists known integrations, access modes, and prerequisites. It is not a real-time availability check.
 
 ## Configuration
 
 ```sh
 cm config path
 cm config get <key>
+cm config list
+cm config list --all-profiles
+cm config validate
 cm config set <key> <value>
 ```
 
-The current implementation does not provide `config list` or `config validate`.
+`config list` lists the active profile or all profiles. Sensitive values are redacted. `config validate` checks JSON, structure, and persisted profiles without changing the file.
 
 ## Language
 
@@ -41,9 +56,10 @@ cm language set en
 ```sh
 cm update check
 cm update install
+cm self-update
 ```
 
-`update check` checks the version published on npm. `update install` installs the latest version using npm or pnpm.
+`self-update` is a shortcut for installing the latest version, with `--manager npm|pnpm` support. Installation requires `@centralmacatuba/cli` to be published.
 
 ## Shell completion
 
