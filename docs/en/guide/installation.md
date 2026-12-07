@@ -7,7 +7,7 @@
 The package is `@centralmacatuba/cli` and provides `centralmacatuba` and `cm` executables.
 
 ## npm
-Once a release is published:
+When a release is published:
 
 ```sh
 npm install --global @centralmacatuba/cli
@@ -20,4 +20,9 @@ cm --help
 pnpm add --global @centralmacatuba/cli
 ```
 
-Distribution through npm, GitHub Packages, or pkg.pr.new depends on the corresponding release workflows being enabled. Check repository releases for current channels.
+## Run without a global install
+```sh
+npx @centralmacatuba/cli --help
+```
+
+The npm registry is the configured stable distribution target. Preview builds may be available through pkg.pr.new when its repository workflow is enabled. GitHub Packages is not currently declared as a package publishing registry.
