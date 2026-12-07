@@ -49,7 +49,7 @@ cm --version
 ```
 
 ::: warning Estado do projeto
-A CLI e suas integrações evoluem por branches e pull requests. Esta documentação descreve a interface planejada e implementada nas branches de desenvolvimento; disponibilidade, nomes e opções devem ser confirmados na versão instalada com `cm --help`. A publicação do pacote e a configuração do domínio são etapas independentes.
+A CLI e suas integrações evoluem por branches e pull requests. Esta documentação descreve o snapshot identificado no [histórico de versões](/releases); disponibilidade, nomes e opções devem ser confirmados na versão instalada com `cm --help`. A publicação do pacote e a configuração do domínio são etapas independentes.
 :::
 
 ## Navegação
@@ -58,5 +58,7 @@ A CLI e suas integrações evoluem por branches e pull requests. Esta documenta�
 - [Primeiros passos](/guide/quick-start)
 - [Configuração](/guide/configuration)
 - [Referência de comandos](/commands/)
+- [Mapa completo de comandos](/commands/generated)
+- [Histórico de versões](/releases)
 - [Integrações](/integrations/)
 - [Segurança](/security/)
