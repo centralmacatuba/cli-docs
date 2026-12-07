@@ -1,0 +1,97 @@
+import { defineConfig } from 'vitepress'
+
+const ptNav = [
+  { text: 'Início', link: '/' },
+  { text: 'Guia', link: '/guide/installation' },
+  { text: 'Comandos', link: '/commands/' },
+  { text: 'Integrações', link: '/integrations/' },
+  { text: 'Segurança', link: '/security/' },
+]
+
+const enNav = [
+  { text: 'Home', link: '/en/' },
+  { text: 'Guide', link: '/en/guide/installation' },
+  { text: 'Commands', link: '/en/commands/' },
+  { text: 'Integrations', link: '/en/integrations/' },
+  { text: 'Security', link: '/en/security/' },
+]
+
+export default defineConfig({
+  title: 'Central Macatuba CLI',
+  description: 'Documentação oficial da CLI da Central Macatuba.',
+  lang: 'pt-BR',
+  cleanUrls: true,
+  lastUpdated: true,
+  sitemap: { hostname: 'https://cli.centralmacatuba.qzz.io' },
+  head: [
+    ['meta', { name: 'theme-color', content: '#ff0000' }],
+    ['meta', { property: 'og:site_name', content: 'Central Macatuba CLI' }],
+  ],
+  themeConfig: {
+    logo: { light: '/logo.svg', dark: '/logo.svg' },
+    siteTitle: 'Central Macatuba CLI',
+    search: { provider: 'local' },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/centralmacatuba/cli' }],
+    nav: ptNav,
+    sidebar: {
+      '/guide/': [
+        { text: 'Começando', items: [
+          { text: 'Instalação', link: '/guide/installation' },
+          { text: 'Primeiros passos', link: '/guide/quick-start' },
+          { text: 'Configuração', link: '/guide/configuration' },
+          { text: 'Uso em automações', link: '/guide/automation' },
+        ] },
+      ],
+      '/commands/': [
+        { text: 'Referência', items: [
+          { text: 'Visão geral', link: '/commands/' },
+          { text: 'Core e configuração', link: '/commands/core' },
+          { text: 'API e identidade', link: '/commands/api-id' },
+          { text: 'HOST e monitoramento', link: '/commands/operations' },
+          { text: 'Mcraft', link: '/commands/mcraft' },
+          { text: 'Wiki e Fórum', link: '/commands/community' },
+        ] },
+      ],
+      '/integrations/': [
+        { text: 'Integrações', items: [
+          { text: 'Visão geral', link: '/integrations/' },
+          { text: 'API e SDK', link: '/integrations/api' },
+          { text: 'CM ID', link: '/integrations/cm-id' },
+          { text: 'Mcraft', link: '/integrations/mcraft' },
+          { text: 'Wiki e Fórum', link: '/integrations/community' },
+        ] },
+      ],
+      '/security/': [
+        { text: 'Segurança', items: [
+          { text: 'Princípios', link: '/security/' },
+          { text: 'Credenciais e sessões', link: '/security/credentials' },
+        ] },
+      ],
+      '/troubleshooting/': [
+        { text: 'Suporte', items: [
+          { text: 'Solução de problemas', link: '/troubleshooting/' },
+          { text: 'FAQ', link: '/troubleshooting/faq' },
+        ] },
+      ],
+    },
+    editLink: {
+      pattern: 'https://github.com/centralmacatuba/cli-docs/edit/feat/vitepress-documentation/docs/:path',
+      text: 'Editar esta página no GitHub',
+    },
+    footer: {
+      message: 'Projeto independente desenvolvido por Desenvolvedor EE (DevEE).',
+      copyright: '© Central Macatuba — documentação comunitária e técnica.',
+    },
+    outline: { level: [2, 3], label: 'Nesta página' },
+    docFooter: { prev: 'Página anterior', next: 'Próxima página' },
+  },
+  locales: {
+    root: { label: 'Português', lang: 'pt-BR', link: '/', themeConfig: { nav: ptNav } },
+    en: {
+      label: 'English',
+      lang: 'en-US',
+      link: '/en/',
+      themeConfig: { nav: enNav },
+    },
+  },
+})
