@@ -36,7 +36,39 @@ function stripFencedCode(markdown) {
 }
 
 function stripInlineCode(markdown) {
-  return markdown.replace(/(^|[^`])(`+)(?!`)[\s\S]*?\2(?!`)/g, '$1')
+  const tick = String.fromCharCode(96)
+  const runs = []
+  for (let index = 0; index < markdown.length;) {
+    if (markdown[index] !== tick) {
+      index++
+      continue
+    }
+    const start = index
+    while (markdown[index] === tick) index++
+    runs.push({ start, end: index, length: index - start })
+  }
+
+  const nextSameLength = new Array(runs.length).fill(-1)
+  const nextByLength = new Map()
+  for (let index = runs.length - 1; index >= 0; index--) {
+    const length = runs[index].length
+    nextSameLength[index] = nextByLength.get(length) ?? -1
+    nextByLength.set(length, index)
+  }
+
+  let result = ''
+  let cursor = 0
+  for (let index = 0; index < runs.length;) {
+    const closing = nextSameLength[index]
+    if (closing < 0) {
+      index++
+      continue
+    }
+    result += markdown.slice(cursor, runs[index].start)
+    cursor = runs[closing].end
+    index = closing + 1
+  }
+  return result + markdown.slice(cursor)
 }
 
 function trimUrlPunctuation(value) {
