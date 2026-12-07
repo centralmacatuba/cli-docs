@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Central Macatuba CLI
+title: Central Macatuba - CLI
 titleTemplate: Documentação oficial
 
 hero:
-  name: Central Macatuba CLI
+  name: Central Macatuba - CLI
   text: O ecossistema Central Macatuba no seu terminal.
   tagline: Uma interface de linha de comando para desenvolvedores, operadores e automações.
   image:
