@@ -8,25 +8,27 @@ cm <grupo> <recurso> <ação> [argumentos] [opções]
 
 O executável completo é `centralmacatuba`; `cm` é seu alias curto.
 
-## Grupos disponíveis na implementação atual
+## Grupos disponíveis na implementação documentada
 
 - `api`: endpoints e serviços da API Central Macatuba.
 - `id`: autenticação e sessão CM ID.
 - `language`: idioma da interface.
-- `config`: configuração local.
-- `doctor`: diagnóstico local.
+- `config`: configuração local, listagem e validação de perfis.
+- `doctor`: diagnóstico local e criação segura de configuração ausente.
+- `integrations`: inventário local das integrações conhecidas.
 - `status`: visão agregada dos serviços.
 - `host`: verificações públicas do HOST.
-- `monitor`: WebSocket Monitor.
+- `monitor`: WebSocket Monitor e verificação dos documentos publicados.
 - `mcraft`: Network, Maps, Mods, Signal e P2P.
 - `wiki`: consulta à Wiki pública.
 - `forum`: consulta ao Fórum público.
 - `completion`: geração de autocompletar para shells.
-- `update`: consulta e instalação de atualizações.
+- `update` e `self-update`: consulta e instalação de atualizações.
+- `version`: versão instalada.
 
 ## Verbos e ações
 
-A CLI usa ações conforme o domínio, incluindo `status`, `list`, `get`, `search`, `verify`, `set`, `login`, `logout` e `check`. Nem todos os grupos implementam todas as ações. Não há um verbo universal `validate` nesta versão.
+A CLI usa ações conforme o domínio, incluindo `status`, `list`, `get`, `search`, `verify`, `validate`, `set`, `login`, `logout` e `check`. Nem todos os grupos implementam todas as ações. `--version` e `-v` continuam disponíveis como opções globais.
 
 ## Opções globais
 
