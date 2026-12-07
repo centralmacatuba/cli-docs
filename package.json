@@ -9,9 +9,10 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "node scripts/generate-command-reference.mjs && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "docs:validate": "node scripts/validate-docs.mjs",
+    "docs:validate": "node scripts/generate-command-reference.mjs --check && node scripts/validate-docs.mjs",
+    "docs:links": "node scripts/check-links.mjs",
     "check": "pnpm docs:validate && pnpm docs:build"
   },
   "devDependencies": {
