@@ -2,21 +2,61 @@
 
 ## API
 
-Os comandos API integram os contratos públicos da Central Macatuba e o SDK oficial quando disponível.
+A CLI registra os comandos a partir da lista de operações disponíveis no adaptador API. Os nomes abaixo refletem a implementação de desenvolvimento atualmente documentada; confirme-os com `cm api --help`.
+
+### Saúde e catálogo de serviços
 
 ```sh
-cm api --help
 cm api health
+cm api health verify
+cm api status
 cm api services
+cm api services list
 cm api services search <termo>
+cm api services export --output <arquivo>
 ```
 
-Os subgrupos de domínio podem incluir Jornal, Tempo, Mapa, Informações, SOS e outros serviços. Consulte a ajuda da versão instalada para a lista e as ações efetivamente suportadas.
+### Recursos
+
+Os recursos disponíveis incluem:
+
+| Recurso | Ações |
+| --- | --- |
+| `avisos` | `verify` |
+| `calendario` | `verify`, `generate` |
+| `dominios` | `verify` |
+| `informacoes` | `search`, `verify` |
+| `jornal` | `search`, `verify` |
+| `links` | `search`, `verify` |
+| `mapa` | `search`, `verify` |
+| `novidades` | `search`, `verify` |
+| `paginas` | `search`, `verify` |
+| `redicionador` | `verify` |
+| `servicos` | `search`, `verify` |
+| `servicos cursos` | `search`, `verify` |
+| `servicos docs` | `search`, `verify` |
+| `servicos jogos` | `search`, `verify` |
+| `servicos streaming` | `search`, `verify` |
+| `servicos streaming live` | `verify` |
+| `sos` | `list-alerts` |
+| `tempo` | `verify` |
+
+Exemplos:
+
+```sh
+cm api jornal search Macatuba
+cm api mapa search praça
+cm api informacoes search atendimento
+cm api servicos cursos search programação
+cm api calendario generate --year 2026 --format pdf
+cm api sos list-alerts --notifications-granted
+```
+
+As operações podem aceitar `--param <chave=valor>` e `--output <arquivo>`, conforme o comando. O comando de calendário também aceita `--year` e `--format`.
 
 ## CM ID
 
 ```sh
-cm id --help
 cm id login
 cm id whoami
 cm id status
@@ -24,7 +64,7 @@ cm id verify
 cm id logout
 ```
 
-O fluxo de autenticação utiliza CM ID. O acesso a operações privadas depende das permissões concedidas ao cliente e ao usuário.
+O fluxo de autenticação utiliza CM ID por OAuth 2.0 Device Authorization e descoberta OIDC. O acesso a operações privadas depende das permissões concedidas ao cliente e ao usuário.
 
 ::: tip
 Use `cm id logout` ao encerrar o uso de uma sessão em uma máquina compartilhada.
