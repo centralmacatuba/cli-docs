@@ -14,7 +14,8 @@ function walk(directory) {
 walk('docs')
 const urls = new Map()
 for (const file of files) {
-  const markdown = readFileSync(file, 'utf8')
+  const fence = String.fromCharCode(96).repeat(3)
+  const markdown = readFileSync(file, 'utf8').replace(new RegExp(fence + '[\\s\\S]*?' + fence, 'g'), '')
   const matches = markdown.match(/https?:\/\/[^\s<>"')\]]+/g) ?? []
   for (let url of matches) {
     url = url.replace(/[.,;!?]+$/, '')
