@@ -1,44 +1,41 @@
 # Referência de comandos
 
-A sintaxe recomendada é:
+A sintaxe geral segue o padrão:
 
 ```text
 cm <grupo> <recurso> <ação> [argumentos] [opções]
 ```
 
-A CLI também pode ser chamada pelo executável `centralmacatuba`.
+O executável completo é `centralmacatuba`; `cm` é seu alias curto.
 
-## Convenções
+## Grupos disponíveis na implementação atual
 
-| Verbo | Uso |
-| --- | --- |
-| `status` | Consultar estado atual de um serviço ou integração |
-| `list` | Listar recursos |
-| `get` | Consultar um recurso identificado |
-| `search` | Pesquisar recursos |
-| `verify` | Executar verificações de conectividade/contrato |
-| `validate` | Validar configuração ou entrada local |
-| `set` | Alterar configuração local |
-| `login` / `logout` | Gerenciar sessão CM ID |
+- `api`: endpoints e serviços da API Central Macatuba.
+- `id`: autenticação e sessão CM ID.
+- `language`: idioma da interface.
+- `config`: configuração local.
+- `doctor`: diagnóstico local.
+- `status`: visão agregada dos serviços.
+- `host`: verificações públicas do HOST.
+- `monitor`: WebSocket Monitor.
+- `mcraft`: Network, Maps, Mods, Signal e P2P.
+- `wiki`: consulta à Wiki pública.
+- `forum`: consulta ao Fórum público.
+- `completion`: geração de autocompletar para shells.
+- `update`: consulta e instalação de atualizações.
 
-Nomes e argumentos devem ser conferidos na ajuda da versão instalada. Os comandos listados nas páginas desta seção são uma visão de referência, não uma garantia de que todos os endpoints estejam disponíveis em todas as versões.
+## Verbos e ações
 
-## Grupos
+A CLI usa ações conforme o domínio, incluindo `status`, `list`, `get`, `search`, `verify`, `set`, `login`, `logout` e `check`. Nem todos os grupos implementam todas as ações. Não há um verbo universal `validate` nesta versão.
 
-- [Core e configuração](/commands/core)
-- [API e identidade](/commands/api-id)
-- [HOST e monitoramento](/commands/operations)
-- [Mcraft](/commands/mcraft)
-- [Wiki e Fórum](/commands/community)
+## Opções globais
 
-## Opções comuns
-
-- `--help`: exibe ajuda global ou contextual.
+- `--help`, `-h`: exibe ajuda global ou contextual.
 - `--version`, `-v`: exibe a versão.
 - `--json`: solicita saída estruturada quando suportado.
-- `--profile <nome>`: seleciona um perfil quando suportado.
-- `--verbose`: amplia informações de diagnóstico quando suportado.
-- `--quiet`: reduz mensagens não essenciais quando suportado.
-- `--no-color`: desativa cores quando suportado.
+- `--profile <nome>`: seleciona um perfil.
+- `--verbose`: amplia informações de diagnóstico.
+- `--quiet`: reduz mensagens não essenciais.
+- `--no-color`: desativa cores.
 
-A ajuda gerada pela CLI prevalece sobre esta lista em caso de divergência.
+Consulte `cm --help` e `cm <grupo> --help` para conferir argumentos e opções específicos da versão instalada.
