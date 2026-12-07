@@ -31,10 +31,12 @@ features:
     details: Command groups organized by domain and integration.
 ---
 ::: warning Project status
-The CLI and its integrations evolve through development branches and pull requests. This documentation describes the current command implementation in the development branch; always confirm availability with `cm --help` for your installed version.
+The CLI and its integrations evolve through development branches and pull requests. This documentation describes the snapshot identified in the [release history](/en/releases); always confirm availability with `cm --help` for your installed version.
 :::
 - [Installation](/en/guide/installation)
 - [Quick start](/en/guide/quick-start)
 - [Command reference](/en/commands/)
+- [Full command map](/en/commands/generated)
+- [Release history](/en/releases)
 - [Integrations](/en/integrations/)
 - [Security](/en/security/)
