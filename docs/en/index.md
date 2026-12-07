@@ -40,3 +40,4 @@ The CLI and its integrations evolve through development branches and pull reques
 - [Release history](/en/releases)
 - [Integrations](/en/integrations/)
 - [Security](/en/security/)
+- [Support and troubleshooting](/en/troubleshooting/)
