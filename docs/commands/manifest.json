@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "product": "Central Macatuba - CLI",
+  "packageVersion": "0.1.0",
+  "releaseStatus": "unreleased",
+  "source": {
+    "repository": "https://github.com/centralmacatuba/cli",
+    "branch": "feat/monitor-verify-network-search",
+    "commit": "cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8",
+    "note": "Snapshot reviewed against CLI pull requests #1–#4. Refresh this manifest whenever the documented CLI source changes."
+  },
+  "globalOptions": [
+    "--help",
+    "-h",
+    "--version",
+    "-v",
+    "--json",
+    "--profile <name>",
+    "--verbose",
+    "--quiet",
+    "--no-color"
+  ],
+  "groups": [
+    {
+      "name": "api",
+      "description": "Public API endpoints and resources",
+      "commands": [
+        "health",
+        "status",
+        "services",
+        "endpoints",
+        "jornal",
+        "mapa",
+        "calendario",
+        "sos",
+        "servicos",
+        "informacoes",
+        "tempo"
+      ]
+    },
+    {
+      "name": "id",
+      "description": "CM ID identity and local session",
+      "commands": [
+        "login",
+        "whoami",
+        "logout",
+        "status",
+        "verify"
+      ]
+    },
+    {
+      "name": "language",
+      "description": "Interface language",
+      "commands": [
+        "language",
+        "language set <pt-BR|en>"
+      ]
+    },
+    {
+      "name": "config",
+      "description": "Local configuration and profiles",
+      "commands": [
+        "path",
+        "get <key>",
+        "list [--all-profiles]",
+        "validate",
+        "set <key> <value>"
+      ]
+    },
+    {
+      "name": "doctor",
+      "description": "Local diagnostics",
+      "commands": [
+        "doctor",
+        "doctor --fix"
+      ]
+    },
+    {
+      "name": "integrations",
+      "description": "Local integration inventory",
+      "commands": [
+        "integrations [list] [--filter <term>]"
+      ]
+    },
+    {
+      "name": "status",
+      "description": "Aggregated service status",
+      "commands": [
+        "status [--group <all|core|host|mcraft>] [--filter <term>]"
+      ]
+    },
+    {
+      "name": "host",
+      "description": "Public HOST status and API health",
+      "commands": [
+        "status",
+        "doctor",
+        "api health"
+      ]
+    },
+    {
+      "name": "monitor",
+      "description": "WebSocket Monitor data and validation",
+      "commands": [
+        "status",
+        "services",
+        "incidents",
+        "history",
+        "verify"
+      ]
+    },
+    {
+      "name": "mcraft network",
+      "description": "Public proxy directory",
+      "commands": [
+        "status",
+        "list [--q <term>]",
+        "search <term> [--limit] [--software] [--available-only] [--cursor]",
+        "get <id>",
+        "verify"
+      ]
+    },
+    {
+      "name": "mcraft maps / mods",
+      "description": "Public catalogs",
+      "commands": [
+        "list",
+        "search <term>",
+        "get <id>",
+        "verify"
+      ]
+    },
+    {
+      "name": "mcraft signal / p2p",
+      "description": "Public realtime service status",
+      "commands": [
+        "status",
+        "verify"
+      ]
+    },
+    {
+      "name": "wiki",
+      "description": "Public read-only Wiki",
+      "commands": [
+        "status",
+        "search <term>",
+        "page <title>",
+        "pages",
+        "categories",
+        "verify"
+      ]
+    },
+    {
+      "name": "forum",
+      "description": "Public read-only Discourse forum",
+      "commands": [
+        "status",
+        "categories",
+        "topics",
+        "search <term>",
+        "topic <id|slug/id>",
+        "verify"
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Shell completion generation",
+      "commands": [
+        "bash",
+        "zsh",
+        "fish",
+        "powershell"
+      ]
+    },
+    {
+      "name": "update",
+      "description": "CLI update management",
+      "commands": [
+        "check",
+        "install [--manager npm|pnpm]"
+      ]
+    },
+    {
+      "name": "self-update",
+      "description": "Shortcut for update install",
+      "commands": [
+        "self-update [--manager npm|pnpm]"
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Installed CLI version",
+      "commands": [
+        "version"
+      ]
+    }
+  ]
+}
