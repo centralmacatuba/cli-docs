@@ -6,6 +6,7 @@ const ptNav = [
   { text: 'Comandos', link: '/commands/' },
   { text: 'Integrações', link: '/integrations/' },
   { text: 'Segurança', link: '/security/' },
+  { text: 'Versões', link: '/releases' },
 ]
 
 const enNav = [
@@ -14,6 +15,7 @@ const enNav = [
   { text: 'Commands', link: '/en/commands/' },
   { text: 'Integrations', link: '/en/integrations/' },
   { text: 'Security', link: '/en/security/' },
+  { text: 'Versions', link: '/en/releases' },
 ]
 
 export default defineConfig({
@@ -41,11 +43,13 @@ export default defineConfig({
           { text: 'Primeiros passos', link: '/guide/quick-start' },
           { text: 'Configuração', link: '/guide/configuration' },
           { text: 'Uso em automações', link: '/guide/automation' },
+          { text: 'Histórico de versões', link: '/releases' },
         ] },
       ],
       '/commands/': [
         { text: 'Referência', items: [
           { text: 'Visão geral', link: '/commands/' },
+          { text: 'Mapa completo de comandos', link: '/commands/generated' },
           { text: 'Core e configuração', link: '/commands/core' },
           { text: 'API e identidade', link: '/commands/api-id' },
           { text: 'HOST e monitoramento', link: '/commands/operations' },
@@ -80,11 +84,13 @@ export default defineConfig({
           { text: 'Quick start', link: '/en/guide/quick-start' },
           { text: 'Configuration', link: '/en/guide/configuration' },
           { text: 'Automation', link: '/en/guide/automation' },
+          { text: 'Release history', link: '/en/releases' },
         ] },
       ],
       '/en/commands/': [
         { text: 'Command reference', items: [
           { text: 'Overview', link: '/en/commands/' },
+          { text: 'Full command map', link: '/en/commands/generated' },
           { text: 'Core and configuration', link: '/en/commands/core' },
           { text: 'API and identity', link: '/en/commands/api-id' },
           { text: 'HOST and monitoring', link: '/en/commands/operations' },
