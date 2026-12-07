@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'scripts/**'
+      - 'README.md'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
