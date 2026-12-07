@@ -48,7 +48,7 @@
         "paginas verify",
         "redicionador verify",
         "servicos",
-        "servicos search",
+        "servicos search [term]",
         "servicos verify",
         "servicos cursos search",
         "servicos cursos verify",

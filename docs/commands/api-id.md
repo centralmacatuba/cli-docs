@@ -2,6 +2,8 @@
 
 ## API
 
+> **Requisito do SDK:** no snapshot documentado, `@centralmacatuba/api` ainda não foi publicado no npm. Os comandos `cm api` exigem que o pacote esteja instalado no mesmo ambiente da CLI. Consulte os mantenedores sobre o canal de distribuição autorizado; não há instalação pública disponível neste momento.
+
 A CLI registra os comandos a partir da lista de operações disponíveis no adaptador API. Os nomes abaixo refletem a implementação de desenvolvimento atualmente documentada; confirme-os com `cm api --help`.
 
 ### Saúde e catálogo de serviços

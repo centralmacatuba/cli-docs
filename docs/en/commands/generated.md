@@ -36,7 +36,7 @@ Recursos públicos e operações da API
 - `cm api paginas verify`
 - `cm api redicionador verify`
 - `cm api servicos`
-- `cm api servicos search`
+- `cm api servicos search [term]`
 - `cm api servicos verify`
 - `cm api servicos cursos search`
 - `cm api servicos cursos verify`

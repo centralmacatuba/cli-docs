@@ -7,7 +7,7 @@ The HOST integration provides public, read-only queries about exposed operationa
 - Reads the public `.upptimerc.yml` files from `centralmacatuba/status` and `centralmacatuba/status-host`.
 - Dynamically discovers active monitors in the `sites` property.
 - Queries the corresponding public `history/<slug>.yml` files.
-- Requires no token, CM ID login, or HMAC secret.
+- `host status` and `host doctor` require no token, CM ID login, or HMAC secret. The `host api health` subcommand uses the `@centralmacatuba/api` SDK and requires that package to be available in the same CLI environment.
 - New monitors appear after their configuration and public history are published.
 
 ## Commands

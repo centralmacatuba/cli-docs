@@ -2,6 +2,8 @@
 
 ## API
 
+> **SDK requirement:** in the documented snapshot, `@centralmacatuba/api` has not yet been published to npm. The `cm api` commands require the package to be installed in the same environment as the CLI. Contact the maintainers for the approved distribution channel; no public installation is available yet.
+
 The CLI registers API commands from the operations exposed by its API adapter. Confirm the available commands with `cm api --help`.
 
 ### Health and services
