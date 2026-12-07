@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { extractUrls } from './markdown-urls.mjs'
+import { extractAngleAutolinks, extractMarkdownLinkDestinations, extractUrls } from './markdown-urls.mjs'
 
 test('preserves parentheses in angle-bracket autolinks', () => {
-  assert.deepEqual(extractUrls('<https://example.org/a(b)c>'), ['https://example.org/a(b)c'])
+  assert.deepEqual(extractAngleAutolinks('<https://example.org/a(b)c>'), ['https://example.org/a(b)c'])
 })
 
 test('preserves balanced parentheses in Markdown link destinations', () => {
-  assert.deepEqual(extractUrls('[page](https://example.org/a(b)c)'), ['https://example.org/a(b)c'])
+  assert.deepEqual(extractMarkdownLinkDestinations('[page](https://example.org/a(b)c)'), ['https://example.org/a(b)c'])
 })
 
 test('removes only the unmatched closing parenthesis from Markdown syntax', () => {
-  assert.deepEqual(extractUrls('[page](https://example.org/path)'), ['https://example.org/path'])
+  assert.deepEqual(extractMarkdownLinkDestinations('[page](https://example.org/path)'), ['https://example.org/path'])
 })
 
 test('preserves balanced parentheses in bare URLs and strips sentence punctuation', () => {
