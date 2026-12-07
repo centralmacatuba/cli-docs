@@ -148,17 +148,17 @@ A configuração DNS e a ativação de Pages dependem de acesso ao painel do pro
 
 ## 7. Critérios de conclusão
 
-- [ ] VitePress configurado com pt-BR padrão e en-US alternativo.
-- [ ] Navegação e páginas iniciais implementadas.
-- [ ] Guia de instalação, configuração e primeiros passos.
-- [ ] Referência baseada nos comandos reais da CLI e manifesto atualizado no mesmo ciclo das PRs.
-- [ ] Mapa completo de comandos gerado e validado.
-- [ ] Histórico de versões e página 404 implementados.
-- [ ] Verificação externa de links configurada.
-- [ ] Integrações e segurança documentadas sem expor segredos.
+- [x] VitePress configurado com pt-BR padrão e en-US alternativo.
+- [x] Navegação e páginas iniciais implementadas.
+- [x] Guia de instalação, configuração e primeiros passos.
+- [x] Referência baseada nos comandos reais da CLI e manifesto versionado com commit de origem.
+- [x] Mapa completo de comandos gerado e validado.
+- [x] Histórico de versões e página 404 implementados.
+- [x] Verificação externa de links configurada e executada na CI.
+- [x] Integrações e segurança documentadas sem expor segredos.
 - [ ] Layout responsivo e acessível.
-- [ ] Lockfile pnpm gerado e versionado.
-- [ ] Build e validações passando.
+- [x] Lockfile pnpm gerado e versionado.
+- [x] Build e validações passando na CI.
 - [ ] GitHub Pages configurado.
 - [ ] Domínio personalizado e HTTPS verificados.
 - [ ] README com instruções de contribuição e desenvolvimento local.
