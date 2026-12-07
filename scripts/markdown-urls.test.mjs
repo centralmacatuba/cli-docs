@@ -71,3 +71,12 @@ test('ignores indented code blocks inside blockquotes', () => {
   const markdown = '> Example:\n> \n>     https://ignored.example\n>\n> <https://example.org/real>'
   assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
 })
+
+test('keeps links in four-space nested list items', () => {
+  const markdown = '- Parent item\n    - Nested item with [link](https://example.org/nested)'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/nested'])
+})
+
+test('does not treat a colon after a Markdown link as part of its URL', () => {
+  assert.deepEqual(extractUrls('[documentation](https://example.org/guide):'), ['https://example.org/guide'])
+})
