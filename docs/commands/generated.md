@@ -22,7 +22,7 @@ Recursos públicos e operações da API
 - `cm api calendario verify`
 - `cm api calendario generate`
 - `cm api dominios verify`
-- `cm api informacoes search [term]`
+- `cm api informacoes search`
 - `cm api informacoes verify`
 - `cm api jornal search [term]`
 - `cm api jornal verify`

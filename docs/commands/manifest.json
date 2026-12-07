@@ -34,7 +34,7 @@
         "calendario verify",
         "calendario generate",
         "dominios verify",
-        "informacoes search [term]",
+        "informacoes search",
         "informacoes verify",
         "jornal search [term]",
         "jornal verify",
