@@ -20,9 +20,10 @@ cm wiki --help
 cm forum --help
 cm completion --help
 cm update --help
+cm integrations --help
 ```
 
-There is no `integrations` command in the current implementation. The installed binary's help output is authoritative.
+The `integrations` group lists known integrations, access modes, and prerequisites; it is not a real-time availability check. The installed binary's help output is authoritative.
 
 Use `--json` for machine-readable output where supported:
 

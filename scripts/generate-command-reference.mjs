@@ -8,7 +8,7 @@ const tick = String.fromCharCode(96)
 
 function render(language) {
   const english = language === 'en'
-  const repository = String(manifest.source.repository).replace(/\\.git$/, '').replace(/\\/$/, '')
+  const repository = String(manifest.source.repository).replace(/\.git$/, '').replace(/\/$/, '')
   const snapshotUrl = repository + '/tree/' + manifest.source.commit
   const lines = [
     english ? '# Complete command map' : '# Mapa completo de comandos',

@@ -2,37 +2,25 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 const required = [
-  'docs/index.md',
-  'docs/guide/installation.md',
-  'docs/guide/quick-start.md',
-  'docs/commands/index.md',
-  'docs/commands/manifest.json',
-  'docs/commands/generated.md',
-  'docs/en/commands/generated.md',
-  'docs/releases.md',
-  'docs/en/releases.md',
-  'docs/404.md',
-  'scripts/generate-command-reference.mjs',
-  'scripts/check-links.mjs',
-  '.github/workflows/link-check.yml',
-  'docs/en/index.md',
-  'docs/public/CNAME',
-  'docs/.vitepress/config.ts',
+  'docs/index.md', 'docs/guide/installation.md', 'docs/guide/quick-start.md',
+  'docs/commands/index.md', 'docs/commands/manifest.json',
+  'docs/commands/generated.md', 'docs/en/commands/generated.md',
+  'docs/releases.md', 'docs/en/releases.md', 'docs/404.md',
+  'scripts/generate-command-reference.mjs', 'scripts/check-links.mjs',
+  '.github/workflows/link-check.yml', 'docs/en/index.md',
+  'docs/public/CNAME', 'docs/.vitepress/config.ts',
 ]
-
 const missing = required.filter((file) => !existsSync(file))
 if (missing.length) {
   console.error('Missing required documentation files:')
-  for (const file of missing) console.error(`- ${file}`)
+  for (const file of missing) console.error('- ' + file)
   process.exitCode = 1
 }
-
 const cname = readFileSync('docs/public/CNAME', 'utf8').trim()
 if (cname !== 'cli.centralmacatuba.qzz.io') {
   console.error('Unexpected custom domain in docs/public/CNAME')
   process.exitCode = 1
 }
-
 const markdownFiles = []
 function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -42,19 +30,21 @@ function walk(dir) {
   }
 }
 walk('docs')
-
 for (const file of markdownFiles) {
-  const content = readFileSync(file, 'utf8')
-  if (!content.trim()) {
-    console.error(`Empty Markdown file: ${file}`)
+  if (!readFileSync(file, 'utf8').trim()) {
+    console.error('Empty Markdown file: ' + file)
     process.exitCode = 1
   }
 }
-
 const manifest = JSON.parse(readFileSync('docs/commands/manifest.json', 'utf8'))
-if (manifest.product !== 'Central Macatuba - CLI' || !/^[0-9a-f]{40}$/.test(manifest.source?.commit ?? '') || !Array.isArray(manifest.groups)) {
-  console.error('CLI command manifest metadata is invalid.')
+const validSource = manifest.source?.repository?.startsWith('https://github.com/') &&
+  /^[0-9a-f]{40}$/.test(manifest.source?.commit ?? '')
+const validGroups = Array.isArray(manifest.groups) && manifest.groups.every((group) =>
+  typeof group.path === 'string' && group.path.trim() &&
+  typeof group.name === 'string' && Array.isArray(group.commands) &&
+  group.commands.every((command) => typeof command === 'string'))
+if (manifest.product !== 'Central Macatuba - CLI' || !validSource || !validGroups) {
+  console.error('CLI command manifest metadata or command paths are invalid.')
   process.exitCode = 1
 }
-
-if (!process.exitCode) console.log(`Validated ${markdownFiles.length} Markdown pages, command manifest, and custom-domain configuration.`)
+if (!process.exitCode) console.log('Validated ' + markdownFiles.length + ' Markdown pages, command manifest, and custom-domain configuration.')

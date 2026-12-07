@@ -4,64 +4,31 @@ This page is generated from the checked-in CLI command manifest.
 
 CLI package version: 0.1.0 (unreleased)
 
-Source snapshot: [feat/monitor-verify-network-search](https://github.com/centralmacatuba/cli/tree/cec4aee04fe52edacd433fe9976e8a7f9f9ce8) at commit `cec4aee04fe52edacd433fe9976e8a7f9f9ce8`.
+Source snapshot: [feat/monitor-verify-network-search](https://github.com/centralmacatuba/cli/tree/feat/monitor-verify-network-search) at commit `cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8`.
 
 The `centralmacatuba` executable and its `cm` alias expose the same commands.
 
 ## Command groups
 
-### API
+### api
 
-Recursos públicos e operações da API
+Public API endpoints and resources
 
-- `cm api`
 - `cm api health`
-- `cm api health verify`
 - `cm api status`
-- `cm api endpoints`
-- `cm api avisos verify`
-- `cm api calendario verify`
-- `cm api calendario generate`
-- `cm api dominios verify`
-- `cm api informacoes search [term]`
-- `cm api informacoes verify`
-- `cm api jornal search [term]`
-- `cm api jornal verify`
-- `cm api links search`
-- `cm api links verify`
-- `cm api mapa search [term]`
-- `cm api mapa verify`
-- `cm api novidades search`
-- `cm api novidades verify`
-- `cm api paginas search`
-- `cm api paginas verify`
-- `cm api redicionador verify`
-- `cm api servicos`
-- `cm api servicos verify`
-- `cm api servicos cursos search`
-- `cm api servicos cursos verify`
-- `cm api servicos docs search`
-- `cm api servicos docs verify`
-- `cm api servicos jogos search`
-- `cm api servicos jogos verify`
-- `cm api servicos streaming search`
-- `cm api servicos streaming verify`
-- `cm api servicos streaming live verify`
-- `cm api sos list-alerts`
-- `cm api tempo verify`
-
-### API Services (alias)
-
-Alias em inglês para o catálogo de serviços
-
 - `cm api services`
-- `cm api services list`
-- `cm api services search <term>`
-- `cm api services export --output <file>`
+- `cm api endpoints`
+- `cm api jornal`
+- `cm api mapa`
+- `cm api calendario`
+- `cm api sos`
+- `cm api servicos`
+- `cm api informacoes`
+- `cm api tempo`
 
-### CM ID
+### id
 
-Identidade e sessão local
+CM ID identity and local session
 
 - `cm id login`
 - `cm id whoami`
@@ -69,57 +36,51 @@ Identidade e sessão local
 - `cm id status`
 - `cm id verify`
 
-### Language
+### language
 
-Idioma da interface
+Interface language
 
-- `cm language`
 - `cm language set <pt-BR|en>`
 
-### Config
+### config
 
-Configuração local e perfis
+Local configuration and profiles
 
 - `cm config path`
 - `cm config get <key>`
-- `cm config list`
-- `cm config list --all-profiles`
+- `cm config list [--all-profiles]`
 - `cm config validate`
 - `cm config set <key> <value>`
 
-### Doctor
+### doctor
 
-Diagnóstico local
+Local diagnostics
 
-- `cm doctor`
 - `cm doctor --fix`
 
-### Integrations
+### integrations
 
-Inventário local de integrações
+Local integration inventory
 
-- `cm integrations`
-- `cm integrations list`
-- `cm integrations list --filter <term>`
+- `cm integrations list [--filter <term>]`
 
-### Status
+### status
 
-Estado agregado dos serviços
+Aggregated service status
 
-- `cm status`
 - `cm status [--group <all|core|host|mcraft>] [--filter <term>]`
 
-### HOST
+### host
 
-Estado público do HOST e saúde da API
+Public HOST status and API health
 
 - `cm host status`
 - `cm host doctor`
 - `cm host api health`
 
-### Monitor
+### monitor
 
-Dados e validação do WebSocket Monitor
+WebSocket Monitor data and validation
 
 - `cm monitor status`
 - `cm monitor services`
@@ -127,51 +88,35 @@ Dados e validação do WebSocket Monitor
 - `cm monitor history`
 - `cm monitor verify`
 
-### Mcraft Network
+### mcraft network
 
-Diretório público de proxies
+Public proxy directory
 
 - `cm mcraft network status`
-- `cm mcraft network list [--limit <number>] [--q <term>] [--software <name>] [--available-only] [--cursor <cursor>]`
-- `cm mcraft network search <term> [--limit <number>] [--software <name>] [--available-only] [--cursor <cursor>]`
+- `cm mcraft network list [--q <term>]`
+- `cm mcraft network search <term> [--limit] [--software] [--available-only] [--cursor]`
 - `cm mcraft network get <id>`
 - `cm mcraft network verify`
 
-### Mcraft Maps
+### mcraft maps / mods
 
-Catálogo público de mapas
+Public catalogs
 
-- `cm mcraft maps list [--limit <number>] [--category <category>] [--tag <tag>]`
-- `cm mcraft maps search <term> [--limit <number>]`
-- `cm mcraft maps get <id>`
-- `cm mcraft maps verify`
+- `cm mcraft maps / mods list`
+- `cm mcraft maps / mods search <term>`
+- `cm mcraft maps / mods get <id>`
+- `cm mcraft maps / mods verify`
 
-### Mcraft Mods
+### mcraft signal / p2p
 
-Catálogo público de mods
+Public realtime service status
 
-- `cm mcraft mods list [--limit <number>] [--category <category>] [--tag <tag>]`
-- `cm mcraft mods search <term> [--limit <number>]`
-- `cm mcraft mods get <id>`
-- `cm mcraft mods verify`
+- `cm mcraft signal / p2p status`
+- `cm mcraft signal / p2p verify`
 
-### Mcraft Signal
+### wiki
 
-Estado do serviço público Signal
-
-- `cm mcraft signal status`
-- `cm mcraft signal verify`
-
-### Mcraft P2P
-
-Estado dos serviços públicos P2P
-
-- `cm mcraft p2p status`
-- `cm mcraft p2p verify`
-
-### Wiki
-
-Wiki pública somente leitura
+Public read-only Wiki
 
 - `cm wiki status`
 - `cm wiki search <term>`
@@ -180,9 +125,9 @@ Wiki pública somente leitura
 - `cm wiki categories`
 - `cm wiki verify`
 
-### Forum
+### forum
 
-Fórum Discourse público somente leitura
+Public read-only Discourse forum
 
 - `cm forum status`
 - `cm forum categories`
@@ -191,31 +136,31 @@ Fórum Discourse público somente leitura
 - `cm forum topic <id|slug/id>`
 - `cm forum verify`
 
-### Completion
+### completion
 
-Geração de autocompletar para shells
+Shell completion generation
 
 - `cm completion bash`
 - `cm completion zsh`
 - `cm completion fish`
 - `cm completion powershell`
 
-### Update
+### update
 
-Gerenciamento de atualizações da CLI
+CLI update management
 
 - `cm update check`
 - `cm update install [--manager npm|pnpm]`
 
-### Self-update
+### self-update
 
-Atalho para instalar a versão mais recente
+Shortcut for update install
 
 - `cm self-update [--manager npm|pnpm]`
 
-### Version
+### version
 
-Versão instalada da CLI
+Installed CLI version
 
 - `cm version`
 
@@ -233,4 +178,4 @@ Versão instalada da CLI
 
 For exact flags and argument details, run `cm <group> --help` in the installed version.
 
-Manifest refresh note: Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar.
+Manifest refresh note: Snapshot reviewed against CLI pull requests #1–#4. Refresh this manifest whenever the documented CLI source changes.

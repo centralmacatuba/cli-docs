@@ -16,7 +16,7 @@ The CLI can be used in scripts, jobs, and CI pipelines.
 cm --json doctor
 cm --json status
 cm --json monitor status
-cm --json mcraft network list --limit 10
+cm --json mcraft network search survival --limit 10
 ```
 
 The global `--json` option is implemented by multiple commands, but response shapes vary by command group. Check contextual help before consuming the output in automation.

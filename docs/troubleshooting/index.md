@@ -21,6 +21,7 @@
 ## Configuração inválida
 ```sh
 cm config validate
+cm config list
 cm config path
 cm doctor
 ```

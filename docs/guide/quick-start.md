@@ -29,9 +29,10 @@ cm wiki --help
 cm forum --help
 cm completion --help
 cm update --help
+cm integrations --help
 ```
 
-Não há um grupo `integrations` na versão atual. A ajuda do binário instalado é a referência definitiva.
+O grupo `integrations` lista integrações conhecidas, modos de acesso e pré-requisitos; não representa uma verificação de disponibilidade em tempo real. A ajuda do binário instalado é a referência definitiva.
 
 ## 4. Saída estruturada
 

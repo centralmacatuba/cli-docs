@@ -9,9 +9,12 @@ cm config --help
 cm config path
 cm config get <key>
 cm config set <key> <value>
+cm config list
+cm config list --all-profiles
+cm config validate
 ```
 
-The current implementation does not provide `config list` or `config validate`. Use only keys documented by the CLI. Avoid storing tokens, passwords, or API keys in ordinary configuration.
+`config list` lists the active profile or all profiles, redacting sensitive values. `config validate` checks JSON, structure, and profiles without changing the file. Use only keys documented by the CLI. Avoid storing tokens, passwords, or API keys in ordinary configuration.
 
 ## Language
 
