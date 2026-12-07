@@ -53,8 +53,7 @@
       "name": "language",
       "description": "Interface language",
       "commands": [
-        "language",
-        "language set <pt-BR|en>"
+        "set <pt-BR|en>"
       ]
     },
     {
@@ -72,22 +71,21 @@
       "name": "doctor",
       "description": "Local diagnostics",
       "commands": [
-        "doctor",
-        "doctor --fix"
+        "--fix"
       ]
     },
     {
       "name": "integrations",
       "description": "Local integration inventory",
       "commands": [
-        "integrations [list] [--filter <term>]"
+        "list [--filter <term>]"
       ]
     },
     {
       "name": "status",
       "description": "Aggregated service status",
       "commands": [
-        "status [--group <all|core|host|mcraft>] [--filter <term>]"
+        "[--group <all|core|host|mcraft>] [--filter <term>]"
       ]
     },
     {
@@ -185,15 +183,13 @@
       "name": "self-update",
       "description": "Shortcut for update install",
       "commands": [
-        "self-update [--manager npm|pnpm]"
+        "[--manager npm|pnpm]"
       ]
     },
     {
       "name": "version",
       "description": "Installed CLI version",
-      "commands": [
-        "version"
-      ]
+      "commands": []
     }
   ]
 }
