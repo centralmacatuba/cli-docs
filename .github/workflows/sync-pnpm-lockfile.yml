@@ -36,7 +36,17 @@ jobs:
         with:
           node-version: 22.22.2
       - name: Preserve the lockfile used as the generation baseline
-        run: cp pnpm-lock.yaml "$RUNNER_TEMP/pnpm-lock.before.yaml"
+        shell: bash
+        run: |
+          if [ -L pnpm-lock.yaml ]; then
+            echo "A symlinked baseline lockfile is not accepted."
+            exit 1
+          elif [ -f pnpm-lock.yaml ]; then
+            cp pnpm-lock.yaml "$RUNNER_TEMP/pnpm-lock.before.yaml"
+            printf 'true' > "$RUNNER_TEMP/pnpm-lock.before.exists"
+          else
+            printf 'false' > "$RUNNER_TEMP/pnpm-lock.before.exists"
+          fi
       - name: Regenerate and validate lockfile
         run: |
           pnpm install --no-frozen-lockfile
@@ -50,13 +60,17 @@ jobs:
         id: detect
         shell: bash
         run: |
-          if git diff --quiet -- pnpm-lock.yaml; then
+          if [ -f pnpm-lock.yaml ] && git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1 && git diff --quiet -- pnpm-lock.yaml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Lockfile is already synchronized."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
             mkdir -p lockfile-artifact
-            cp pnpm-lock.yaml "$RUNNER_TEMP/pnpm-lock.before.yaml" lockfile-artifact/
+            cp pnpm-lock.yaml lockfile-artifact/
+            cp "$RUNNER_TEMP/pnpm-lock.before.exists" lockfile-artifact/
+            if [ "$(cat "$RUNNER_TEMP/pnpm-lock.before.exists")" = "true" ]; then
+              cp "$RUNNER_TEMP/pnpm-lock.before.yaml" lockfile-artifact/
+            fi
             cp package.json pnpm-workspace.yaml lockfile-artifact/
             if [ -f .npmrc ]; then cp .npmrc lockfile-artifact/; fi
           fi
@@ -67,6 +81,7 @@ jobs:
           name: generated-pnpm-lockfile
           path: lockfile-artifact/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 1
 
   push:
@@ -100,14 +115,19 @@ jobs:
             echo "Refusing to push generated lockfiles to principal."
             exit 1
           fi
-          for artifact_file in pnpm-lock.yaml pnpm-lock.before.yaml package.json pnpm-workspace.yaml; do
+          for artifact_file in pnpm-lock.yaml pnpm-lock.before.exists package.json pnpm-workspace.yaml; do
             if [ ! -f "generated-lockfile/$artifact_file" ] || [ -L "generated-lockfile/$artifact_file" ]; then
               echo "Invalid lockfile artifact entry: $artifact_file"
               exit 1
             fi
           done
-          if [ ! -f pnpm-lock.yaml ] || [ -L pnpm-lock.yaml ]; then
-            echo "The target branch lockfile must be a regular file."
+          baseline_exists="$(cat generated-lockfile/pnpm-lock.before.exists)"
+          if [ "$baseline_exists" != "true" ] && [ "$baseline_exists" != "false" ]; then
+            echo "Invalid lockfile baseline marker."
+            exit 1
+          fi
+          if [ "$baseline_exists" = "true" ] && { [ ! -f generated-lockfile/pnpm-lock.before.yaml ] || [ -L generated-lockfile/pnpm-lock.before.yaml ]; }; then
+            echo "The lockfile baseline artifact is missing or invalid."
             exit 1
           fi
           if [ -L .npmrc ] || [ -L generated-lockfile/.npmrc ]; then
@@ -129,14 +149,19 @@ jobs:
                 exit 1
               }
             fi
-            if cmp --silent pnpm-lock.yaml generated-lockfile/pnpm-lock.yaml; then
+            if [ -f pnpm-lock.yaml ] && cmp --silent pnpm-lock.yaml generated-lockfile/pnpm-lock.yaml; then
               echo "The target branch already has this generated lockfile."
               exit 0
             fi
-            cmp --silent pnpm-lock.yaml generated-lockfile/pnpm-lock.before.yaml || {
-              echo "The target lockfile changed after generation started; refusing to overwrite it."
+            if [ "$baseline_exists" = "true" ]; then
+              if [ ! -f pnpm-lock.yaml ] || ! cmp --silent pnpm-lock.yaml generated-lockfile/pnpm-lock.before.yaml; then
+                echo "The target lockfile changed after generation started; refusing to overwrite it."
+                exit 1
+              fi
+            elif [ -e pnpm-lock.yaml ] || [ -L pnpm-lock.yaml ]; then
+              echo "A lockfile appeared after generation started; refusing to overwrite it."
               exit 1
-            }
+            fi
             cp generated-lockfile/pnpm-lock.yaml pnpm-lock.yaml
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
