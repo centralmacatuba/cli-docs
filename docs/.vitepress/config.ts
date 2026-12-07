@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitepress'
 
+const runtimeEnv = (globalThis as typeof globalThis & { process?: { env?: Record<string, string | undefined> } }).process?.env
+
 const ptNav = [
   { text: 'Início', link: '/' },
   { text: 'Guia', link: '/guide/installation' },
@@ -29,6 +31,7 @@ export default defineConfig({
   description: 'Documentação oficial da CLI da Central Macatuba.',
   lang: 'pt-BR',
   cleanUrls: true,
+  base: runtimeEnv?.VITEPRESS_BASE || '/',
   lastUpdated: true,
   sitemap: { hostname: 'https://cli.centralmacatuba.qzz.io' },
   vite: { build: { target: 'es2022' } },
