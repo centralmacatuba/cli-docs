@@ -8,6 +8,8 @@ The `mcraft` group provides read-only access to public Mcraft services.
 cm mcraft network status
 cm mcraft network list
 cm mcraft network list --q <term>
+cm mcraft network search <term>
+cm mcraft network search paper-survival --limit 10
 cm mcraft network list --software <name>
 cm mcraft network list --available-only
 cm mcraft network list --limit 20 --cursor <cursor>
@@ -15,7 +17,7 @@ cm mcraft network get <id>
 cm mcraft network verify
 ```
 
-Search is a filter on `list` through `--q`; there is no `network search` subcommand. Listing also supports cursor pagination and software/availability filters.
+`network search <term>` uses the directory's native text-search endpoint and supports `--limit`, `--software`, `--available-only`, and `--cursor`. The compatible `network list --q <term>` form remains available.
 
 ## Maps and Mods
 
@@ -33,7 +35,7 @@ cm mcraft mods get <id>
 cm mcraft mods verify
 ```
 
-The catalog `verify` command validates structure and URL syntax; it does not test remote resource availability.
+Catalog `verify` validates structure and URL syntax; it does not test remote resource availability.
 
 ## Signal and P2P
 
