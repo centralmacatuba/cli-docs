@@ -1,13 +1,22 @@
 # Command reference
 
-The recommended command shape is:
+The CLI uses the following command shape:
 
 ```text
 cm <group> <resource> <action> [arguments] [options]
 ```
 
-Common verbs include `status`, `list`, `get`, `search`, `verify`, `validate`, and `set`. Not every command supports every option.
+Available command groups include `api`, `id`, `language`, `config`, `doctor`, `status`, `host`, `monitor`, `mcraft`, `wiki`, `forum`, `completion`, and `update`.
 
-Command groups include core/configuration, API/identity, HOST/monitoring, Mcraft, Wiki, and Forum. Run `cm --help` and `cm <group> --help` for the exact interface provided by your installed version.
+Common verbs include `status`, `list`, `get`, `search`, and `verify`, but availability depends on the group.
 
-Common options may include `--help`, `--version`, `--json`, `--profile`, `--verbose`, `--quiet`, and `--no-color`.
+Global options:
+- `--help`, `-h`: show contextual help.
+- `--version`, `-v`: show the CLI version.
+- `--json`: request structured output where supported.
+- `--profile <name>`: select a configuration profile.
+- `--verbose`: enable detailed diagnostics.
+- `--quiet`: reduce non-essential output.
+- `--no-color`: disable terminal colors.
+
+Run `cm --help` or `cm <group> --help` to see the exact interface available in your installed version.
