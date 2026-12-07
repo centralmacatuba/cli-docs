@@ -26,7 +26,7 @@ for (const file of files) {
 
 const PRIVATE_SUFFIXES = ['.localhost', '.local', '.internal', '.test', '.invalid', '.example', '.home.arpa']
 const PERMANENT_ERROR_CODES = new Set([
-  'ENOTFOUND', 'ENODATA', 'EAI_FAIL', 'ERR_INVALID_URL',
+  'ENOTFOUND', 'ENODATA', 'EAI_FAIL', 'ERR_INVALID_URL', 'ECONNREFUSED',
   'ERR_TLS_CERT_ALTNAME_INVALID', 'CERT_HAS_EXPIRED', 'CERT_NOT_YET_VALID',
   'CERT_REVOKED', 'DEPTH_ZERO_SELF_SIGNED_CERT', 'SELF_SIGNED_CERT_IN_CHAIN',
   'UNABLE_TO_GET_ISSUER_CERT', 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY',
@@ -53,7 +53,10 @@ async function resolvePublicTarget(url) {
     if (isNonPublicAddress(hostname)) throw new Error('private or reserved IP address is not allowed')
     return { address: hostname, family: isIP(hostname) }
   }
-  const records = await lookup(hostname, { all: true, verbatim: true })
+  const records = await Promise.race([
+    lookup(hostname, { all: true, verbatim: true }),
+    new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('DNS lookup timeout'), { code: 'ETIMEDOUT' })), 8000))
+  ])
   if (!records.length) throw Object.assign(new Error('hostname has no DNS records'), { code: 'ENODATA' })
   if (records.some((record) => isNonPublicAddress(record.address))) {
     throw new Error('hostname resolves to a private or reserved address')
@@ -61,7 +64,7 @@ async function resolvePublicTarget(url) {
   return records[0]
 }
 
-function requestPinned(url, record) {
+function requestPinned(url, record, method = 'HEAD') {
   const hostname = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
   const transport = url.protocol === 'https:' ? httpsRequest : httpRequest
   const options = {
@@ -69,7 +72,7 @@ function requestPinned(url, record) {
     hostname,
     port: url.port || undefined,
     path: url.pathname + url.search,
-    method: 'HEAD',
+    method,
     headers: { 'user-agent': 'Central-Macatuba-CLI-Docs-Link-Checker/1.0' },
     lookup: (_host, lookupOptions, callback) => {
       if (lookupOptions?.all) callback(null, [record])
@@ -79,8 +82,9 @@ function requestPinned(url, record) {
   }
   return new Promise((resolve, reject) => {
     const request = transport(options, resolve)
-    request.setTimeout(12000, () => request.destroy(Object.assign(new Error('request timeout'), { code: 'ETIMEDOUT' })))
-    request.once('error', reject)
+    const deadline = setTimeout(() => request.destroy(Object.assign(new Error('request timeout'), { code: 'ETIMEDOUT' })), 12000)
+    request.once('response', () => clearTimeout(deadline))
+    request.once('error', (error) => { clearTimeout(deadline); reject(error) })
     request.end()
   })
 }
@@ -90,7 +94,11 @@ async function request(url) {
   let current = new URL(url)
   for (let redirects = 0; redirects <= 5; redirects++) {
     const record = await resolvePublicTarget(current)
-    const response = await requestPinned(current, record)
+    let response = await requestPinned(current, record, 'HEAD')
+    if ([404, 405, 501].includes(response.statusCode)) {
+      response.destroy()
+      response = await requestPinned(current, record, 'GET')
+    }
     if ([301, 302, 303, 307, 308].includes(response.statusCode)) {
       const location = response.headers.location
       response.destroy()
