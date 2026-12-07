@@ -12,6 +12,7 @@ A CLI registra os comandos a partir da lista de operações disponíveis no adap
 cm api health
 cm api health verify
 cm api status
+cm api endpoints
 cm api services
 cm api services list
 cm api services search <termo>
