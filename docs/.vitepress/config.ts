@@ -75,7 +75,7 @@ export default defineConfig({
       ],
     },
     editLink: {
-      pattern: 'https://github.com/centralmacatuba/cli-docs/edit/feat/vitepress-documentation/docs/:path',
+      pattern: 'https://github.com/centralmacatuba/cli-docs/edit/principal/docs/:path',
       text: 'Editar esta página no GitHub',
     },
     footer: {
