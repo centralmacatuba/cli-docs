@@ -39,7 +39,33 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/logo.svg', dark: '/logo.svg' },
     siteTitle: 'Central Macatuba - CLI',
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          root: {
+            translations: {
+              button: { buttonText: 'Pesquisar', buttonAriaLabel: 'Pesquisar documentação' },
+              modal: {
+                displayDetails: 'Mostrar lista detalhada',
+                resetButtonTitle: 'Limpar pesquisa',
+                backButtonTitle: 'Fechar pesquisa',
+                noResultsText: 'Nenhum resultado encontrado',
+                footer: {
+                  selectText: 'para selecionar',
+                  selectKeyAriaLabel: 'Enter',
+                  navigateText: 'para navegar',
+                  navigateUpKeyAriaLabel: 'seta para cima',
+                  navigateDownKeyAriaLabel: 'seta para baixo',
+                  closeText: 'para fechar',
+                  closeKeyAriaLabel: 'Esc',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
     socialLinks: [{ icon: 'github', link: 'https://github.com/centralmacatuba/cli' }],
     nav: ptNav,
     sidebar: {
