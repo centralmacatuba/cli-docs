@@ -8,6 +8,8 @@ O grupo `mcraft` reúne comandos de consulta dos serviços públicos da platafor
 cm mcraft network status
 cm mcraft network list
 cm mcraft network list --q <termo>
+cm mcraft network search <termo>
+cm mcraft network search paper-survival --limit 10
 cm mcraft network list --software <nome>
 cm mcraft network list --available-only
 cm mcraft network list --limit 20 --cursor <cursor>
@@ -15,7 +17,7 @@ cm mcraft network get <id>
 cm mcraft network verify
 ```
 
-A pesquisa é um filtro do comando `list`, por meio de `--q`; não existe um subcomando `network search`. A listagem também oferece paginação por cursor e filtros por software e disponibilidade.
+`network search <termo>` usa a pesquisa textual nativa do diretório e aceita `--limit`, `--software`, `--available-only` e `--cursor`. A forma `network list --q <termo>` permanece compatível.
 
 ## Maps e Mods
 
@@ -33,7 +35,7 @@ cm mcraft mods get <id>
 cm mcraft mods verify
 ```
 
-O comando `verify` valida a estrutura do catálogo e a sintaxe das URLs; não testa a disponibilidade dos recursos remotos.
+O comando `verify` dos catálogos valida a estrutura e a sintaxe das URLs; não testa a disponibilidade dos recursos remotos.
 
 ## Signal e P2P
 
