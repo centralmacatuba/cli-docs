@@ -1,6 +1,6 @@
-# Central Macatuba CLI — Planejamento
+# Central Macatuba - CLI | Planejamento
 
-> Planejamento oficial da documentação e do portal da CLI Central Macatuba.
+> Planejamento oficial da documentação e do portal da CLI da Central Macatuba.
 
 ## 1. Objetivo
 
@@ -85,11 +85,13 @@ cli-docs/
 ├── .github/
 │   └── workflows/
 │       ├── docs.yml
+│       ├── sync-pnpm-lockfile.yml
 │       └── link-check.yml
 ├── .gitignore
 ├── .npmrc
 ├── README.md
 ├── package.json
+├── pnpm-workspace.yaml
 ├── pnpm-lock.yaml
 ├── tsconfig.json
 ├── docs/
@@ -99,13 +101,19 @@ cli-docs/
 │   ├── index.md
 │   ├── guide/
 │   ├── commands/
+│   │   ├── manifest.json
+│   │   └── generated.md (gerado)
+│   ├── releases.md
+│   ├── 404.md
 │   ├── integrations/
 │   ├── security/
 │   ├── troubleshooting/
 │   ├── reference/
 │   └── en/
 └── scripts/
-    └── validate-docs.mjs
+    ├── validate-docs.mjs
+    ├── generate-command-reference.mjs
+    └── check-links.mjs
 ```
 
 A estrutura final poderá evoluir durante a implementação, sem perder a separação entre guia, referência de comandos, integrações e suporte.
@@ -125,23 +133,32 @@ A configuração DNS e a ativação de Pages dependem de acesso ao painel do pro
 ## 6. Qualidade e automação
 
 - Build reproduzível com versão de Node.js e pnpm fixadas.
-- CI em pull requests: instalação congelada, validação de links internos, checagem de estrutura e build.
+- Workflow manual `sync-pnpm-lockfile.yml` para gerar/atualizar o lockfile em branches de trabalho, validar instalação congelada, auditoria e build, e fazer commit apenas do `pnpm-lock.yaml`.
+- O workflow de sincronização não deve gravar diretamente na branch `principal`.
+- CI em pull requests: instalação congelada, validação de estrutura, manifesto e build.
+- Verificação de links externos no workflow `docs.yml` em pull requests e pushes para `principal`, além do workflow `link-check.yml` manual e semanal; links quebrados podem reprovar a CI, enquanto bloqueios/rate limits transitórios geram avisos.
 - Deploy automatizado na branch principal.
 - Sem segredos no repositório.
 - Dependabot para dependências e GitHub Actions.
 - Actions fixadas por SHA sempre que possível.
 - Evitar workflows agendados ou execuções desnecessárias para reduzir consumo de minutos.
 - Links externos identificados e revisados; links temporários/privados não devem ser publicados.
+- Referência completa de comandos gerada a partir de manifesto estruturado com commit de origem registrado.
+- Histórico de versões e página 404 publicados; cópias imutáveis por versão começam após o primeiro release real da CLI.
 
 ## 7. Critérios de conclusão
 
-- [ ] VitePress configurado com pt-BR padrão e en-US alternativo.
-- [ ] Navegação e páginas iniciais implementadas.
-- [ ] Guia de instalação, configuração e primeiros passos.
-- [ ] Referência baseada nos comandos reais da CLI.
-- [ ] Integrações e segurança documentadas sem expor segredos.
+- [x] VitePress configurado com pt-BR padrão e en-US alternativo.
+- [x] Navegação e páginas iniciais implementadas.
+- [x] Guia de instalação, configuração e primeiros passos.
+- [x] Referência baseada nos comandos reais da CLI e manifesto versionado com commit de origem.
+- [x] Mapa completo de comandos gerado e validado.
+- [x] Histórico de versões e página 404 implementados.
+- [x] Verificação externa de links configurada e executada na CI.
+- [x] Integrações e segurança documentadas sem expor segredos.
 - [ ] Layout responsivo e acessível.
-- [ ] Build e validações passando.
+- [x] Lockfile pnpm gerado e versionado.
+- [x] Build e validações passando na CI.
 - [ ] GitHub Pages configurado.
 - [ ] Domínio personalizado e HTTPS verificados.
 - [ ] README com instruções de contribuição e desenvolvimento local.

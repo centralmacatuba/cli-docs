@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "product": "Central Macatuba - CLI",
+  "packageVersion": "0.1.0",
+  "releaseStatus": "unreleased",
+  "source": {
+    "repository": "https://github.com/centralmacatuba/cli",
+    "branch": "feat/monitor-verify-network-search",
+    "commit": "cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8",
+    "note": "Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar.",
+    "noteEn": "Refresh this manifest whenever the documented CLI branch or source commit changes."
+  },
+  "globalOptions": [
+    "--help",
+    "-h",
+    "--version",
+    "-v",
+    "--json",
+    "--profile <name>",
+    "--verbose",
+    "--quiet",
+    "--no-color"
+  ],
+  "groups": [
+    {
+      "path": "api",
+      "name": "API",
+      "description": "Recursos públicos e operações da API",
+      "commands": [
+        "health",
+        "health verify",
+        "status",
+        "endpoints",
+        "avisos verify",
+        "calendario verify",
+        "calendario generate",
+        "dominios verify",
+        "informacoes search",
+        "informacoes verify",
+        "jornal search [term]",
+        "jornal verify",
+        "links search",
+        "links verify",
+        "mapa search [term]",
+        "mapa verify",
+        "novidades search",
+        "novidades verify",
+        "paginas search",
+        "paginas verify",
+        "redicionador verify",
+        "servicos",
+        "servicos search [term]",
+        "servicos verify",
+        "servicos cursos search",
+        "servicos cursos verify",
+        "servicos docs search",
+        "servicos docs verify",
+        "servicos jogos search",
+        "servicos jogos verify",
+        "servicos streaming search",
+        "servicos streaming verify",
+        "servicos streaming live verify",
+        "sos list-alerts",
+        "tempo verify"
+      ],
+      "descriptionEn": "Public API endpoints and service resources"
+    },
+    {
+      "path": "api services",
+      "name": "API Services (alias)",
+      "description": "Alias em inglês para o catálogo de serviços",
+      "commands": [
+        "",
+        "list",
+        "search <term>",
+        "export --output <file>"
+      ],
+      "descriptionEn": "English alias for the public service catalog"
+    },
+    {
+      "path": "id",
+      "name": "CM ID",
+      "description": "Identidade e sessão local",
+      "commands": [
+        "login",
+        "whoami",
+        "logout",
+        "status",
+        "verify"
+      ],
+      "descriptionEn": "CLI identity and sign-in session"
+    },
+    {
+      "path": "language",
+      "name": "Language",
+      "description": "Idioma da interface",
+      "commands": [
+        "",
+        "set <pt-BR|en>"
+      ],
+      "descriptionEn": "Set the CLI interface language"
+    },
+    {
+      "path": "config",
+      "name": "Config",
+      "description": "Configuração local e perfis",
+      "commands": [
+        "path",
+        "get <key>",
+        "list",
+        "list --all-profiles",
+        "validate",
+        "set <key> <value>"
+      ],
+      "descriptionEn": "Local configuration and named profiles"
+    },
+    {
+      "path": "doctor",
+      "name": "Doctor",
+      "description": "Diagnóstico local",
+      "commands": [
+        "",
+        "--fix"
+      ],
+      "descriptionEn": "Local runtime and configuration diagnostics"
+    },
+    {
+      "path": "integrations",
+      "name": "Integrations",
+      "description": "Inventário local de integrações",
+      "commands": [
+        "",
+        "--filter <term>",
+        "list",
+        "list --filter <term>"
+      ],
+      "descriptionEn": "Inventory of known CLI integrations"
+    },
+    {
+      "path": "status",
+      "name": "Status",
+      "description": "Estado agregado dos serviços",
+      "commands": [
+        "",
+        "[--group <all|core|host|mcraft>] [--filter <term>]"
+      ],
+      "descriptionEn": "Aggregated ecosystem service status"
+    },
+    {
+      "path": "host",
+      "name": "HOST",
+      "description": "Estado público do HOST e saúde da API",
+      "commands": [
+        "status",
+        "doctor",
+        "api health"
+      ],
+      "descriptionEn": "Public HOST status and API health checks"
+    },
+    {
+      "path": "monitor",
+      "name": "Monitor",
+      "description": "Dados e validação do WebSocket Monitor",
+      "commands": [
+        "status",
+        "services",
+        "incidents",
+        "history",
+        "verify"
+      ],
+      "descriptionEn": "WebSocket Monitor status, history, and incidents"
+    },
+    {
+      "path": "mcraft network",
+      "name": "Mcraft Network",
+      "description": "Diretório público de proxies",
+      "commands": [
+        "status",
+        "list [--limit <number>] [--q <term>] [--software <name>] [--available-only] [--cursor <cursor>]",
+        "search <term> [--limit <number>] [--software <name>] [--available-only] [--cursor <cursor>]",
+        "get <id>",
+        "verify"
+      ],
+      "descriptionEn": "Public Minecraft proxy directory"
+    },
+    {
+      "path": "mcraft maps",
+      "name": "Mcraft Maps",
+      "description": "Catálogo público de mapas",
+      "commands": [
+        "list [--limit <number>] [--category <category>] [--tag <tag>]",
+        "search <term> [--limit <number>]",
+        "get <id>",
+        "verify"
+      ],
+      "descriptionEn": "Public Minecraft map catalog"
+    },
+    {
+      "path": "mcraft mods",
+      "name": "Mcraft Mods",
+      "description": "Catálogo público de mods",
+      "commands": [
+        "list [--limit <number>] [--category <category>] [--tag <tag>]",
+        "search <term> [--limit <number>]",
+        "get <id>",
+        "verify"
+      ],
+      "descriptionEn": "Public Minecraft mod catalog"
+    },
+    {
+      "path": "mcraft signal",
+      "name": "Mcraft Signal",
+      "description": "Estado do serviço público Signal",
+      "commands": [
+        "status",
+        "verify"
+      ],
+      "descriptionEn": "Public Signal service status"
+    },
+    {
+      "path": "mcraft p2p",
+      "name": "Mcraft P2P",
+      "description": "Estado dos serviços públicos P2P",
+      "commands": [
+        "status",
+        "verify"
+      ],
+      "descriptionEn": "Public peer-to-peer service status"
+    },
+    {
+      "path": "wiki",
+      "name": "Wiki",
+      "description": "Wiki pública somente leitura",
+      "commands": [
+        "status",
+        "search <term>",
+        "page <title>",
+        "pages",
+        "categories",
+        "verify"
+      ],
+      "descriptionEn": "Public, read-only Wiki queries"
+    },
+    {
+      "path": "forum",
+      "name": "Forum",
+      "description": "Fórum Discourse público somente leitura",
+      "commands": [
+        "status",
+        "categories",
+        "topics",
+        "search <term>",
+        "topic <id|slug/id>",
+        "verify"
+      ],
+      "descriptionEn": "Public, read-only Discourse queries"
+    },
+    {
+      "path": "completion",
+      "name": "Completion",
+      "description": "Geração de autocompletar para shells",
+      "commands": [
+        "bash",
+        "zsh",
+        "fish",
+        "powershell"
+      ],
+      "descriptionEn": "Generate shell completion scripts"
+    },
+    {
+      "path": "update",
+      "name": "Update",
+      "description": "Gerenciamento de atualizações da CLI",
+      "commands": [
+        "check",
+        "install [--manager npm|pnpm]"
+      ],
+      "descriptionEn": "CLI update management"
+    },
+    {
+      "path": "self-update",
+      "name": "Self-update",
+      "description": "Atalho para instalar a versão mais recente",
+      "commands": [
+        "[--manager npm|pnpm]"
+      ],
+      "descriptionEn": "Install the latest CLI version"
+    },
+    {
+      "path": "version",
+      "name": "Version",
+      "description": "Versão instalada da CLI",
+      "commands": [
+        ""
+      ],
+      "descriptionEn": "Print the installed CLI version"
+    }
+  ]
+}

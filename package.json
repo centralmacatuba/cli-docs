@@ -1,0 +1,24 @@
+{
+  "name": "@centralmacatuba/cli-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.12.1",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "node scripts/generate-command-reference.mjs && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:validate": "node scripts/generate-command-reference.mjs --check && node scripts/validate-docs.mjs",
+    "docs:links": "node scripts/check-links.mjs",
+    "check": "pnpm docs:validate && pnpm docs:typecheck && pnpm docs:test && pnpm docs:build",
+    "docs:typecheck": "tsc --noEmit",
+    "docs:test": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "typescript": "^5.9.2"
+  }
+}

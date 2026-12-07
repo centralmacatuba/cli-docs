@@ -1,7 +1,6 @@
 name: Sync pnpm lockfile
 
 on:
-  # Manual execution only, matching the CLI repository workflow.
   workflow_dispatch:
 
 permissions:
@@ -12,63 +11,172 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
-    permissions:
-      contents: write
-    # Never push generated commits directly to the protected default branch.
-    if: github.ref != 'refs/heads/principal'
+  generate:
+    if: github.ref_type == 'branch' && github.ref != 'refs/heads/principal'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.detect.outputs.changed }}
     steps:
-      - name: Checkout
+      - name: Checkout selected branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
           persist-credentials: false
-
       - name: Setup pnpm
         uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
           version: 12.12.1
           run_install: false
-
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22.22.2
+      - name: Preserve the lockfile used as the generation baseline
+        shell: bash
+        run: |
+          if [ -L pnpm-lock.yaml ]; then
+            echo "A symlinked baseline lockfile is not accepted."
+            exit 1
+          elif [ -f pnpm-lock.yaml ]; then
+            cp pnpm-lock.yaml "$RUNNER_TEMP/pnpm-lock.before.yaml"
+            printf 'true' > "$RUNNER_TEMP/pnpm-lock.before.exists"
+          else
+            printf 'false' > "$RUNNER_TEMP/pnpm-lock.before.exists"
+          fi
+      - name: Regenerate and validate lockfile
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm install --frozen-lockfile
+          pnpm audit --audit-level=low
+          pnpm docs:validate
+          pnpm docs:typecheck
+          pnpm docs:test
+          pnpm docs:build
+      - name: Detect lockfile changes
+        id: detect
+        shell: bash
+        run: |
+          if [ -f pnpm-lock.yaml ] && git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1 && git diff --quiet -- pnpm-lock.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Lockfile is already synchronized."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            mkdir -p lockfile-artifact
+            cp pnpm-lock.yaml lockfile-artifact/
+            cp "$RUNNER_TEMP/pnpm-lock.before.exists" lockfile-artifact/
+            if [ "$(cat "$RUNNER_TEMP/pnpm-lock.before.exists")" = "true" ]; then
+              cp "$RUNNER_TEMP/pnpm-lock.before.yaml" lockfile-artifact/
+            fi
+            cp package.json pnpm-workspace.yaml lockfile-artifact/
+            if [ -f .npmrc ]; then cp .npmrc lockfile-artifact/; fi
+          fi
+      - name: Upload generated lockfile and baseline
+        if: steps.detect.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: generated-pnpm-lockfile
+          path: lockfile-artifact/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
 
-      - name: Regenerate lockfile
-        run: pnpm install --no-frozen-lockfile
-
-      - name: Validate frozen lockfile
-        run: pnpm install --frozen-lockfile
-
-      - name: Audit dependencies
-        run: pnpm audit --audit-level=low
-
-      - name: Validate documentation
-        run: pnpm docs:validate
-
-      - name: Build VitePress
-        run: pnpm docs:build
-
-      - name: Commit and push lockfile when changed
+  push:
+    if: needs.generate.outputs.changed == 'true'
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout clean target branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download generated lockfile
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: generated-pnpm-lockfile
+          path: generated-lockfile
+      - name: Commit and push from isolated job
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_BRANCH: ${{ github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
-
-          if [ -z "$(git status --porcelain -- pnpm-lock.yaml)" ]; then
-            echo "Lockfile is already synchronized and passes frozen validation."
-            exit 0
+          git check-ref-format --branch "$TARGET_BRANCH"
+          if [ "$TARGET_BRANCH" = "principal" ]; then
+            echo "Refusing to push generated lockfiles to principal."
+            exit 1
           fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add -- pnpm-lock.yaml
-          git commit -m "chore: sync pnpm lockfile"
-          AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
-          git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push
+          for artifact_file in pnpm-lock.yaml pnpm-lock.before.exists package.json pnpm-workspace.yaml; do
+            if [ ! -f "generated-lockfile/$artifact_file" ] || [ -L "generated-lockfile/$artifact_file" ]; then
+              echo "Invalid lockfile artifact entry: $artifact_file"
+              exit 1
+            fi
+          done
+          baseline_exists="$(cat generated-lockfile/pnpm-lock.before.exists)"
+          if [ "$baseline_exists" != "true" ] && [ "$baseline_exists" != "false" ]; then
+            echo "Invalid lockfile baseline marker."
+            exit 1
+          fi
+          if [ "$baseline_exists" = "true" ] && { [ ! -f generated-lockfile/pnpm-lock.before.yaml ] || [ -L generated-lockfile/pnpm-lock.before.yaml ]; }; then
+            echo "The lockfile baseline artifact is missing or invalid."
+            exit 1
+          fi
+          if [ -L .npmrc ] || [ -L generated-lockfile/.npmrc ]; then
+            echo "Symlinked .npmrc files are not accepted."
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "refs/heads/$TARGET_BRANCH"
+            git checkout -B "$TARGET_BRANCH" "FETCH_HEAD"
+            for input in package.json pnpm-workspace.yaml; do
+              cmp --silent "$input" "generated-lockfile/$input" || {
+                echo "Package inputs changed during generation. Rerun this workflow."
+                exit 1
+              }
+            done
+            if [ -f .npmrc ] || [ -f generated-lockfile/.npmrc ]; then
+              cmp --silent .npmrc generated-lockfile/.npmrc || {
+                echo ".npmrc changed during generation. Rerun this workflow."
+                exit 1
+              }
+            fi
+            if [ -f pnpm-lock.yaml ] && cmp --silent pnpm-lock.yaml generated-lockfile/pnpm-lock.yaml; then
+              echo "The target branch already has this generated lockfile."
+              exit 0
+            fi
+            if [ "$baseline_exists" = "true" ]; then
+              if [ ! -f pnpm-lock.yaml ] || ! cmp --silent pnpm-lock.yaml generated-lockfile/pnpm-lock.before.yaml; then
+                echo "The target lockfile changed after generation started; refusing to overwrite it."
+                exit 1
+              fi
+            elif [ -e pnpm-lock.yaml ] || [ -L pnpm-lock.yaml ]; then
+              echo "A lockfile appeared after generation started; refusing to overwrite it."
+              exit 1
+            fi
+            cp generated-lockfile/pnpm-lock.yaml pnpm-lock.yaml
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- pnpm-lock.yaml
+            git -c core.hooksPath=/dev/null commit -m "chore: sync pnpm lockfile"
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+            if git -c core.hooksPath=/dev/null -c http.extraheader="$AUTH_HEADER" push origin "HEAD:refs/heads/$TARGET_BRANCH"; then
+              echo "Lockfile update pushed successfully."
+              gh workflow run docs.yml --ref "$TARGET_BRANCH"
+              echo "Triggered documentation validation for the updated branch."
+              exit 0
+            fi
+            echo "Push raced with a branch update (attempt $attempt/5); retrying."
+            sleep "$attempt"
+          done
+          echo "Could not push lockfile after five attempts."
+          exit 1
