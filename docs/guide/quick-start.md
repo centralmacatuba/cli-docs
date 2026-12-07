@@ -13,9 +13,10 @@ Os executáveis `cm` e `centralmacatuba` apontam para a mesma CLI.
 
 ```sh
 cm doctor
+cm doctor --fix
 ```
 
-O diagnóstico verifica o runtime Node.js, a plataforma e o caminho/estado da configuração local.
+O diagnóstico verifica o runtime Node.js, a plataforma e o caminho/estado da configuração local. `doctor --fix` cria a configuração padrão apenas quando o arquivo ainda não existe.
 
 ## 3. Explore os grupos disponíveis
 
@@ -30,10 +31,9 @@ cm forum --help
 cm completion --help
 cm update --help
 cm integrations --help
-cm integrations --help
 ```
 
-O grupo `integrations` lista integrações conhecidas, modos de acesso e pré-requisitos; não representa uma verificação de disponibilidade em tempo real. A ajuda do binário instalado é a referência definitiva.
+O grupo `integrations` lista integrações conhecidas, modos de acesso e pré-requisitos; não representa uma verificação de disponibilidade em tempo real.
 
 ## 4. Saída estruturada
 

@@ -12,12 +12,12 @@ cm config set <key> <value>
 cm config list
 cm config list --all-profiles
 cm config validate
-cm config list
-cm config list --all-profiles
-cm config validate
 ```
 
-`config list` lists the active profile or all profiles, redacting sensitive values. `config validate` checks JSON, structure, and profiles without changing the file. Use only keys documented by the CLI. Avoid storing tokens, passwords, or API keys in ordinary configuration.
+- `config list` lists the active profile or all profiles; sensitive values are redacted.
+- `config validate` checks the persisted JSON, structure, and profiles without changing the file.
+
+Use only keys documented by the CLI. Avoid storing tokens, passwords, or API keys in ordinary configuration.
 
 ## Language
 
@@ -37,4 +37,4 @@ The global `--profile <name>` option selects the profile used by commands that r
 cm --profile production config path
 ```
 
-The `config set profile <name>` command changes the active profile according to the CLI implementation. Check the installed version's help before automating configuration changes.
+Check `cm config --help` and the installed version's help before automating configuration changes.

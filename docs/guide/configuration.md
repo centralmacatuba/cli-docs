@@ -12,12 +12,12 @@ cm config set <chave> <valor>
 cm config list
 cm config list --all-profiles
 cm config validate
-cm config list
-cm config list --all-profiles
-cm config validate
 ```
 
-`config list` lista o perfil ativo ou todos os perfis; valores sensíveis são redigidos. `config validate` verifica JSON, estrutura e perfis sem alterar o arquivo. Use apenas as chaves documentadas pela CLI e evite armazenar tokens, senhas ou chaves de API em configurações comuns.
+- `config list` lista o perfil ativo ou todos os perfis; valores sensíveis são redigidos.
+- `config validate` verifica JSON, estrutura e perfis persistidos sem alterar o arquivo.
+
+Use apenas as chaves documentadas pela CLI e evite armazenar tokens, senhas ou chaves de API em configurações comuns.
 
 ## Idioma
 
@@ -37,4 +37,4 @@ A opção global `--profile <nome>` seleciona o perfil usado pelos comandos que 
 cm --profile production config path
 ```
 
-O comando `config set profile <nome>` altera o perfil ativo conforme a implementação da CLI. Consulte `cm config --help` e a ajuda da versão instalada antes de automatizar alterações.
+Consulte `cm config --help` e a ajuda da versão instalada antes de automatizar alterações.

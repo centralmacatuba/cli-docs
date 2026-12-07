@@ -1,14 +1,24 @@
 # Quick start
 
-Check the installed CLI:
+## 1. Check the installation
 
 ```sh
 cm --version
 cm --help
-cm doctor
 ```
 
-Explore the available command groups:
+The `cm` and `centralmacatuba` executables invoke the same CLI.
+
+## 2. Run local diagnostics
+
+```sh
+cm doctor
+cm doctor --fix
+```
+
+Diagnostics check the Node.js runtime, platform, and local configuration path/state. `doctor --fix` creates the default configuration only when the file does not exist.
+
+## 3. Explore the available command groups
 
 ```sh
 cm api --help
@@ -21,12 +31,13 @@ cm forum --help
 cm completion --help
 cm update --help
 cm integrations --help
-cm integrations --help
 ```
 
-The `integrations` group lists known integrations, access modes, and prerequisites; it is not a real-time availability check. The installed binary's help output is authoritative.
+The `integrations` group lists known integrations, access modes, and prerequisites; it is not a real-time availability check.
 
-Use `--json` for machine-readable output where supported:
+## 4. Structured output
+
+The global `--json` option is available for commands that implement JSON output:
 
 ```sh
 cm --json doctor
@@ -34,7 +45,9 @@ cm --json status
 cm --json monitor status
 ```
 
-Public commands may work without authentication. For operations that require identity, use CM ID:
+## 5. Authentication
+
+Public queries may work without authentication. For operations that require identity, use CM ID:
 
 ```sh
 cm id login
@@ -42,3 +55,5 @@ cm id whoami
 cm id status
 cm id logout
 ```
+
+See [CM ID](/en/integrations/cm-id) and [security](/en/security/credentials).

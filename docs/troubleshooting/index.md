@@ -19,6 +19,7 @@
 - Não compartilhe tokens para facilitar o diagnóstico.
 
 ## Configuração inválida
+
 ```sh
 cm config validate
 cm config list
