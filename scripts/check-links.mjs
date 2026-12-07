@@ -26,7 +26,7 @@ for (const file of files) {
 
 const PRIVATE_SUFFIXES = ['.localhost', '.local', '.internal', '.test', '.invalid', '.example', '.home.arpa']
 const PERMANENT_ERROR_CODES = new Set([
-  'ENOTFOUND', 'ENODATA', 'EAI_FAIL', 'ERR_INVALID_URL', 'ECONNREFUSED',
+  'ENOTFOUND', 'ENODATA', 'EAI_FAIL', 'ERR_INVALID_URL',
   'ERR_TLS_CERT_ALTNAME_INVALID', 'CERT_HAS_EXPIRED', 'CERT_NOT_YET_VALID',
   'CERT_REVOKED', 'DEPTH_ZERO_SELF_SIGNED_CERT', 'SELF_SIGNED_CERT_IN_CHAIN',
   'UNABLE_TO_GET_ISSUER_CERT', 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY',
@@ -169,7 +169,7 @@ async function check(url, sourceFiles) {
       if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** attempt)))
     }
   }
-  if (isPermanentError({ code: lastErrorCode }) || isRejectedTargetError(lastError) || /^HTTP_4\d\d$/.test(lastErrorCode)) {
+  if (isPermanentError({ code: lastErrorCode }) || lastErrorCode === 'ECONNREFUSED' || isRejectedTargetError(lastError) || /^HTTP_4\d\d$/.test(lastErrorCode)) {
     failures++
     console.error('FAIL ' + displayUrl(url) + ' — ' + lastError + ' — referenced in ' + [...sourceFiles].join(', '))
   } else {
