@@ -5,6 +5,8 @@ const ptNav = [
   { text: 'Guia', link: '/guide/installation' },
   { text: 'Comandos', link: '/commands/' },
   { text: 'Integrações', link: '/integrations/' },
+  { text: 'HOST', link: '/integrations/host' },
+  { text: 'Monitor', link: '/integrations/monitor' },
   { text: 'Segurança', link: '/security/' },
   { text: 'Versões', link: '/releases' },
 ]
@@ -14,6 +16,8 @@ const enNav = [
   { text: 'Guide', link: '/en/guide/installation' },
   { text: 'Commands', link: '/en/commands/' },
   { text: 'Integrations', link: '/en/integrations/' },
+  { text: 'HOST', link: '/en/integrations/host' },
+  { text: 'Monitor', link: '/en/integrations/monitor' },
   { text: 'Security', link: '/en/security/' },
   { text: 'Versions', link: '/en/releases' },
 ]
@@ -61,6 +65,8 @@ export default defineConfig({
         { text: 'Integrações', items: [
           { text: 'Visão geral', link: '/integrations/' },
           { text: 'API e SDK', link: '/integrations/api' },
+          { text: 'HOST', link: '/integrations/host' },
+          { text: 'Monitor', link: '/integrations/monitor' },
           { text: 'CM ID', link: '/integrations/cm-id' },
           { text: 'Mcraft', link: '/integrations/mcraft' },
           { text: 'Wiki e Fórum', link: '/integrations/community' },
@@ -102,6 +108,8 @@ export default defineConfig({
         { text: 'Integrations', items: [
           { text: 'Overview', link: '/en/integrations/' },
           { text: 'API and SDK', link: '/en/integrations/api' },
+          { text: 'HOST', link: '/en/integrations/host' },
+          { text: 'Monitor', link: '/en/integrations/monitor' },
           { text: 'CM ID', link: '/en/integrations/cm-id' },
           { text: 'Mcraft', link: '/en/integrations/mcraft' },
           { text: 'Wiki and Forum', link: '/en/integrations/community' },
@@ -137,7 +145,19 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      themeConfig: { nav: enNav },
+      themeConfig: {
+        nav: enNav,
+        editLink: {
+          pattern: 'https://github.com/centralmacatuba/cli-docs/edit/principal/docs/:path',
+          text: 'Edit this page on GitHub',
+        },
+        footer: {
+          message: 'Independent project developed by Desenvolvedor EE (DevEE).',
+          copyright: '© Central Macatuba — community and technical documentation.',
+        },
+        outline: { level: [2, 3], label: 'On this page' },
+        docFooter: { prev: 'Previous page', next: 'Next page' },
+      },
     },
   },
 })

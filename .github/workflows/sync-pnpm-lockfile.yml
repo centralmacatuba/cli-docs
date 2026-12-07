@@ -38,6 +38,7 @@ jobs:
           pnpm audit --audit-level=low
           pnpm docs:validate
           pnpm docs:typecheck
+          pnpm docs:test
           pnpm docs:build
       - name: Detect lockfile changes
         id: detect

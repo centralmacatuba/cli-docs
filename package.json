@@ -13,8 +13,9 @@
     "docs:preview": "vitepress preview docs",
     "docs:validate": "node scripts/generate-command-reference.mjs --check && node scripts/validate-docs.mjs",
     "docs:links": "node scripts/check-links.mjs",
-    "check": "pnpm docs:validate && pnpm docs:typecheck && pnpm docs:build",
-    "docs:typecheck": "tsc --noEmit"
+    "check": "pnpm docs:validate && pnpm docs:typecheck && pnpm docs:test && pnpm docs:build",
+    "docs:typecheck": "tsc --noEmit",
+    "docs:test": "node --test scripts/markdown-urls.test.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4",

@@ -27,4 +27,4 @@ cm mcraft p2p status
 cm mcraft p2p verify
 ```
 
-Queries are public and read-only. Mcraft Voice Chat is not exposed by the CLI because it remains an internal service. The CLI does not administer servers or change infrastructure.
+All listed queries are public and read-only; no Mcraft command in this snapshot requires credentials. Mcraft Voice Chat is not exposed by the CLI because it remains an internal service. The CLI does not administer servers or change infrastructure.

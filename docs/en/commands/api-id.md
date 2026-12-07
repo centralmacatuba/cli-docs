@@ -44,8 +44,8 @@ Examples:
 ```sh
 cm api jornal search Macatuba
 cm api mapa search praça
-cm api informacoes search atendimento
-cm api servicos cursos search programação
+cm api informacoes search --param q=atendimento
+cm api servicos cursos search --param q=programação
 cm api calendario generate --year 2026 --format pdf
 cm api sos list-alerts --notifications-granted
 ```
@@ -62,4 +62,4 @@ cm id verify
 cm id logout
 ```
 
-Authentication uses CM ID through OAuth 2.0 Device Authorization and OIDC discovery. Access to private operations depends on the permissions granted to the client and user.
+Authentication uses CM ID through OAuth 2.0 Device Authorization and OIDC discovery. CM ID login provides identity and a CLI session, but it does not grant access to the private API or enable administrative commands. The public API does not validate CM ID tokens in this snapshot.

@@ -9,6 +9,9 @@ const required = [
   'scripts/generate-command-reference.mjs', 'scripts/check-links.mjs',
   '.github/workflows/link-check.yml', 'docs/en/index.md',
   'docs/public/CNAME', 'docs/.vitepress/config.ts',
+  'docs/integrations/host.md', 'docs/integrations/monitor.md',
+  'docs/en/integrations/host.md', 'docs/en/integrations/monitor.md',
+  'scripts/markdown-urls.mjs', 'scripts/markdown-urls.test.mjs',
 ]
 const missing = required.filter((file) => !existsSync(file))
 if (missing.length) {

@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { lookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 import { join } from 'node:path'
+import { extractUrls } from './markdown-urls.mjs'
 
 const files = []
 function walk(directory) {
@@ -14,11 +15,7 @@ function walk(directory) {
 walk('docs')
 const urls = new Map()
 for (const file of files) {
-  const fence = String.fromCharCode(96).repeat(3)
-  const markdown = readFileSync(file, 'utf8').replace(new RegExp(fence + '[\\s\\S]*?' + fence, 'g'), '')
-  const matches = markdown.match(/https?:\/\/[^\s<>"')\]]+/g) ?? []
-  for (let url of matches) {
-    url = url.replace(/[.,;!?]+$/, '')
+  for (const url of extractUrls(readFileSync(file, 'utf8'))) {
     if (!urls.has(url)) urls.set(url, new Set())
     urls.get(url).add(file)
   }

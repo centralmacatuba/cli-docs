@@ -8,6 +8,8 @@ A CLI prioriza o pacote oficial `@centralmacatuba/api` para consumir contratos e
 - Endpoints privados exigem sessão e permissões adequadas.
 - Não inventar rotas nem inferir operações não documentadas.
 
+> **Requisito de instalação:** no snapshot documentado, `@centralmacatuba/api` ainda não foi publicado no npm. Os comandos `cm api` exigem que esse pacote esteja instalado no mesmo ambiente da CLI. Ainda não há um comando público de instalação; consulte os mantenedores sobre o canal de distribuição autorizado antes de tentar usar esses comandos.
+
 ```sh
 cm api health
 cm api services

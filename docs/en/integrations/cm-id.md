@@ -1,6 +1,6 @@
 # CM ID
 
-CM ID provides identity and authentication for private CLI operations.
+CM ID provides identity and authentication for CLI sign-in. A CM ID session does not grant access to the private API or enable administrative operations.
 
 ```sh
 cm id login

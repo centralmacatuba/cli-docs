@@ -1,6 +1,6 @@
 # Wiki e Fórum
 
-As integrações públicas com Wiki e Fórum são destinadas a consulta.
+As integrações públicas com Wiki e Fórum são destinadas à consulta.
 
 ## Wiki
 ```sh

@@ -8,6 +8,8 @@ The CLI prioritizes the official `@centralmacatuba/api` package for API contract
 - Private endpoints require a session and appropriate permissions.
 - Do not invent routes or infer undocumented operations.
 
+> **Installation requirement:** in the documented snapshot, `@centralmacatuba/api` has not yet been published to npm. The `cm api` commands require this package to be installed in the same environment as the CLI. There is no public installation command yet; contact the maintainers for the approved distribution channel before using these commands.
+
 ```sh
 cm api health
 cm api services

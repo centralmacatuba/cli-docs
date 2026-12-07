@@ -65,6 +65,8 @@ jobs:
         run: pnpm docs:validate
       - name: Type-check VitePress configuration
         run: pnpm docs:typecheck
+      - name: Test Markdown URL extraction
+        run: pnpm docs:test
       - name: Check external links
         run: pnpm docs:links
       - name: Build VitePress

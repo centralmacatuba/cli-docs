@@ -27,4 +27,4 @@ cm mcraft p2p status
 cm mcraft p2p verify
 ```
 
-As consultas são públicas e somente leitura. O Mcraft Voice Chat não é exposto pela CLI, pois permanece um serviço interno. A CLI não administra servidores nem altera infraestrutura.
+Todas as consultas listadas são públicas e somente leitura; nenhum comando Mcraft deste snapshot exige credencial. O Mcraft Voice Chat não é exposto pela CLI, pois permanece um serviço interno. A CLI não administra servidores nem altera infraestrutura.

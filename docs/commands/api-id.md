@@ -46,8 +46,8 @@ Exemplos:
 ```sh
 cm api jornal search Macatuba
 cm api mapa search praça
-cm api informacoes search atendimento
-cm api servicos cursos search programação
+cm api informacoes search --param q=atendimento
+cm api servicos cursos search --param q=programação
 cm api calendario generate --year 2026 --format pdf
 cm api sos list-alerts --notifications-granted
 ```
@@ -64,7 +64,7 @@ cm id verify
 cm id logout
 ```
 
-O fluxo de autenticação utiliza CM ID por OAuth 2.0 Device Authorization e descoberta OIDC. O acesso a operações privadas depende das permissões concedidas ao cliente e ao usuário.
+O fluxo de autenticação utiliza CM ID por OAuth 2.0 Device Authorization e descoberta OIDC. O login CM ID fornece identidade e sessão à CLI, mas não concede acesso à API privada nem habilita comandos administrativos. A API pública não valida tokens CM ID neste snapshot.
 
 ::: tip
 Use `cm id logout` ao encerrar o uso de uma sessão em uma máquina compartilhada.

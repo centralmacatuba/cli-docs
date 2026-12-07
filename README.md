@@ -136,7 +136,7 @@ A configuração DNS e a ativação de Pages dependem de acesso ao painel do pro
 - Workflow manual `sync-pnpm-lockfile.yml` para gerar/atualizar o lockfile em branches de trabalho, validar instalação congelada, auditoria e build, e fazer commit apenas do `pnpm-lock.yaml`.
 - O workflow de sincronização não deve gravar diretamente na branch `principal`.
 - CI em pull requests: instalação congelada, validação de estrutura, manifesto e build.
-- Verificação de links externos em workflow separado, manual e semanal, com avisos para bloqueios/rate limits.
+- Verificação de links externos no workflow `docs.yml` em pull requests e pushes para `principal`, além do workflow `link-check.yml` manual e semanal; links quebrados podem reprovar a CI, enquanto bloqueios/rate limits transitórios geram avisos.
 - Deploy automatizado na branch principal.
 - Sem segredos no repositório.
 - Dependabot para dependências e GitHub Actions.

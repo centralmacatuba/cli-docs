@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { extractUrls } from './markdown-urls.mjs'
+
+test('preserves parentheses in angle-bracket autolinks', () => {
+  assert.deepEqual(extractUrls('<https://example.org/a(b)c>'), ['https://example.org/a(b)c'])
+})
+
+test('preserves balanced parentheses in Markdown link destinations', () => {
+  assert.deepEqual(extractUrls('[page](https://example.org/a(b)c)'), ['https://example.org/a(b)c'])
+})
+
+test('removes only the unmatched closing parenthesis from Markdown syntax', () => {
+  assert.deepEqual(extractUrls('[page](https://example.org/path)'), ['https://example.org/path'])
+})
+
+test('preserves balanced parentheses in bare URLs and strips sentence punctuation', () => {
+  assert.deepEqual(extractUrls('See https://example.org/a(b)c.'), ['https://example.org/a(b)c'])
+})
+
+test('ignores fenced and inline code examples', () => {
+  const markdown = 'Inline ' + String.fromCharCode(96) + 'https://ignored.example' + String.fromCharCode(96) +
+    '\n\n' + String.fromCharCode(96).repeat(3) + 'sh\necho https://ignored.example\n' +
+    String.fromCharCode(96).repeat(3) + '\n\n<https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
+
+test('deduplicates repeated destinations', () => {
+  assert.deepEqual(extractUrls('[a](https://example.org/x) <https://example.org/x>'), ['https://example.org/x'])
+})
