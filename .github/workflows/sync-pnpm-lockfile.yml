@@ -91,6 +91,20 @@ jobs:
             echo "Refusing to push generated lockfiles to principal."
             exit 1
           fi
+          for artifact_file in pnpm-lock.yaml package.json pnpm-workspace.yaml; do
+            if [ ! -f "generated-lockfile/$artifact_file" ] || [ -L "generated-lockfile/$artifact_file" ]; then
+              echo "Invalid lockfile artifact entry: $artifact_file"
+              exit 1
+            fi
+          done
+          if [ ! -f pnpm-lock.yaml ] || [ -L pnpm-lock.yaml ]; then
+            echo "The target branch lockfile must be a regular file."
+            exit 1
+          fi
+          if [ -L .npmrc ] || [ -L generated-lockfile/.npmrc ]; then
+            echo "Symlinked .npmrc files are not accepted."
+            exit 1
+          fi
           for attempt in 1 2 3 4 5; do
             git fetch origin "refs/heads/$TARGET_BRANCH"
             git checkout -B "$TARGET_BRANCH" "FETCH_HEAD"
