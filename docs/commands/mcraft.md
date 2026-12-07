@@ -7,11 +7,6 @@ O grupo `mcraft` reúne comandos de consulta dos serviços públicos da platafor
 ```sh
 cm mcraft network status
 cm mcraft network list
-```
-
-Para pesquisar proxies, use o filtro `--q` no comando `list`; não existe um subcomando `network search`:
-
-```sh
 cm mcraft network list --q <termo>
 cm mcraft network list --software <nome>
 cm mcraft network list --available-only
@@ -20,20 +15,25 @@ cm mcraft network get <id>
 cm mcraft network verify
 ```
 
-A listagem oferece paginação por cursor e filtros por termo, software e disponibilidade.
+A pesquisa é um filtro do comando `list`, por meio de `--q`; não existe um subcomando `network search`. A listagem também oferece paginação por cursor e filtros por software e disponibilidade.
 
 ## Maps e Mods
 
 ```sh
 cm mcraft maps list
+cm mcraft maps list --category <categoria> --tag <tag>
 cm mcraft maps search <termo>
 cm mcraft maps get <id>
+cm mcraft maps verify
+
 cm mcraft mods list
+cm mcraft mods list --category <categoria> --tag <tag>
 cm mcraft mods search <termo>
 cm mcraft mods get <id>
+cm mcraft mods verify
 ```
 
-Os catálogos também oferecem filtros e limites conforme a ajuda do subgrupo.
+O comando `verify` valida a estrutura do catálogo e a sintaxe das URLs; não testa a disponibilidade dos recursos remotos.
 
 ## Signal e P2P
 
@@ -44,4 +44,4 @@ cm mcraft p2p status
 cm mcraft p2p verify
 ```
 
-Esses comandos verificam a disponibilidade pública dos serviços e dados publicados pelo monitor. Não administram servidores nem alteram infraestrutura.
+Esses comandos verificam a disponibilidade pública dos serviços e os dados publicados pelo monitor. Não administram servidores nem alteram infraestrutura.
