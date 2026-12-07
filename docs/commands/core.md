@@ -1,40 +1,34 @@
 # Core e configuração
 
-## Versão e ajuda
+## Ajuda e versão
+
+A CLI possui ajuda contextual e a opção global de versão:
 
 ```sh
 cm --help
 cm --version
-cm version
+cm -v
 ```
+
+Não existe um subcomando `cm version`; use `--version` ou `-v`.
 
 ## Diagnóstico
 
 ```sh
 cm doctor
-cm doctor --fix
 ```
 
-O modo de correção deve ser usado com atenção: revise as ações propostas antes de confirmar alterações no ambiente.
-
-## Integrações
-
-```sh
-cm integrations
-cm integrations --help
-```
-
-Apresenta os adaptadores/integradores reconhecidos pela CLI e seu estado quando essa informação estiver disponível.
+O diagnóstico verifica o runtime Node.js, a plataforma e a configuração local. A versão atual não oferece `doctor --fix`.
 
 ## Configuração
 
 ```sh
 cm config path
-cm config list
 cm config get <chave>
 cm config set <chave> <valor>
-cm config validate
 ```
+
+A versão atual não possui `config list` nem `config validate`. Para consultar as chaves disponíveis e seu comportamento, consulte a ajuda e a documentação da versão instalada.
 
 ## Idioma
 
@@ -47,10 +41,17 @@ cm language set en
 ## Atualização
 
 ```sh
-cm self-update
-cm self-update --help
 cm update check
 cm update install
 ```
 
-Os mecanismos de atualização podem depender do canal de instalação. Não execute instaladores de fontes não confiáveis.
+`update check` consulta a versão publicada no npm. `update install` instala a versão mais recente usando npm ou pnpm; consulte `cm update install --help` para as opções.
+
+## Autocompletar
+
+```sh
+cm completion bash
+cm completion zsh
+cm completion fish
+cm completion powershell
+```
