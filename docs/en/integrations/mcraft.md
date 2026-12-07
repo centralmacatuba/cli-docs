@@ -2,12 +2,29 @@
 
 The Mcraft integration provides read-only access to public network and game-service components.
 
-Available command areas include `mcraft network`, `mcraft maps`, `mcraft mods`, `mcraft signal`, and `mcraft p2p`.
+## Network
 
 ```sh
-cm mcraft --help
-cm mcraft network --help
+cm mcraft network status
+cm mcraft network list
+cm mcraft network search <term>
+cm mcraft network get <id>
 cm mcraft network verify
 ```
 
-The CLI does not administer servers or change infrastructure unless a specific operation is explicitly documented and authorized.
+Search supports `--limit`, `--software`, `--available-only`, and `--cursor`. The compatible `network list --q <term>` form remains available.
+
+## Catalogs and realtime services
+
+```sh
+cm mcraft maps list
+cm mcraft maps verify
+cm mcraft mods list
+cm mcraft mods verify
+cm mcraft signal status
+cm mcraft signal verify
+cm mcraft p2p status
+cm mcraft p2p verify
+```
+
+Queries are public and read-only. Mcraft Voice Chat is not exposed by the CLI because it remains an internal service. The CLI does not administer servers or change infrastructure.
