@@ -4,7 +4,7 @@ Esta página é gerada a partir do manifesto de comandos versionado neste reposi
 
 Versão do pacote CLI: 0.1.0 (unreleased)
 
-Snapshot de origem: [feat/monitor-verify-network-search](https://github.com/centralmacatuba/cli/tree/cec4aee04fe52edacd433fe9976e8a7f9f9ce8) at commit `cec4aee04fe52edacd433fe9976e8a7f9f9ce8`.
+Snapshot de origem: [feat/monitor-verify-network-search](https://github.com/centralmacatuba/cli/tree/cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8) at commit `cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8`.
 
 O executável `centralmacatuba` e seu alias `cm` expõem os mesmos comandos.
 

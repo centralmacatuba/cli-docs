@@ -6,7 +6,7 @@
   "source": {
     "repository": "https://github.com/centralmacatuba/cli",
     "branch": "feat/monitor-verify-network-search",
-    "commit": "cec4aee04fe52edacd433fe9976e8a7f9f9ce8",
+    "commit": "cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8",
     "note": "Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar."
   },
   "globalOptions": [
