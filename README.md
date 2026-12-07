@@ -85,11 +85,13 @@ cli-docs/
 ├── .github/
 │   └── workflows/
 │       ├── docs.yml
+│       ├── sync-pnpm-lockfile.yml
 │       └── link-check.yml
 ├── .gitignore
 ├── .npmrc
 ├── README.md
 ├── package.json
+├── pnpm-workspace.yaml
 ├── pnpm-lock.yaml
 ├── tsconfig.json
 ├── docs/
@@ -125,6 +127,8 @@ A configuração DNS e a ativação de Pages dependem de acesso ao painel do pro
 ## 6. Qualidade e automação
 
 - Build reproduzível com versão de Node.js e pnpm fixadas.
+- Workflow manual `sync-pnpm-lockfile.yml` para gerar/atualizar o lockfile em branches de trabalho, validar instalação congelada, auditoria e build, e fazer commit apenas do `pnpm-lock.yaml`.
+- O workflow de sincronização não deve gravar diretamente na branch `principal`.
 - CI em pull requests: instalação congelada, validação de links internos, checagem de estrutura e build.
 - Deploy automatizado na branch principal.
 - Sem segredos no repositório.
@@ -141,6 +145,7 @@ A configuração DNS e a ativação de Pages dependem de acesso ao painel do pro
 - [ ] Referência baseada nos comandos reais da CLI.
 - [ ] Integrações e segurança documentadas sem expor segredos.
 - [ ] Layout responsivo e acessível.
+- [ ] Lockfile pnpm gerado e versionado.
 - [ ] Build e validações passando.
 - [ ] GitHub Pages configurado.
 - [ ] Domínio personalizado e HTTPS verificados.
