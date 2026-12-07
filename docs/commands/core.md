@@ -2,33 +2,46 @@
 
 ## Ajuda e versão
 
-A CLI possui ajuda contextual e a opção global de versão:
-
 ```sh
 cm --help
 cm --version
 cm -v
+cm version
 ```
 
-Não existe um subcomando `cm version`; use `--version` ou `-v`.
+A opção global `--version` (ou `-v`) continua disponível. O subcomando `version` também exibe a versão instalada.
 
 ## Diagnóstico
 
 ```sh
 cm doctor
+cm doctor --fix
 ```
 
-O diagnóstico verifica o runtime Node.js, a plataforma e a configuração local. A versão atual não oferece `doctor --fix`.
+O diagnóstico verifica o runtime Node.js, a plataforma e a configuração local. `doctor --fix` cria o arquivo padrão de configuração somente quando ele ainda não existe; não sobrescreve nem tenta reparar arquivos existentes.
+
+## Inventário de integrações
+
+```sh
+cm integrations
+cm integrations list
+cm integrations list --filter <termo>
+```
+
+O inventário é local: informa integrações conhecidas, modos de acesso e pré-requisitos. Não é uma verificação de disponibilidade em tempo real.
 
 ## Configuração
 
 ```sh
 cm config path
 cm config get <chave>
+cm config list
+cm config list --all-profiles
+cm config validate
 cm config set <chave> <valor>
 ```
 
-A versão atual não possui `config list` nem `config validate`. Para consultar as chaves disponíveis e seu comportamento, consulte a ajuda e a documentação da versão instalada.
+`config list` lista o perfil ativo ou todos os perfis. Valores de chaves sensíveis são redigidos. `config validate` verifica JSON, estrutura e perfis persistidos sem alterar o arquivo.
 
 ## Idioma
 
@@ -43,9 +56,10 @@ cm language set en
 ```sh
 cm update check
 cm update install
+cm self-update
 ```
 
-`update check` consulta a versão publicada no npm. `update install` instala a versão mais recente usando npm ou pnpm; consulte `cm update install --help` para as opções.
+`self-update` é um atalho para instalar a versão mais recente, com suporte a `--manager npm|pnpm`. A instalação depende da publicação do pacote `@centralmacatuba/cli`.
 
 ## Autocompletar
 
