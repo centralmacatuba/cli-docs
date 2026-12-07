@@ -42,7 +42,12 @@ function isRejectedTargetError(message) {
   return /private or reserved|embedded URL credentials|unsupported URL|unsupported URL port|too many redirects|redirect response missing Location|resolves to a private/.test(message)
 }
 
-function displayError(error, url) {\n  const message = error instanceof Error ? error.message : String(error)\n  return message.replaceAll(url, displayUrl(url))\n}\n\nfunction displayUrl(value) {
+function displayError(error, url) {
+  const message = error instanceof Error ? error.message : String(error)
+  return message.replaceAll(url, displayUrl(url))
+}
+
+function displayUrl(value) {
   try {
     const safe = new URL(value)
     safe.username = ''
@@ -180,9 +185,21 @@ async function check(url, sourceFiles) {
 async function worker() {
   while (cursor < entries.length) {
     const [url, sourceFiles] = entries[cursor++]
-    await check(url, sourceFiles)
+    try {
+      await check(url, sourceFiles)
+    } catch (error) {
+      failures++
+      console.error('FAIL ' + displayUrl(url) + ' — unexpected checker error: ' + displayError(error, url) + ' — referenced in ' + [...sourceFiles].join(', '))
+    }
   }
 }
-await Promise.all(Array.from({ length: Math.min(5, entries.length) }, () => worker()))
+const workerResults = await Promise.allSettled(Array.from({ length: Math.min(5, entries.length) }, () => worker()))
+for (const result of workerResults) {
+  if (result.status === 'rejected') {
+    failures++
+    const message = result.reason instanceof Error ? result.reason.message : String(result.reason)
+    console.error('FAIL link-check worker — ' + message)
+  }
+}
 console.log('Checked ' + entries.length + ' unique external URLs in ' + files.length + ' Markdown files; ' + failures + ' failures, ' + warnings + ' warnings.')
 if (failures) process.exitCode = 1
