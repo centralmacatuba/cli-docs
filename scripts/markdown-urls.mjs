@@ -18,7 +18,7 @@ function stripFencedCode(markdown) {
     }
 
     // Indented code blocks are not active links, including inside blockquotes.
-    if (/^(?: {4,}|\t)/.test(content) && !/^ {4,}(?:[-+*]|\\d+[.)])\\s+/.test(content)) {
+    if (/^(?: {4,}|\t)/.test(content) && !/^ {4,}(?:[-+*]|\d+[.)])\s+/.test(content)) {
       output.push('')
       continue
     }
@@ -36,7 +36,7 @@ function stripFencedCode(markdown) {
 }
 
 function stripInlineCode(markdown) {
-  return markdown.replace(/(^|[^`])(`+)(?!`)[\\s\\S]*?\\2(?!`)/g, '$1')
+  return markdown.replace(/(^|[^`])(`+)(?!`)[\s\S]*?\2(?!`)/g, '$1')
 }
 
 function trimUrlPunctuation(value) {
