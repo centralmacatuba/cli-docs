@@ -1,0 +1,23 @@
+# CM ID
+
+CM ID provides identity and authentication for private CLI operations.
+
+```sh
+cm id login
+cm id whoami
+cm id status
+cm id verify
+cm id logout
+```
+
+Login uses OAuth 2.0 Device Authorization and OIDC discovery. The client must validate tokens according to the implemented flow and respect issuer, audience, expiration, and signature.
+
+## Security reminders
+
+- Do not share device codes or tokens.
+- Never paste tokens into issues, logs, or screenshots.
+- Log out on shared devices.
+- Grant only the required scopes.
+- If a session expires, authenticate again through the official flow.
+
+See [Credentials and sessions](/en/security/credentials).
