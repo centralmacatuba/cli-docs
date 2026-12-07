@@ -4,7 +4,7 @@
 `centralmacatuba` é o nome completo; `cm` é o alias curto.
 
 ## Preciso fazer login?
-Não para consultas públicas. Operações privadas exigem CM ID e autorização adequada.
+Não. O CM ID fornece identidade e sessão à CLI, mas não concede autorização à API privada. Neste snapshot, a CLI não expõe operações da API privada que possam ser habilitadas pelo login.
 
 ## A CLI altera dados remotos?
 As integrações documentadas são predominantemente de consulta. Qualquer operação remota de escrita deve ser claramente identificada na ajuda do comando.
