@@ -7,7 +7,7 @@ const required = [
   'docs/commands/generated.md', 'docs/en/commands/generated.md',
   'docs/releases.md', 'docs/en/releases.md', 'docs/404.md',
   'scripts/generate-command-reference.mjs', 'scripts/check-links.mjs',
-  'scripts/markdown-urls.mjs', 'scripts/markdown-urls.test.mjs',
+  'scripts/markdown-urls.mjs', 'scripts/markdown-urls.test.mjs',\n  'scripts/network-safety.mjs', 'scripts/network-safety.test.mjs',
   '.github/workflows/link-check.yml', 'docs/en/index.md',
   'docs/public/CNAME', 'docs/.vitepress/config.ts',
   'docs/integrations/host.md', 'docs/integrations/monitor.md',
