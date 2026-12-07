@@ -30,7 +30,6 @@ cm forum --help
 cm completion --help
 cm update --help
 cm integrations --help
-cm integrations --help
 ```
 
 O grupo `integrations` lista integrações conhecidas, modos de acesso e pré-requisitos; não representa uma verificação de disponibilidade em tempo real. A ajuda do binário instalado é a referência definitiva.

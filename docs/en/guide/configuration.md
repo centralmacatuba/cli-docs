@@ -12,9 +12,6 @@ cm config set <key> <value>
 cm config list
 cm config list --all-profiles
 cm config validate
-cm config list
-cm config list --all-profiles
-cm config validate
 ```
 
 `config list` lists the active profile or all profiles, redacting sensitive values. `config validate` checks JSON, structure, and profiles without changing the file. Use only keys documented by the CLI. Avoid storing tokens, passwords, or API keys in ordinary configuration.
