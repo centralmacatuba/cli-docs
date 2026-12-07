@@ -23,6 +23,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   sitemap: { hostname: 'https://cli.centralmacatuba.qzz.io' },
+  vite: { build: { target: 'es2022' } },
   head: [
     ['meta', { name: 'theme-color', content: '#ff0000' }],
     ['meta', { property: 'og:site_name', content: 'Central Macatuba - CLI' }],
