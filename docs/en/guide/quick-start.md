@@ -21,6 +21,7 @@ cm forum --help
 cm completion --help
 cm update --help
 cm integrations --help
+cm integrations --help
 ```
 
 The `integrations` group lists known integrations, access modes, and prerequisites; it is not a real-time availability check. The installed binary's help output is authoritative.

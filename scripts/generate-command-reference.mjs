@@ -27,13 +27,13 @@ function render(language) {
   for (const group of manifest.groups) {
     const commands = group.commands.length ? group.commands : ['']
     lines.push('### ' + group.name, '', group.description, '',
-      commands.map((command) => '- ' + tick + 'cm ' + group.path + (command ? ' ' + command : '') + tick).join('\\n'), '')
+      commands.map((command) => '- ' + tick + 'cm ' + group.path + (command ? ' ' + command : '') + tick).join('\n'), '')
   }
-  lines.push('## ' + (english ? 'Global options' : 'Opções globais'), '', manifest.globalOptions.map((option) => '- ' + tick + option + tick).join('\\n'), '')
+  lines.push('## ' + (english ? 'Global options' : 'Opções globais'), '', manifest.globalOptions.map((option) => '- ' + tick + option + tick).join('\n'), '')
   lines.push(english ? 'For exact flags and argument details, run ' + tick + 'cm <group> --help' + tick + ' in the installed version.' : 'Para conferir flags e argumentos exatos, execute ' + tick + 'cm <grupo> --help' + tick + ' na versão instalada.')
   lines.push('')
   lines.push(english ? 'Manifest refresh note: ' + manifest.source.note : 'Nota de atualização do manifesto: ' + manifest.source.note)
-  return lines.join('\\n')
+  return lines.join('\n')
 }
 
 const outputs = [['docs/commands/generated.md', render('pt')], ['docs/en/commands/generated.md', render('en')]]

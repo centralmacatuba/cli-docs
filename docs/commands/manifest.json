@@ -6,8 +6,8 @@
   "source": {
     "repository": "https://github.com/centralmacatuba/cli",
     "branch": "feat/monitor-verify-network-search",
-    "commit": "cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8",
-    "note": "Snapshot reviewed against CLI pull requests #1–#4. Refresh this manifest whenever the documented CLI source changes."
+    "commit": "cec4aee04fe52edacd433fe9976e8a7f9f9ce8",
+    "note": "Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar."
   },
   "globalOptions": [
     "--help",
@@ -22,25 +22,61 @@
   ],
   "groups": [
     {
-      "name": "api",
-      "description": "Public API endpoints and resources",
+      "path": "api",
+      "name": "API",
+      "description": "Recursos públicos e operações da API",
       "commands": [
         "health",
+        "health verify",
         "status",
-        "services",
         "endpoints",
-        "jornal",
-        "mapa",
-        "calendario",
-        "sos",
+        "avisos verify",
+        "calendario verify",
+        "calendario generate",
+        "dominios verify",
+        "informacoes search [term]",
+        "informacoes verify",
+        "jornal search [term]",
+        "jornal verify",
+        "links search",
+        "links verify",
+        "mapa search [term]",
+        "mapa verify",
+        "novidades search",
+        "novidades verify",
+        "paginas search",
+        "paginas verify",
+        "redicionador verify",
         "servicos",
-        "informacoes",
-        "tempo"
+        "servicos verify",
+        "servicos cursos search",
+        "servicos cursos verify",
+        "servicos docs search",
+        "servicos docs verify",
+        "servicos jogos search",
+        "servicos jogos verify",
+        "servicos streaming search",
+        "servicos streaming verify",
+        "servicos streaming live verify",
+        "sos list-alerts",
+        "tempo verify"
       ]
     },
     {
-      "name": "id",
-      "description": "CM ID identity and local session",
+      "path": "api services",
+      "name": "API Services (alias)",
+      "description": "Alias em inglês para o catálogo de serviços",
+      "commands": [
+        "",
+        "list",
+        "search <term>",
+        "export --output <file>"
+      ]
+    },
+    {
+      "path": "id",
+      "name": "CM ID",
+      "description": "Identidade e sessão local",
       "commands": [
         "login",
         "whoami",
@@ -50,47 +86,59 @@
       ]
     },
     {
-      "name": "language",
-      "description": "Interface language",
+      "path": "language",
+      "name": "Language",
+      "description": "Idioma da interface",
       "commands": [
+        "",
         "set <pt-BR|en>"
       ]
     },
     {
-      "name": "config",
-      "description": "Local configuration and profiles",
+      "path": "config",
+      "name": "Config",
+      "description": "Configuração local e perfis",
       "commands": [
         "path",
         "get <key>",
-        "list [--all-profiles]",
+        "list",
+        "list --all-profiles",
         "validate",
         "set <key> <value>"
       ]
     },
     {
-      "name": "doctor",
-      "description": "Local diagnostics",
+      "path": "doctor",
+      "name": "Doctor",
+      "description": "Diagnóstico local",
       "commands": [
+        "",
         "--fix"
       ]
     },
     {
-      "name": "integrations",
-      "description": "Local integration inventory",
+      "path": "integrations",
+      "name": "Integrations",
+      "description": "Inventário local de integrações",
       "commands": [
-        "list [--filter <term>]"
+        "",
+        "list",
+        "list --filter <term>"
       ]
     },
     {
-      "name": "status",
-      "description": "Aggregated service status",
+      "path": "status",
+      "name": "Status",
+      "description": "Estado agregado dos serviços",
       "commands": [
+        "",
         "[--group <all|core|host|mcraft>] [--filter <term>]"
       ]
     },
     {
-      "name": "host",
-      "description": "Public HOST status and API health",
+      "path": "host",
+      "name": "HOST",
+      "description": "Estado público do HOST e saúde da API",
       "commands": [
         "status",
         "doctor",
@@ -98,8 +146,9 @@
       ]
     },
     {
-      "name": "monitor",
-      "description": "WebSocket Monitor data and validation",
+      "path": "monitor",
+      "name": "Monitor",
+      "description": "Dados e validação do WebSocket Monitor",
       "commands": [
         "status",
         "services",
@@ -109,37 +158,61 @@
       ]
     },
     {
-      "name": "mcraft network",
-      "description": "Public proxy directory",
+      "path": "mcraft network",
+      "name": "Mcraft Network",
+      "description": "Diretório público de proxies",
       "commands": [
         "status",
-        "list [--q <term>]",
-        "search <term> [--limit] [--software] [--available-only] [--cursor]",
+        "list [--limit <number>] [--q <term>] [--software <name>] [--available-only] [--cursor <cursor>]",
+        "search <term> [--limit <number>] [--software <name>] [--available-only] [--cursor <cursor>]",
         "get <id>",
         "verify"
       ]
     },
     {
-      "name": "mcraft maps / mods",
-      "description": "Public catalogs",
+      "path": "mcraft maps",
+      "name": "Mcraft Maps",
+      "description": "Catálogo público de mapas",
       "commands": [
-        "list",
-        "search <term>",
+        "list [--limit <number>] [--category <category>] [--tag <tag>]",
+        "search <term> [--limit <number>]",
         "get <id>",
         "verify"
       ]
     },
     {
-      "name": "mcraft signal / p2p",
-      "description": "Public realtime service status",
+      "path": "mcraft mods",
+      "name": "Mcraft Mods",
+      "description": "Catálogo público de mods",
+      "commands": [
+        "list [--limit <number>] [--category <category>] [--tag <tag>]",
+        "search <term> [--limit <number>]",
+        "get <id>",
+        "verify"
+      ]
+    },
+    {
+      "path": "mcraft signal",
+      "name": "Mcraft Signal",
+      "description": "Estado do serviço público Signal",
       "commands": [
         "status",
         "verify"
       ]
     },
     {
-      "name": "wiki",
-      "description": "Public read-only Wiki",
+      "path": "mcraft p2p",
+      "name": "Mcraft P2P",
+      "description": "Estado dos serviços públicos P2P",
+      "commands": [
+        "status",
+        "verify"
+      ]
+    },
+    {
+      "path": "wiki",
+      "name": "Wiki",
+      "description": "Wiki pública somente leitura",
       "commands": [
         "status",
         "search <term>",
@@ -150,8 +223,9 @@
       ]
     },
     {
-      "name": "forum",
-      "description": "Public read-only Discourse forum",
+      "path": "forum",
+      "name": "Forum",
+      "description": "Fórum Discourse público somente leitura",
       "commands": [
         "status",
         "categories",
@@ -162,8 +236,9 @@
       ]
     },
     {
-      "name": "completion",
-      "description": "Shell completion generation",
+      "path": "completion",
+      "name": "Completion",
+      "description": "Geração de autocompletar para shells",
       "commands": [
         "bash",
         "zsh",
@@ -172,24 +247,29 @@
       ]
     },
     {
-      "name": "update",
-      "description": "CLI update management",
+      "path": "update",
+      "name": "Update",
+      "description": "Gerenciamento de atualizações da CLI",
       "commands": [
         "check",
         "install [--manager npm|pnpm]"
       ]
     },
     {
-      "name": "self-update",
-      "description": "Shortcut for update install",
+      "path": "self-update",
+      "name": "Self-update",
+      "description": "Atalho para instalar a versão mais recente",
       "commands": [
         "[--manager npm|pnpm]"
       ]
     },
     {
-      "name": "version",
-      "description": "Installed CLI version",
-      "commands": []
+      "path": "version",
+      "name": "Version",
+      "description": "Versão instalada da CLI",
+      "commands": [
+        ""
+      ]
     }
   ]
 }
