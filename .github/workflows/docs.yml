@@ -143,7 +143,7 @@ jobs:
             exit 0
           fi
           changed_files="$(git diff --no-renames --name-only "$GITHUB_SHA" "$latest")"
-          if printf '%s\\n' "$changed_files" | grep -Eq '^(docs/|scripts/|README\\.md$|package\\.json$|pnpm-lock\\.yaml$|pnpm-workspace\\.yaml$|\\.npmrc$|tsconfig\\.json$|\\.github/workflows/(docs|sync-pnpm-lockfile)\\.yml$)'; then
+          if printf '%s\n' "$changed_files" | grep -Eq '^(docs/|scripts/|README\.md$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|\.npmrc$|tsconfig\.json$|\.github/workflows/(docs|sync-pnpm-lockfile)\.yml$)'; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
             echo "Documentation inputs changed after this artifact was built."
           else
