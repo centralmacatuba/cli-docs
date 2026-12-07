@@ -46,3 +46,28 @@ test('ignores backtick fences longer than three characters', () => {
   const markdown = ticks + 'text\nhttps://ignored.example\n' + ticks + '\n<https://example.org/real>'
   assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
 })
+
+
+test('preserves nested parentheses in Markdown link destinations', () => {
+  assert.deepEqual(
+    extractMarkdownLinkDestinations('[page](https://example.org/a(b(c)d)e)'),
+    ['https://example.org/a(b(c)d)e']
+  )
+})
+
+test('ignores fenced code inside blockquotes', () => {
+  const ticks = String.fromCharCode(96).repeat(3)
+  const markdown = '> ' + ticks + 'text\n> https://ignored.example\n> ' + ticks +
+    '\n\n> Live link: <https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
+
+test('ignores indented code blocks', () => {
+  const markdown = 'Example:\n\n    https://ignored.example\n\n<https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
+
+test('ignores indented code blocks inside blockquotes', () => {
+  const markdown = '> Example:\n> \n>     https://ignored.example\n>\n> <https://example.org/real>'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
