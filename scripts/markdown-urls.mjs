@@ -1,5 +1,35 @@
-const tick = String.fromCharCode(96)
-const fence = tick.repeat(3)
+function stripFencedCode(markdown) {
+  const lines = markdown.split(/\r?\n/)
+  const output = []
+  let activeFence = null
+
+  for (const line of lines) {
+    if (activeFence) {
+      const closing = line.match(/^ {0,3}(`+|~+)\s*$/)
+      if (closing && closing[1][0] === activeFence.character && closing[1].length >= activeFence.length) {
+        activeFence = null
+      }
+      output.push('')
+      continue
+    }
+
+    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
+    if (opening && (opening[1][0] === '~' || !opening[2].includes('`'))) {
+      activeFence = { character: opening[1][0], length: opening[1].length }
+      output.push('')
+      continue
+    }
+    output.push(line)
+  }
+
+  return output.join('\n')
+}
+
+function stripInlineCode(markdown) {
+  const tick = String.fromCharCode(96)
+  const pattern = new RegExp('(^|[^' + tick + '])(' + tick + '+)(?!' + tick + ')[\\s\\S]*?\\2(?!' + tick + ')', 'g')
+  return markdown.replace(pattern, '$1')
+}
 
 function trimUrlPunctuation(value) {
   let url = value
@@ -17,9 +47,7 @@ function trimUrlPunctuation(value) {
 }
 
 export function extractUrls(markdown) {
-  const fenced = markdown.replace(new RegExp(fence + '[\\s\\S]*?' + fence, 'g'), '')
-  const inlineCode = new RegExp('(^|[^' + tick + '])' + tick + '[^' + tick + '\\n]*' + tick + '(?!' + tick + ')', 'g')
-  const source = fenced.replace(inlineCode, '$1')
+  const source = stripInlineCode(stripFencedCode(markdown))
   const urls = new Set()
 
   // Angle-bracket autolinks preserve every character inside the brackets.
