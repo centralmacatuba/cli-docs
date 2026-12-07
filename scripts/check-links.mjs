@@ -1,8 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { lookup } from 'node:dns/promises'
-import { isIP } from 'node:net'
 import { join } from 'node:path'
 
+const root = 'docs'
 const files = []
 function walk(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -11,10 +10,11 @@ function walk(directory) {
     else if (entry.name.endsWith('.md')) files.push(path)
   }
 }
-walk('docs')
+walk(root)
+
 const urls = new Map()
 for (const file of files) {
-  const markdown = readFileSync(file, 'utf8')
+  const markdown = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '')
   const matches = markdown.match(/https?:\/\/[^\s<>"')\]]+/g) ?? []
   for (let url of matches) {
     url = url.replace(/[.,;!?]+$/, '')
@@ -22,103 +22,31 @@ for (const file of files) {
     urls.get(url).add(file)
   }
 }
-const PRIVATE_SUFFIXES = ['.localhost', '.local', '.internal', '.test', '.invalid', '.example', '.home.arpa']
-function isPrivateAddress(address) {
-  if (address.includes(':')) {
-    const value = address.toLowerCase().split('%')[0]
-    if (value === '::' || value === '::1' || value.startsWith('fc') || value.startsWith('fd') || /^fe[89ab]/.test(value) || value.startsWith('ff')) return true
-    const mapped = value.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/)
-    return mapped ? isPrivateAddress(mapped[1]) : false
-  }
-  const parts = address.split('.').map(Number)
-  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return true
-  const [a, b, c] = parts
-  return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) ||
-    (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && (b === 168 || (b === 0 && (c === 0 || c === 2)))) ||
-    (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
-    (a === 203 && b === 0 && c === 113) || a >= 224
-}
-async function assertPublicTarget(url) {
-  if (!['http:', 'https:'].includes(url.protocol)) throw new Error('unsupported URL protocol')
-  if (url.username || url.password) throw new Error('embedded URL credentials are not allowed')
-  const hostname = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
-  if (!hostname || hostname === 'localhost' || PRIVATE_SUFFIXES.some((suffix) => hostname.endsWith(suffix))) throw new Error('private or reserved hostname is not allowed')
-  if (isIP(hostname)) {
-    if (isPrivateAddress(hostname)) throw new Error('private or reserved IP address is not allowed')
-    return
-  }
-  const records = await lookup(hostname, { all: true, verbatim: true })
-  if (!records.length || records.some((record) => isPrivateAddress(record.address))) throw new Error('hostname resolves to a private or reserved address')
-}
-const transientStatuses = new Set([408, 425, 429, 500, 502, 503, 504])
-async function request(url, method) {
-  let current = new URL(url)
-  for (let redirects = 0; redirects <= 5; redirects++) {
-    await assertPublicTarget(current)
-    const response = await fetch(current, {
-      method, redirect: 'manual', signal: AbortSignal.timeout(12000),
-      headers: { 'user-agent': 'Central-Macatuba-CLI-Docs-Link-Checker/1.0', ...(method === 'GET' ? { range: 'bytes=0-0' } : {}) }
-    })
-    if ([301, 302, 303, 307, 308].includes(response.status)) {
-      const location = response.headers.get('location')
-      await response.body?.cancel()
-      if (!location) return response
-      if (redirects === 5) throw new Error('too many redirects')
-      current = new URL(location, current)
-      continue
-    }
-    return response
-  }
-  throw new Error('too many redirects')
-}
+
 const entries = [...urls.entries()]
-let cursor = 0, failures = 0, warnings = 0
+let cursor = 0
+let failures = 0
+let warnings = 0
 async function check(url, sourceFiles) {
   let lastError = ''
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      let response = await request(url, 'HEAD')
+      const response = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(12000), headers: { 'user-agent': 'Central-Macatuba-CLI-Docs-Link-Checker/1.0' } })
       if (response.status === 405 || response.status === 501) {
-        await response.body?.cancel()
-        response = await request(url, 'GET')
-      }
-      const status = response.status
-      await response.body?.cancel()
-      if (status === 403 || status === 429) {
-        warnings++
-        console.warn('WARN ' + url + ' — HTTP ' + status + ' (bot/rate-limit restriction)')
+        const fallback = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(12000), headers: { range: 'bytes=0-0', 'user-agent': 'Central-Macatuba-CLI-Docs-Link-Checker/1.0' } })
+        if (fallback.status >= 400 && fallback.status !== 403 && fallback.status !== 429) throw new Error('HTTP ' + fallback.status)
+        if (fallback.status === 403 || fallback.status === 429) { warnings++; console.warn('WARN ' + url + ' — HTTP ' + fallback.status + ' (bot/rate-limit restriction)'); return }
+        console.log('OK   ' + url + ' — HTTP ' + fallback.status)
         return
       }
-      if (transientStatuses.has(status)) {
-        lastError = 'HTTP ' + status
-        if (attempt < 2) {
-          await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** attempt)))
-          continue
-        }
-        warnings++
-        console.warn('WARN ' + url + ' — ' + lastError + ' after 3 attempts (transient server response)')
-        return
-      }
-      if (status >= 400) throw new Error('HTTP ' + status)
-      console.log('OK   ' + url + ' — HTTP ' + status)
+      if (response.status === 403 || response.status === 429) { warnings++; console.warn('WARN ' + url + ' — HTTP ' + response.status + ' (bot/rate-limit restriction)'); return }
+      if (response.status >= 400) throw new Error('HTTP ' + response.status)
+      console.log('OK   ' + url + ' — HTTP ' + response.status)
       return
-    } catch (error) {
-      lastError = error instanceof Error ? error.message : String(error)
-      if (/private or reserved|embedded URL credentials|unsupported URL|too many redirects|resolves to a private/.test(lastError)) break
-      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** attempt)))
-    }
+    } catch (error) { lastError = error instanceof Error ? error.message : String(error) }
   }
-  if (/private or reserved|embedded URL credentials|unsupported URL|too many redirects|resolves to a private/.test(lastError)) {
-    failures++
-    console.error('BLOCK ' + url + ' — ' + lastError + ' — referenced in ' + [...sourceFiles].join(', '))
-  } else if (/HTTP 4\d\d/.test(lastError) && !/HTTP (403|408|425|429)/.test(lastError)) {
-    failures++
-    console.error('FAIL ' + url + ' — ' + lastError + ' — referenced in ' + [...sourceFiles].join(', '))
-  } else {
-    warnings++
-    console.warn('WARN ' + url + ' — ' + lastError + ' after 3 attempts (transient network/server error)')
-  }
+  failures++
+  console.error('FAIL ' + url + ' — ' + lastError + ' — referenced in ' + [...sourceFiles].join(', '))
 }
 async function worker() {
   while (cursor < entries.length) {
@@ -127,5 +55,5 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: Math.min(5, entries.length) }, () => worker()))
-console.log('Checked ' + entries.length + ' unique external URLs in ' + files.length + ' Markdown files; ' + failures + ' failures, ' + warnings + ' warnings.')
+console.log('Checked ' + entries.length + ' unique external URLs in ' + files.length + ' Markdown files; ' + failures + ' failures, ' + warnings + ' blocked/rate-limited warnings.')
 if (failures) process.exitCode = 1

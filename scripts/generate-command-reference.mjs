@@ -2,12 +2,14 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const root = process.cwd()
-const manifestPath = resolve(root, 'docs/commands/manifest.json')
-const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+const manifest = JSON.parse(readFileSync(resolve(root, 'docs/commands/manifest.json'), 'utf8'))
 const check = process.argv.includes('--check')
+const tick = String.fromCharCode(96)
 
 function render(language) {
   const english = language === 'en'
+  const repository = String(manifest.source.repository).replace(/\\.git$/, '').replace(/\\/$/, '')
+  const snapshotUrl = repository + '/tree/' + manifest.source.commit
   const lines = [
     english ? '# Complete command map' : '# Mapa completo de comandos',
     '',
@@ -15,28 +17,26 @@ function render(language) {
     '',
     (english ? 'CLI package version: ' : 'Versão do pacote CLI: ') + manifest.packageVersion + ' (' + manifest.releaseStatus + ')',
     '',
-    (english ? 'Source snapshot: ' : 'Snapshot de origem: ') + '[' + manifest.source.branch + '](https://github.com/centralmacatuba/cli/tree/' + manifest.source.branch + ') at commit `' + manifest.source.commit + '`.',
+    (english ? 'Source snapshot: ' : 'Snapshot de origem: ') + '[' + manifest.source.branch + '](' + snapshotUrl + ') at commit ' + tick + manifest.source.commit + tick + '.',
     '',
-    english ? 'The `centralmacatuba` executable and its `cm` alias expose the same commands.' : 'O executável `centralmacatuba` e seu alias `cm` expõem os mesmos comandos.',
+    english ? 'The ' + tick + 'centralmacatuba' + tick + ' executable and its ' + tick + 'cm' + tick + ' alias expose the same commands.' : 'O executável ' + tick + 'centralmacatuba' + tick + ' e seu alias ' + tick + 'cm' + tick + ' expõem os mesmos comandos.',
     '',
     '## ' + (english ? 'Command groups' : 'Grupos de comandos'),
     ''
   ]
   for (const group of manifest.groups) {
     const commands = group.commands.length ? group.commands : ['']
-    lines.push('### ' + group.name, '', group.description, '', commands.map((command) => '- `cm ' + group.name + (command ? ' ' + command : '') + '`').join('\n'), '')
+    lines.push('### ' + group.name, '', group.description, '',
+      commands.map((command) => '- ' + tick + 'cm ' + group.path + (command ? ' ' + command : '') + tick).join('\\n'), '')
   }
-  lines.push('## ' + (english ? 'Global options' : 'Opções globais'), '', manifest.globalOptions.map((option) => '- `' + option + '`').join('\n'), '')
-  lines.push(english ? 'For exact flags and argument details, run `cm <group> --help` in the installed version.' : 'Para conferir flags e argumentos exatos, execute `cm <grupo> --help` na versão instalada.')
+  lines.push('## ' + (english ? 'Global options' : 'Opções globais'), '', manifest.globalOptions.map((option) => '- ' + tick + option + tick).join('\\n'), '')
+  lines.push(english ? 'For exact flags and argument details, run ' + tick + 'cm <group> --help' + tick + ' in the installed version.' : 'Para conferir flags e argumentos exatos, execute ' + tick + 'cm <grupo> --help' + tick + ' na versão instalada.')
   lines.push('')
   lines.push(english ? 'Manifest refresh note: ' + manifest.source.note : 'Nota de atualização do manifesto: ' + manifest.source.note)
-  return lines.join('\n')
+  return lines.join('\\n')
 }
 
-const outputs = [
-  ['docs/commands/generated.md', render('pt')],
-  ['docs/en/commands/generated.md', render('en')]
-]
+const outputs = [['docs/commands/generated.md', render('pt')], ['docs/en/commands/generated.md', render('en')]]
 let failed = false
 for (const [path, expected] of outputs) {
   const absolute = resolve(root, path)
