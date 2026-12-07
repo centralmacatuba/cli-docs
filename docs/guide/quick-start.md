@@ -13,40 +13,45 @@ Os executáveis `cm` e `centralmacatuba` apontam para a mesma CLI.
 
 ```sh
 cm doctor
-cm doctor --help
 ```
 
-O diagnóstico ajuda a identificar problemas de runtime e ambiente. Ele não substitui a verificação de disponibilidade dos serviços remotos.
+O diagnóstico verifica o runtime Node.js, a plataforma e o caminho/estado da configuração local.
 
-## 3. Consulte os comandos disponíveis
+## 3. Explore os grupos disponíveis
 
 ```sh
-cm integrations
 cm api --help
-cm mcraft --help
+cm id --help
+cm host --help
 cm monitor --help
+cm mcraft --help
+cm wiki --help
+cm forum --help
+cm completion --help
+cm update --help
 ```
 
-A lista de comandos exibida pela versão instalada é a referência definitiva para aquela versão.
+Não há um grupo `integrations` na versão atual. A ajuda do binário instalado é a referência definitiva.
 
-## 4. Saída para automação
+## 4. Saída estruturada
 
-Quando suportado pelo comando:
+A opção global `--json` está disponível para comandos que implementam saída JSON:
 
 ```sh
 cm --json doctor
-cm --json integrations
+cm --json status
+cm --json monitor status
 ```
-
-Prefira JSON em scripts, em vez de analisar texto destinado à leitura humana.
 
 ## 5. Autenticação
 
-Comandos públicos podem funcionar sem autenticação. Integrações privadas exigem uma sessão CM ID:
+Consultas públicas podem funcionar sem autenticação. Para operações que exigem identidade, use CM ID:
 
 ```sh
 cm id login
 cm id whoami
+cm id status
+cm id logout
 ```
 
-Consulte [CM ID](/integrations/cm-id) e [segurança](/security/credentials) antes de automatizar fluxos autenticados.
+Consulte [CM ID](/integrations/cm-id) e [segurança](/security/credentials).
