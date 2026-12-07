@@ -1,6 +1,6 @@
-# Central Macatuba CLI — Planejamento
+# Central Macatuba - CLI | Planejamento
 
-> Planejamento oficial da documentação e do portal da CLI Central Macatuba.
+> Planejamento oficial da documentação e do portal da CLI da Central Macatuba.
 
 ## 1. Objetivo
 
