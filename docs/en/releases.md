@@ -1,19 +1,22 @@
 # Release history
 
-This page tracks CLI evolution and identifies the implementation snapshot described by this documentation.
+This page tracks CLI evolution and identifies the published version described by this documentation.
 
-## Documented snapshot
+## Documented version
 
 | Field | Value |
 | --- | --- |
 | Package | `@centralmacatuba/cli` |
-| Declared version | `0.1.0` |
-| Status | In development; not a published release |
+| Documented version | `0.1.1` |
+| Status | Published on npm and GitHub Packages (`latest: 0.1.1`) |
+| Published | `0.1.0` on 2026-12-14 at 15:36 BRT; `0.1.1` on 2026-12-14 at 16:32 BRT |
 | Repository | [centralmacatuba/cli](https://github.com/centralmacatuba/cli) |
-| Reference branch | `feat/monitor-verify-network-search` |
-| Reference commit | `cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8` |
+| Reference branch | `principal` |
+| Reference commit | `387be8142ff150e8681f937ccaedee4432b2327f` |
 
 ## Included changes
+
+The implementation was developed in PRs #1–#4 and merged into the CLI repository's `principal` branch; `0.1.1` updates runtime dependencies (commander 15 and @inquirer/prompts 9) on top of `0.1.0`.
 
 - [PR #1 — CLI foundation](https://github.com/centralmacatuba/cli/pull/1): executables, configuration, public API, CM ID, and local credential vault.
 - [PR #2 — Operational command groups](https://github.com/centralmacatuba/cli/pull/2): aggregated status, HOST, Mcraft, monitoring, completion, and updates.
@@ -22,4 +25,4 @@ This page tracks CLI evolution and identifies the implementation snapshot descri
 
 ## Versioning policy
 
-Until the CLI has a published release, this site follows the development snapshot identified above. After the first release, each published version will receive an immutable documentation copy in a versioned directory (for example, `versions/0.1.x/`) while the site keeps a separate Latest version. Do not treat the `0.1.0` value in `package.json` as proof of a completed npm publication.
+This site follows the published version identified above. When a new version line ships, each published version may receive an immutable documentation copy in a versioned directory (for example, `versions/0.1.x/`) while the site keeps a separate Latest version.

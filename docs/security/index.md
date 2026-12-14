@@ -6,7 +6,7 @@ A CLI foi projetada com segurança por padrão.
 - Separar configuração comum de credenciais.
 - Usar CM ID para identidade, sem inventar autenticação paralela.
 - Respeitar os contratos de autorização do backend.
-- Redigir tokens e chaves de logs e mensagens de erro.
+- Omitir ou mascarar tokens e chaves em logs e mensagens de erro.
 - Evitar comandos destrutivos implícitos.
 - Preferir consultas de leitura e confirmações explícitas para mudanças de estado.
 

@@ -2,9 +2,9 @@
 
 This page is generated from the checked-in CLI command manifest.
 
-CLI package version: 0.1.0 (unreleased)
+CLI package version: 0.1.1 (published)
 
-Source snapshot: [feat/monitor-verify-network-search](https://github.com/centralmacatuba/cli/tree/cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8) at commit `cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8`.
+Source snapshot: [principal](https://github.com/centralmacatuba/cli/tree/387be8142ff150e8681f937ccaedee4432b2327f) at commit `387be8142ff150e8681f937ccaedee4432b2327f`.
 
 The `centralmacatuba` executable and its `cm` alias expose the same commands.
 
@@ -234,4 +234,4 @@ Print the installed CLI version
 
 For exact flags and argument details, run `cm <group> --help` in the installed version.
 
-Manifest refresh note: Refresh this manifest whenever the documented CLI branch or source commit changes.
+Manifest refresh note: Manifest checked against the published CLI 0.1.1 (principal branch). Refresh this manifest whenever the documented CLI branch or source commit changes.

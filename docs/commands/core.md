@@ -41,7 +41,7 @@ cm config validate
 cm config set <chave> <valor>
 ```
 
-`config list` lista o perfil ativo ou todos os perfis. Valores de chaves sensíveis são redigidos. `config validate` verifica JSON, estrutura e perfis persistidos sem alterar o arquivo.
+`config list` lista o perfil ativo ou todos os perfis. Valores de chaves cujo nome indica segredo (como `token` ou `password`) são mascarados; a máscara não analisa o valor, então credenciais embutidas em outras chaves (por exemplo, uma URL com usuário e senha em `api.baseUrl`) aparecem completas — não compartilhe a saída sem revisar. `config validate` verifica JSON, estrutura e perfis persistidos sem alterar o arquivo.
 
 ## Idioma
 
@@ -59,7 +59,7 @@ cm update install
 cm self-update
 ```
 
-`self-update` é um atalho para instalar a versão mais recente, com suporte a `--manager npm|pnpm`. A instalação depende da publicação do pacote `@centralmacatuba/cli`.
+`self-update` é um atalho para instalar a versão mais recente publicada no npm, com suporte a `--manager npm|pnpm`.
 
 ## Autocompletar
 

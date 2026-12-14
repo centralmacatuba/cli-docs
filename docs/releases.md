@@ -1,19 +1,22 @@
 # Histórico de versões
 
-Esta página registra a evolução da CLI e identifica qual snapshot da implementação esta documentação descreve.
+Esta página registra a evolução da CLI e identifica qual versão publicada esta documentação descreve.
 
-## Snapshot documentado
+## Versão documentada
 
 | Campo | Valor |
 | --- | --- |
 | Pacote | `@centralmacatuba/cli` |
-| Versão declarada | `0.1.0` |
-| Estado | Em desenvolvimento; ainda não representa um release publicado |
+| Versão documentada | `0.1.1` |
+| Estado | Publicado no npm e no GitHub Packages (`latest: 0.1.1`) |
+| Publicação | `0.1.0` em 14/12/2026 às 15:36 BRT; `0.1.1` em 14/12/2026 às 16:32 BRT |
 | Repositório | [centralmacatuba/cli](https://github.com/centralmacatuba/cli) |
-| Branch de referência | `feat/monitor-verify-network-search` |
-| Commit de referência | `cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8` |
+| Branch de referência | `principal` |
+| Commit de referência | `387be8142ff150e8681f937ccaedee4432b2327f` |
 
 ## Mudanças cobertas
+
+A implementação foi desenvolvida nas PRs #1–#4 e mergeada na `principal` do repositório da CLI; a `0.1.1` atualiza dependências de runtime (commander 15 e @inquirer/prompts 9) sobre a `0.1.0`.
 
 - [PR #1 — Fundação da CLI](https://github.com/centralmacatuba/cli/pull/1): executáveis, configuração, API pública, CM ID e cofre local.
 - [PR #2 — Grupos operacionais](https://github.com/centralmacatuba/cli/pull/2): status agregado, HOST, Mcraft, monitoramento, completion e atualização.
@@ -22,4 +25,4 @@ Esta página registra a evolução da CLI e identifica qual snapshot da implemen
 
 ## Política de versionamento
 
-Enquanto a CLI não tiver um release publicado, o site acompanha o snapshot de desenvolvimento identificado acima. Após o primeiro release, cada versão publicada terá uma cópia imutável da documentação em um diretório versionado (por exemplo, `versions/0.1.x/`) e o site manterá uma versão Latest separada. Não trate a versão `0.1.0` declarada no `package.json` como publicação npm concluída.
+O site acompanha a versão publicada identificada acima. Quando houver uma nova linha de versão, cada versão publicada poderá ter uma cópia imutável da documentação em um diretório versionado (por exemplo, `versions/0.1.x/`) e o site manterá uma versão Latest separada.

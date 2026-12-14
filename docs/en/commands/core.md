@@ -41,7 +41,7 @@ cm config validate
 cm config set <key> <value>
 ```
 
-`config list` lists the active profile or all profiles. Sensitive values are redacted. `config validate` checks JSON, structure, and persisted profiles without changing the file.
+`config list` lists the active profile or all profiles. Values of keys whose name indicates a secret (such as `token` or `password`) are masked; masking does not inspect the value, so credentials embedded in other keys (for example, a URL with user and password in `api.baseUrl`) appear in full — review the output before sharing it. `config validate` checks JSON, structure, and persisted profiles without changing the file.
 
 ## Language
 
@@ -59,7 +59,7 @@ cm update install
 cm self-update
 ```
 
-`self-update` is a shortcut for installing the latest version, with `--manager npm|pnpm` support. Installation requires `@centralmacatuba/cli` to be published.
+`self-update` is a shortcut for installing the latest version published on npm, with `--manager npm|pnpm` support.
 
 ## Shell completion
 

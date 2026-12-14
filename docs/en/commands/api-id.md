@@ -2,7 +2,7 @@
 
 ## API
 
-> **SDK requirement:** in the documented snapshot, `@centralmacatuba/api` has not yet been published to npm. The `cm api` commands require the package to be installed in the same environment as the CLI. Contact the maintainers for the approved distribution channel; no public installation is available yet.
+> **SDK:** the `cm api` commands use the official [`@centralmacatuba/api`](https://www.npmjs.com/package/@centralmacatuba/api) package (0.1.0), published on npm as a regular CLI dependency — installing the CLI alone is enough; you do not need to install the SDK separately.
 
 The CLI registers API commands from the operations exposed by its API adapter. Confirm the available commands with `cm api --help`.
 
@@ -53,6 +53,8 @@ cm api calendario generate --year 2026 --format pdf
 cm api sos list-alerts --notifications-granted
 ```
 
+> **SOS is not an emergency service:** `cm api sos list-alerts` only lists public alerts from the Central Macatuba SOS module; it does not receive emergency calls or dispatch responders. In an emergency in Brazil, call **190** (Police), **193** (Fire Department), or **192** (SAMU ambulance).
+
 Depending on the command, operations may accept `--param <key=value>` and `--output <file>`. Calendar generation also accepts `--year` and `--format`.
 
 ## CM ID
@@ -65,4 +67,4 @@ cm id verify
 cm id logout
 ```
 
-Authentication uses CM ID through OAuth 2.0 Device Authorization and OIDC discovery. CM ID login provides identity and a CLI session, but it does not grant access to the private API or enable administrative commands. The public API does not validate CM ID tokens in this snapshot.
+Authentication uses CM ID through OAuth 2.0 Device Authorization and OIDC discovery. CM ID login provides identity and a CLI session, but it does not grant access to the private API or enable administrative commands. The public API does not validate CM ID tokens.

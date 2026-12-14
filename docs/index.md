@@ -35,7 +35,7 @@ features:
 
 ## Comece em poucos minutos
 
-Instale o pacote quando uma versão estiver publicada no npm:
+Instale a CLI publicada no npm (versão atual: 0.1.1):
 
 ```sh
 npm install --global @centralmacatuba/cli
@@ -48,8 +48,8 @@ cm --help
 cm --version
 ```
 
-::: warning Estado do projeto
-A CLI e suas integrações evoluem por branches e pull requests. Esta documentação descreve o snapshot identificado no [histórico de versões](/releases); disponibilidade, nomes e opções devem ser confirmados na versão instalada com `cm --help`. A publicação do pacote e a configuração do domínio são etapas independentes.
+::: tip Versão documentada
+Esta documentação descreve a CLI **0.1.1**, publicada no npm e no GitHub Packages em 14/12/2026. Veja o [histórico de versões](/releases) e confirme nomes e opções na versão instalada com `cm --help`. A Central Macatuba é um projeto independente, sem vínculo com a Prefeitura Municipal de Macatuba.
 :::
 
 ## Navegação

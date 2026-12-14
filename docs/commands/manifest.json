@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "product": "Central Macatuba - CLI",
-  "packageVersion": "0.1.0",
-  "releaseStatus": "unreleased",
+  "packageVersion": "0.1.1",
+  "releaseStatus": "published",
   "source": {
     "repository": "https://github.com/centralmacatuba/cli",
-    "branch": "feat/monitor-verify-network-search",
-    "commit": "cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8",
-    "note": "Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar.",
-    "noteEn": "Refresh this manifest whenever the documented CLI branch or source commit changes."
+    "branch": "principal",
+    "commit": "387be8142ff150e8681f937ccaedee4432b2327f",
+    "note": "Manifesto conferido contra a CLI 0.1.1 publicada (branch principal). Atualize este manifesto sempre que a origem documentada mudar.",
+    "noteEn": "Manifest checked against the published CLI 0.1.1 (principal branch). Refresh this manifest whenever the documented CLI branch or source commit changes."
   },
   "globalOptions": [
     "--help",

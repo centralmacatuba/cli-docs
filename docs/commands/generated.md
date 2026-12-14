@@ -2,9 +2,9 @@
 
 Esta página é gerada a partir do manifesto de comandos versionado neste repositório.
 
-Versão do pacote CLI: 0.1.0 (unreleased)
+Versão do pacote CLI: 0.1.1 (published)
 
-Snapshot de origem: [feat/monitor-verify-network-search](https://github.com/centralmacatuba/cli/tree/cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8) at commit `cec4aee04fe52edacd433fe9976e6a8e7f9f9ce8`.
+Snapshot de origem: [principal](https://github.com/centralmacatuba/cli/tree/387be8142ff150e8681f937ccaedee4432b2327f) at commit `387be8142ff150e8681f937ccaedee4432b2327f`.
 
 O executável `centralmacatuba` e seu alias `cm` expõem os mesmos comandos.
 
@@ -234,4 +234,4 @@ Versão instalada da CLI
 
 Para conferir flags e argumentos exatos, execute `cm <grupo> --help` na versão instalada.
 
-Nota de atualização do manifesto: Snapshot revisado contra as PRs #1–#4 da CLI. Atualize este manifesto sempre que a origem documentada mudar.
+Nota de atualização do manifesto: Manifesto conferido contra a CLI 0.1.1 publicada (branch principal). Atualize este manifesto sempre que a origem documentada mudar.

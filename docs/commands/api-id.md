@@ -2,9 +2,9 @@
 
 ## API
 
-> **Requisito do SDK:** no snapshot documentado, `@centralmacatuba/api` ainda não foi publicado no npm. Os comandos `cm api` exigem que o pacote esteja instalado no mesmo ambiente da CLI. Consulte os mantenedores sobre o canal de distribuição autorizado; não há instalação pública disponível neste momento.
+> **SDK:** os comandos `cm api` usam o pacote oficial [`@centralmacatuba/api`](https://www.npmjs.com/package/@centralmacatuba/api) (0.1.0), publicado no npm e dependência normal da CLI — instalar só a CLI basta, sem instalar o SDK separadamente.
 
-A CLI registra os comandos a partir da lista de operações disponíveis no adaptador API. Os nomes abaixo refletem a implementação de desenvolvimento atualmente documentada; confirme-os com `cm api --help`.
+A CLI registra os comandos a partir da lista de operações disponíveis no SDK. Os nomes abaixo refletem a versão publicada documentada (0.1.1); confirme-os com `cm api --help`.
 
 ### Saúde e catálogo de serviços
 
@@ -55,6 +55,8 @@ cm api calendario generate --year 2026 --format pdf
 cm api sos list-alerts --notifications-granted
 ```
 
+> **SOS não é serviço de emergência:** `cm api sos list-alerts` apenas lista alertas públicos do módulo SOS da Central Macatuba; ele não recebe chamadas nem despacha atendimento. Em emergência, ligue **190** (Polícia), **193** (Bombeiros) ou **192** (SAMU).
+
 As operações podem aceitar `--param <chave=valor>` e `--output <arquivo>`, conforme o comando. O comando de calendário também aceita `--year` e `--format`.
 
 ## CM ID
@@ -67,7 +69,7 @@ cm id verify
 cm id logout
 ```
 
-O fluxo de autenticação utiliza CM ID por OAuth 2.0 Device Authorization e descoberta OIDC. O login CM ID fornece identidade e sessão à CLI, mas não concede acesso à API privada nem habilita comandos administrativos. A API pública não valida tokens CM ID neste snapshot.
+O fluxo de autenticação utiliza CM ID por OAuth 2.0 Device Authorization e descoberta OIDC. O login CM ID fornece identidade e sessão à CLI, mas não concede acesso à API privada nem habilita comandos administrativos. A API pública não valida tokens CM ID.
 
 ::: tip
 Use `cm id logout` ao encerrar o uso de uma sessão em uma máquina compartilhada.

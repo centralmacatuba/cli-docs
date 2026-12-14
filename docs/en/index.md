@@ -30,8 +30,8 @@ features:
     title: Modular
     details: Command groups organized by domain and integration.
 ---
-::: warning Project status
-The CLI and its integrations evolve through development branches and pull requests. This documentation describes the snapshot identified in the [release history](/en/releases); always confirm availability with `cm --help` for your installed version.
+::: tip Documented version
+This documentation describes CLI **0.1.1**, published on npm and GitHub Packages on 2026-12-14. See the [release history](/en/releases) and confirm names and options in your installed version with `cm --help`. Central Macatuba is an independent project, not affiliated with the Macatuba municipal government.
 :::
 - [Installation](/en/guide/installation)
 - [Quick start](/en/guide/quick-start)
