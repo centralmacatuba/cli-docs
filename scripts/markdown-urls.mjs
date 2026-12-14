@@ -3,6 +3,8 @@ function stripFencedCode(markdown) {
   const output = []
   let activeFence = null
 
+  let previousWasBlank = true
+  let previousWasIndentedCode = false
   for (const line of lines) {
     // Remove blockquote container markers for syntax detection, while keeping
     // ordinary quoted prose intact in the output.
@@ -14,12 +16,23 @@ function stripFencedCode(markdown) {
         activeFence = null
       }
       output.push('')
+      previousWasBlank = true
+      previousWasIndentedCode = false
       continue
     }
 
     // Indented code blocks are not active links, including inside blockquotes.
-    if (/^(?: {4,}|\t)/.test(content) && !/^ {4,}(?:[-+*]|\d+[.)])\s+/.test(content)) {
+    // Indented code cannot interrupt a paragraph or list item (CommonMark
+    // 4.4), so an indented line directly after prose is a continuation and
+    // its links stay active.
+    if (
+      /^(?: {4,}|\t)/.test(content) &&
+      !/^ {4,}(?:[-+*]|\d+[.)])\s+/.test(content) &&
+      (previousWasBlank || previousWasIndentedCode)
+    ) {
       output.push('')
+      previousWasBlank = false
+      previousWasIndentedCode = true
       continue
     }
 
@@ -27,15 +40,29 @@ function stripFencedCode(markdown) {
     if (opening && (opening[1][0] === '~' || !opening[2].includes(String.fromCharCode(96)))) {
       activeFence = { character: opening[1][0], length: opening[1].length }
       output.push('')
+      previousWasBlank = true
+      previousWasIndentedCode = false
       continue
     }
     output.push(line)
+    previousWasBlank = content.trim() === ''
+    previousWasIndentedCode = false
   }
 
   return output.join('\n')
 }
 
 function stripInlineCode(markdown) {
+  // Inline code spans cannot cross a blank line into another block; process
+  // each block separately so an unmatched backtick in one paragraph does not
+  // swallow links from the next.
+  return markdown
+    .split(/(\n[ \t]*\n(?:[ \t]*\n)*)/)
+    .map((part, index) => (index % 2 === 1 ? part : stripInlineCodeInBlock(part)))
+    .join('')
+}
+
+function stripInlineCodeInBlock(markdown) {
   const tick = String.fromCharCode(96)
   const runs = []
   for (let index = 0; index < markdown.length;) {
@@ -145,7 +172,14 @@ export function extractUrls(markdown) {
   ])
 
   // Bare URLs may be followed by Markdown delimiters or sentence punctuation.
-  for (const match of source.matchAll(/https?:\/\/[^\s<>"']+/g)) {
+  // Mask angle autolinks and Markdown link destinations first: they were
+  // already extracted verbatim above, and re-scanning them would normalize
+  // (and potentially invent) a different destination, e.g. trimming a
+  // trailing '!' that is part of an autolink.
+  const bareSource = source
+    .replace(/<https?:\/\/[^>\s]+>/g, (span) => ' '.repeat(span.length))
+    .replace(/\]\(\s*<?https?:\/\/[^)\s>]+>?/g, (span) => ' '.repeat(span.length))
+  for (const match of bareSource.matchAll(/https?:\/\/[^\s<>"']+/g)) {
     const url = trimUrlPunctuation(match[0])
     if (url) urls.add(url)
   }

@@ -3,13 +3,13 @@ import test from 'node:test'
 import { isNonPublicAddress } from './network-safety.mjs'
 
 test('rejects private and special-use IPv4 addresses', () => {
-  for (const address of ['10.0.0.1', '127.0.0.1', '169.254.1.1', '172.16.0.1', '192.0.2.1', '192.168.1.1', '198.51.100.2', '203.0.113.2', '224.0.0.1']) {
+  for (const address of ['10.0.0.1', '127.0.0.1', '169.254.1.1', '172.16.0.1', '192.0.0.1', '192.0.2.1', '192.168.1.1', '198.51.100.2', '203.0.113.2', '224.0.0.1']) {
     assert.equal(isNonPublicAddress(address), true, address)
   }
 })
 
 test('accepts globally routable IPv4 addresses', () => {
-  for (const address of ['1.1.1.1', '8.8.8.8', '93.184.216.34']) {
+  for (const address of ['1.1.1.1', '8.8.8.8', '93.184.216.34', '192.0.1.1', '192.0.3.1']) {
     assert.equal(isNonPublicAddress(address), false, address)
   }
 })

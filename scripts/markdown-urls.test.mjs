@@ -80,3 +80,24 @@ test('keeps links in four-space nested list items', () => {
 test('does not treat a colon after a Markdown link as part of its URL', () => {
   assert.deepEqual(extractUrls('[documentation](https://example.org/guide):'), ['https://example.org/guide'])
 })
+
+test('keeps links in indented paragraph and list continuations', () => {
+  assert.deepEqual(
+    extractUrls('Prose continues\n    with [link](https://example.org/continuation)'),
+    ['https://example.org/continuation']
+  )
+  assert.deepEqual(
+    extractUrls('- Item\n    continuation https://example.org/list-continuation'),
+    ['https://example.org/list-continuation']
+  )
+})
+
+test('inline code spans do not cross blank lines', () => {
+  const tick = String.fromCharCode(96)
+  const markdown = 'Use ' + tick + ' solto.\n\n\n\nDepois [link](https://example.org/real) ' + tick + 'fim' + tick + '.'
+  assert.deepEqual(extractUrls(markdown), ['https://example.org/real'])
+})
+
+test('does not re-normalize angle autolink destinations', () => {
+  assert.deepEqual(extractUrls('<https://example.org/release!>'), ['https://example.org/release!'])
+})
