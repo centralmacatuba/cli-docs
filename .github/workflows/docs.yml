@@ -122,8 +122,15 @@ jobs:
             echo "Skipping Pages artifact because its commit is not an ancestor of principal."
             exit 0
           fi
-          changed_files="$(git diff --no-renames --name-only "$GITHUB_SHA" "$latest")"
-          if printf '%s\n' "$changed_files" | grep -Eq '^(docs/|scripts/|README\.md$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|\.npmrc$|tsconfig\.json$|\.github/workflows/(docs|sync-pnpm-lockfile)\.yml$)'; then
+          git diff --no-renames --name-only -z "$GITHUB_SHA" "$latest" > "$RUNNER_TEMP/changed-files"
+          relevant=0
+          while IFS= read -r -d '' changed_file; do
+            if [[ "$changed_file" =~ ^(docs/|scripts/|README\.md$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|\.npmrc$|tsconfig\.json$|\.github/workflows/(docs|sync-pnpm-lockfile)\.yml$) ]]; then
+              relevant=1
+              break
+            fi
+          done < "$RUNNER_TEMP/changed-files"
+          if [ "$relevant" -eq 1 ]; then
             echo "is_current=false" >> "$GITHUB_OUTPUT"
             echo "Skipping stale Pages artifact; documentation inputs changed after $GITHUB_SHA."
           else
@@ -147,8 +154,15 @@ jobs:
             echo "A newer or divergent principal commit superseded this artifact."
             exit 0
           fi
-          changed_files="$(git diff --no-renames --name-only "$GITHUB_SHA" "$latest")"
-          if printf '%s\n' "$changed_files" | grep -Eq '^(docs/|scripts/|README\.md$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|\.npmrc$|tsconfig\.json$|\.github/workflows/(docs|sync-pnpm-lockfile)\.yml$)'; then
+          git diff --no-renames --name-only -z "$GITHUB_SHA" "$latest" > "$RUNNER_TEMP/changed-files"
+          relevant=0
+          while IFS= read -r -d '' changed_file; do
+            if [[ "$changed_file" =~ ^(docs/|scripts/|README\.md$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|\.npmrc$|tsconfig\.json$|\.github/workflows/(docs|sync-pnpm-lockfile)\.yml$) ]]; then
+              relevant=1
+              break
+            fi
+          done < "$RUNNER_TEMP/changed-files"
+          if [ "$relevant" -eq 1 ]; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
             echo "Documentation inputs changed after this artifact was built."
           else
