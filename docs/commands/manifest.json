@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "product": "Central Macatuba - CLI",
-  "packageVersion": "0.1.1",
+  "packageVersion": "0.1.2",
   "releaseStatus": "published",
   "source": {
     "repository": "https://github.com/centralmacatuba/cli",
     "branch": "principal",
-    "commit": "387be8142ff150e8681f937ccaedee4432b2327f",
-    "note": "Manifesto conferido contra a CLI 0.1.1 publicada (branch principal). Atualize este manifesto sempre que a origem documentada mudar.",
-    "noteEn": "Manifest checked against the published CLI 0.1.1 (principal branch). Refresh this manifest whenever the documented CLI branch or source commit changes."
+    "commit": "b82f942dba02624587d546bf10962cab0dfeebc6",
+    "note": "Manifesto conferido contra a CLI 0.1.2 publicada (branch principal). Atualize este manifesto sempre que a origem documentada mudar.",
+    "noteEn": "Manifest checked against the published CLI 0.1.2 (principal branch). Refresh this manifest whenever the documented CLI branch or source commit changes."
   },
   "globalOptions": [
     "--help",
