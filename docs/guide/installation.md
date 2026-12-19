@@ -6,7 +6,7 @@
 - npm ou pnpm.
 - Acesso à internet para instalar o pacote e utilizar integrações remotas.
 
-A CLI é distribuída como `@centralmacatuba/cli` (versão atual: **0.1.1**, publicada em 14/12/2026), com os executáveis `centralmacatuba` e `cm`. O SDK `@centralmacatuba/api` é dependência normal do pacote e é instalado junto — não é preciso instalá-lo separadamente.
+A CLI é distribuída como `@centralmacatuba/cli` (versão atual: **0.1.2**, publicada em 19/12/2026), com os executáveis `centralmacatuba` e `cm`. O SDK `@centralmacatuba/api` é dependência normal do pacote e é instalado junto — não é preciso instalá-lo separadamente.
 
 ## npm
 
@@ -45,12 +45,12 @@ e instale normalmente com `npm install --global @centralmacatuba/cli`. O npm pú
 
 ## Desenvolvimento a partir do código-fonte
 
-Para contribuir ou testar a versão documentada, clone o repositório e faça checkout do commit da versão 0.1.1 na branch `principal`:
+Para contribuir ou testar a versão documentada, clone o repositório e faça checkout do commit da versão 0.1.2 na branch `principal`:
 
 ```sh
 git clone https://github.com/centralmacatuba/cli.git
 cd cli
-git checkout 387be8142ff150e8681f937ccaedee4432b2327f
+git checkout b82f942dba02624587d546bf10962cab0dfeebc6
 corepack enable
 corepack prepare pnpm@12.12.1 --activate
 pnpm install

@@ -10,7 +10,7 @@ cm id verify
 cm id logout
 ```
 
-O login usa OAuth 2.0 Device Authorization e descoberta OIDC. O cliente deve validar tokens conforme o fluxo implementado e respeitar issuer, audience, expiração e assinatura.
+O login usa OAuth 2.0 Device Authorization e descoberta OIDC, com o cliente público oficial registrado no CM ID (client_id gerado `mBsfwLdpVGOtFgIKeRrAuTHhlGRzGgAN`, sem client_id pré-definido) e escopo padrão `openid profile offline_access`. Se o CM ID não responder, os comandos `id *` informam a indisponibilidade de forma clara. O cliente deve validar tokens conforme o fluxo implementado e respeitar issuer, audience, expiração e assinatura.
 
 ## Cuidados
 - Não compartilhe códigos de dispositivo ou tokens.

@@ -10,7 +10,7 @@ cm id verify
 cm id logout
 ```
 
-Login uses OAuth 2.0 Device Authorization and OIDC discovery. The client must validate tokens according to the implemented flow and respect issuer, audience, expiration, and signature.
+Login uses OAuth 2.0 Device Authorization and OIDC discovery, with the official public client registered in CM ID (generated client_id `mBsfwLdpVGOtFgIKeRrAuTHhlGRzGgAN`, no predefined client_id) and default scope `openid profile offline_access`. If CM ID does not respond, the `id *` commands report the unavailability clearly. The client must validate tokens according to the implemented flow and respect issuer, audience, expiration, and signature.
 
 ## Security reminders
 
