@@ -37,3 +37,5 @@ cm status --filter <termo>
 ```
 
 O grupo é informado pela opção `--group`, não como argumento posicional. Os valores aceitos são `all`, `core`, `host` e `mcraft`.
+
+Desde a 0.1.5, a leitura de status usa a SDK `@centralmacatuba/status@0.1.0`. Cada serviço expõe `stateSince` (desde quando está no estado atual); monitores intencionalmente desligados aparecem como `disabled`, sem serem marcados como desatualizados, e a idade do histórico do Upptime, sozinha, não transforma um serviço estável em `unknown`.
