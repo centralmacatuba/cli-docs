@@ -4,7 +4,7 @@ Documentação oficial, bilíngue (pt-BR e inglês), da **Central Macatuba - CLI
 
 - **CLI:** https://github.com/centralmacatuba/cli — pacote [`@centralmacatuba/cli`](https://www.npmjs.com/package/@centralmacatuba/cli) no npm (e espelho no GitHub Packages)
 - **SDK:** [`@centralmacatuba/api`](https://www.npmjs.com/package/@centralmacatuba/api), dependência normal da CLI
-- **Versão documentada:** 0.1.3 (publicada em 19/12/2026; veja `docs/releases.md`)
+- **Versão documentada:** 0.1.4 (publicada em 20/12/2026; veja `docs/releases.md`)
 
 A Central Macatuba é um projeto independente, desenvolvido pelo Desenvolvedor EE (DevEE), sem vínculo com a Prefeitura Municipal de Macatuba. O módulo SOS não é serviço de emergência: em emergência, ligue 190, 193 ou 192.
 

@@ -2,9 +2,9 @@
 
 Esta página é gerada a partir do manifesto de comandos versionado neste repositório.
 
-Versão do pacote CLI: 0.1.3 (published)
+Versão do pacote CLI: 0.1.4 (published)
 
-Snapshot de origem: [principal](https://github.com/centralmacatuba/cli/tree/d7b4760a7e0e9cf6c6c3369cd14f140c496e31f3) at commit `d7b4760a7e0e9cf6c6c3369cd14f140c496e31f3`.
+Snapshot de origem: [principal](https://github.com/centralmacatuba/cli/tree/12ef7d36909c80ae1f5796145df6b1129d0b66b4) at commit `12ef7d36909c80ae1f5796145df6b1129d0b66b4`.
 
 O executável `centralmacatuba` e seu alias `cm` expõem os mesmos comandos.
 
@@ -234,4 +234,4 @@ Versão instalada da CLI
 
 Para conferir flags e argumentos exatos, execute `cm <grupo> --help` na versão instalada.
 
-Nota de atualização do manifesto: Manifesto conferido contra a CLI 0.1.3 publicada (branch principal). Atualize este manifesto sempre que a origem documentada mudar.
+Nota de atualização do manifesto: Manifesto conferido contra a CLI 0.1.4 publicada (branch principal). Atualize este manifesto sempre que a origem documentada mudar.
