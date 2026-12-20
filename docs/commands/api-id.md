@@ -2,9 +2,9 @@
 
 ## API
 
-> **SDK:** os comandos `cm api` usam o pacote oficial [`@centralmacatuba/api`](https://www.npmjs.com/package/@centralmacatuba/api) (0.1.0), publicado no npm e dependência normal da CLI — instalar só a CLI basta, sem instalar o SDK separadamente.
+> **SDK:** os comandos `cm api` usam o pacote oficial [`@centralmacatuba/api`](https://www.npmjs.com/package/@centralmacatuba/api) (0.1.1, versão exata fixada), publicado no npm e dependência normal da CLI — instalar só a CLI basta, sem instalar o SDK separadamente.
 
-A CLI registra os comandos a partir da lista de operações disponíveis no SDK. Os nomes abaixo refletem a versão publicada documentada (0.1.2); confirme-os com `cm api --help`.
+A CLI registra os comandos a partir da lista de operações disponíveis no SDK. Os nomes abaixo refletem a versão publicada documentada (0.1.3); confirme-os com `cm api --help`.
 
 ### Saúde e catálogo de serviços
 
@@ -52,12 +52,13 @@ cm api mapa search praça
 cm api informacoes search --param q=atendimento
 cm api servicos cursos search --param q=programação
 cm api calendario generate --year 2026 --format pdf
+cm api calendario generate --year 2026 --format pdf --return url
 cm api sos list-alerts --notifications-granted
 ```
 
 > **SOS não é serviço de emergência:** `cm api sos list-alerts` apenas lista alertas públicos do módulo SOS da Central Macatuba; ele não recebe chamadas nem despacha atendimento. Em emergência, ligue **190** (Polícia), **193** (Bombeiros) ou **192** (SAMU).
 
-As operações podem aceitar `--param <chave=valor>` e `--output <arquivo>`, conforme o comando. O comando de calendário também aceita `--year` e `--format`.
+As operações podem aceitar `--param <chave=valor>` e `--output <arquivo>`, conforme o comando. O comando de calendário também aceita `--year`, `--format` e `--return blob|url`: o padrão `blob` salva o arquivo (`pdf`/`png`); `--return url` devolve o JSON `{ano, formato, url}` com a URL pública do arquivo no R2 e não é aceito com `--format json`.
 
 ## CM ID
 
