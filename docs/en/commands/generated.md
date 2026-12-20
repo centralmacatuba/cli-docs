@@ -2,9 +2,9 @@
 
 This page is generated from the checked-in CLI command manifest.
 
-CLI package version: 0.1.2 (published)
+CLI package version: 0.1.3 (published)
 
-Source snapshot: [principal](https://github.com/centralmacatuba/cli/tree/b82f942dba02624587d546bf10962cab0dfeebc6) at commit `b82f942dba02624587d546bf10962cab0dfeebc6`.
+Source snapshot: [principal](https://github.com/centralmacatuba/cli/tree/d7b4760a7e0e9cf6c6c3369cd14f140c496e31f3) at commit `d7b4760a7e0e9cf6c6c3369cd14f140c496e31f3`.
 
 The `centralmacatuba` executable and its `cm` alias expose the same commands.
 
@@ -234,4 +234,4 @@ Print the installed CLI version
 
 For exact flags and argument details, run `cm <group> --help` in the installed version.
 
-Manifest refresh note: Manifest checked against the published CLI 0.1.2 (principal branch). Refresh this manifest whenever the documented CLI branch or source commit changes.
+Manifest refresh note: Manifest checked against the published CLI 0.1.3 (principal branch). Refresh this manifest whenever the documented CLI branch or source commit changes.

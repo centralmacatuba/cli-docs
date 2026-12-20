@@ -31,7 +31,7 @@ features:
     details: Command groups organized by domain and integration.
 ---
 ::: tip Documented version
-This documentation describes CLI **0.1.2**, published on npm and GitHub Packages on 2026-12-19. See the [release history](/en/releases) and confirm names and options in your installed version with `cm --help`. Central Macatuba is an independent project, not affiliated with the Macatuba municipal government.
+This documentation describes CLI **0.1.3**, published on npm and GitHub Packages on 2026-12-19. See the [release history](/en/releases) and confirm names and options in your installed version with `cm --help`. Central Macatuba is an independent project, not affiliated with the Macatuba municipal government.
 :::
 - [Installation](/en/guide/installation)
 - [Quick start](/en/guide/quick-start)
