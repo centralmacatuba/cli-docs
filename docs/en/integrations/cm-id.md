@@ -10,7 +10,7 @@ cm id verify
 cm id logout
 ```
 
-Login uses OAuth 2.0 Device Authorization and OIDC discovery, with the official public client registered in CM ID (generated client_id `mBsfwLdpVGOtFgIKeRrAuTHhlGRzGgAN`, no predefined client_id) and default scope `openid profile offline_access`. If CM ID does not respond, the `id *` commands report the unavailability clearly. The client must validate tokens according to the implemented flow and respect issuer, audience, expiration, and signature.
+Login uses OAuth 2.0 Device Authorization and OIDC discovery, with the official public client registered in CM ID (generated client_id `mBsfwLdpVGOtFgIKeRrAuTHhlGRzGgAN`, no predefined client_id) and default scope `openid profile offline_access`. If CM ID does not respond, the `id *` commands report the unavailability clearly. ID Tokens are validated as **ES256 via JWKS**, checking `id_token_signing_alg_values_supported` from discovery, in addition to issuer, audience, and expiration. Anyone using CM ID login should keep the CLI on **0.1.4 or later**: versions up to 0.1.3 validated EdDSA and fail with current tokens.
 
 ## Security reminders
 

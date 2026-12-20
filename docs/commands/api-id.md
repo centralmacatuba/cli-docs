@@ -4,7 +4,7 @@
 
 > **SDK:** os comandos `cm api` usam o pacote oficial [`@centralmacatuba/api`](https://www.npmjs.com/package/@centralmacatuba/api) (0.1.1, versão exata fixada), publicado no npm e dependência normal da CLI — instalar só a CLI basta, sem instalar o SDK separadamente.
 
-A CLI registra os comandos a partir da lista de operações disponíveis no SDK. Os nomes abaixo refletem a versão publicada documentada (0.1.3); confirme-os com `cm api --help`.
+A CLI registra os comandos a partir da lista de operações disponíveis no SDK. Os nomes abaixo refletem a versão publicada documentada (0.1.4); confirme-os com `cm api --help`.
 
 ### Saúde e catálogo de serviços
 

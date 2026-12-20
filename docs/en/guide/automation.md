@@ -19,7 +19,7 @@ cm --json monitor status
 cm --json mcraft network search survival --limit 10
 ```
 
-The global `--json` option is implemented by multiple commands, but response shapes vary by command group — contextual help (`--help`) describes commands and options, not JSON fields. Example fields in version 0.1.3:
+The global `--json` option is implemented by multiple commands, but response shapes vary by command group — contextual help (`--help`) describes commands and options, not JSON fields. Example fields in version 0.1.4:
 
 - `cm --json status`: `group`, `overall` (aggregated state), `services` (per-service state list), and `sources`.
 - `cm --json doctor`: `cli`, `node` (`version`, `supported`), `platform`, `architecture`, and `config` (`path`, `exists`, `valid`, `issues`, `fixed`).
